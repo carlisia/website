@@ -1,0 +1,212 @@
+import { ComponentChildren } from "preact"
+import { Backlinks as UpstreamBacklinks } from "@quartz-community/backlinks"
+import { Comments as UpstreamComments, CommentsOptions } from "@quartz-community/comments"
+import { Graph as UpstreamGraph, GraphOptions } from "@quartz-community/graph"
+import {
+  RecentNotes as UpstreamRecentNotes,
+  RecentNotesOptions,
+} from "@quartz-community/recent-notes"
+import { TagList as UpstreamTagList } from "@quartz-community/tag-list"
+import { QuartzComponent, QuartzComponentProps } from "../components/types"
+import { PageTypePluginEntry } from "../plugins/types"
+import { QuartzPluginData } from "../plugins/vfile"
+import { slugifyFilePath, FilePath } from "../util/path"
+import { Node, decorate, isElement, isNode, withProps } from "./decorate"
+import { restoreTagName, tagName, tagNames } from "./tagCase"
+
+const namesByFiles = new WeakMap<QuartzPluginData[], Map<string, string>>()
+function namesFor(props: QuartzComponentProps): Map<string, string> {
+  let names = namesByFiles.get(props.allFiles)
+  if (!names) {
+    names = tagNames(props.allFiles)
+    namesByFiles.set(props.allFiles, names)
+  }
+  return names
+}
+
+const children = (node: Node): ComponentChildren[] => {
+  const kids = node.props.children
+  return kids === undefined ? [] : Array.isArray(kids) ? kids : [kids]
+}
+
+/**
+ * True for a folder note: a note named after its folder ("life/Life.md"), which Quartz 5
+ * serves at the folder's address.
+ */
+export function isFolderNote(fileData: QuartzPluginData): boolean {
+  const rel = fileData.relativePath
+  if (!rel || !rel.endsWith(".md")) return false
+  const name = rel.split("/").pop()!.replace(/\.md$/, "")
+  return (
+    name !== "index" && name !== "_index" && slugifyFilePath(rel as FilePath).endsWith("/index")
+  )
+}
+
+/**
+ * Backlinks titled "Mentioned by". Its links open without a hover preview, and a link to a
+ * page in thoughts/ carries the `thoughts-link` class, which colors it like the thoughts
+ * section.
+ */
+export const Backlinks = () =>
+  decorate(UpstreamBacklinks() as QuartzComponent, (node) => {
+    if (node.type === "h3") return withProps(node, { children: "Mentioned by" })
+    if (node.type === "li" && node.props.children === "No backlinks found") {
+      return withProps(node, { children: "No mentions found" })
+    }
+    if (isElement(node, "a", "internal")) {
+      const target = String(node.props.href ?? "").replace(/^(\.\.?\/)+/, "")
+      return withProps(node, {
+        class: target.startsWith("thoughts/") ? "internal thoughts-link" : "internal",
+        "data-no-popover": "true",
+      })
+    }
+    return node
+  })
+
+/** Recent notes as a compact list of titles: no dates, no tags, no heading around a title. */
+export const RecentNotes = (opts: Partial<RecentNotesOptions>) =>
+  decorate(UpstreamRecentNotes({ showTags: false, ...opts }) as QuartzComponent, (node) => {
+    if (isElement(node, "p", "meta")) return null
+    if (isElement(node, "div", "desc")) {
+      const [title] = children(node)
+      if (isNode(title) && title.type === "h3")
+        return withProps(node, { children: title.props.children })
+    }
+    return node
+  })
+
+/**
+ * Comments, set off from the page above by a rule. A page whose frontmatter sets `comments` to
+ * false, "false" or another false value shows neither.
+ */
+export const Comments = (opts: CommentsOptions) => {
+  const Upstream = UpstreamComments(opts) as QuartzComponent
+  const Comments: QuartzComponent = (props: QuartzComponentProps) => {
+    const comments = props.fileData.frontmatter?.comments
+    if (comments !== undefined && (!comments || comments === "false")) return null
+    return (
+      <>
+        <hr />
+        {Upstream(props)}
+      </>
+    )
+  }
+  Comments.css = Upstream.css
+  Comments.beforeDOMLoaded = Upstream.beforeDOMLoaded
+  Comments.afterDOMLoaded = Upstream.afterDOMLoaded
+  return Comments
+}
+
+/** Tags shown as the page wrote them (see tagCase.ts). */
+export const TagList = () =>
+  decorate(UpstreamTagList() as QuartzComponent, (node, props) =>
+    restoreTagName(node, namesFor(props)),
+  )
+
+// The graph's node-color function, as the graph plugin ships it: the current page, then tags,
+// then visited pages get a color of their own; every other page gets the node color.
+const GRAPH_COLORS =
+  'function lt(D){var g=D.id===C;return g?nt:D.id.startsWith("tags/")?rt:W.has(D.id)?it:tt}'
+// The site's rule: a page in thoughts/ takes the thoughts color (--sidebar-title) when it is
+// the current or a visited page; other current and visited pages take --secondary, visited
+// tags --tertiary; pages not yet visited, tags included, keep the node color (--gray).
+const SITE_GRAPH_COLORS =
+  "var fmSidebar,fmSecondary;" +
+  "function lt(D){var g=D.id===C;" +
+  "if(!g&&!W.has(D.id))return tt;" +
+  'if(!g&&D.id.startsWith("tags/"))return it;' +
+  'if(D.id.startsWith("thoughts/"))return fmSidebar||(fmSidebar={color:_(Z.getPropertyValue("--sidebar-title").trim(),Ku),alpha:1});' +
+  "return fmSecondary||(fmSecondary={color:Ku,alpha:1})}"
+
+/**
+ * The graph with the site's node colors. It patches the graph plugin's script; the build fails
+ * if the script no longer contains the function it replaces, so a graph upgrade that changes
+ * it is noticed rather than silently reverting the colors.
+ */
+export const Graph = (opts?: Partial<GraphOptions>) => {
+  const graph = UpstreamGraph(opts) as QuartzComponent
+  const script = String(graph.afterDOMLoaded ?? "")
+  if (script.split(GRAPH_COLORS).length !== 2) {
+    throw new Error(
+      "quartz/custom/upstream.tsx: the graph plugin's node-color function has changed; " +
+        "update GRAPH_COLORS and SITE_GRAPH_COLORS to the new graph script",
+    )
+  }
+  graph.afterDOMLoaded = script.replace(GRAPH_COLORS, SITE_GRAPH_COLORS)
+  return graph
+}
+
+function findPageType(pageTypes: PageTypePluginEntry[] | undefined, name: string) {
+  const pageType = pageTypes?.find((p) => p.name === name)
+  if (!pageType) throw new Error(`quartz/custom/upstream.tsx: no "${name}" page type is enabled`)
+  return pageType
+}
+
+type Generate = (args: { content: [unknown, { data: QuartzPluginData }][] }) => unknown
+
+/**
+ * Tag pages as Quartz 4.5 showed them: titled "Tag: <tag>" with the tag as written; the tag
+ * index lists each tag under a heading with its pages, without the index note's text and
+ * without page counts.
+ */
+export function customizeTagPages(pageTypes: PageTypePluginEntry[] | undefined): void {
+  const tagPage = findPageType(pageTypes, "TagPage")
+
+  // content/tags/index.md is a folder's index note too; the tag page type must render it, so
+  // it ranks above the folder page type.
+  const folderPage = findPageType(pageTypes, "FolderPage")
+  tagPage.priority = Math.max(tagPage.priority ?? 0, (folderPage.priority ?? 0) + 1)
+
+  const generate = tagPage.generate as unknown as Generate
+  tagPage.generate = (async (args: Parameters<Generate>[0]) => {
+    const pages = (await generate(args)) as { slug: string; title: string }[]
+    const names = tagNames(args.content.map(([, file]) => file.data))
+    for (const page of pages) {
+      const tag = page.slug.replace(/^tags\//, "").replace(/\/index$/, "")
+      if (tag !== "index") page.title = `Tag: ${tagName(names, tag)}`
+    }
+    return pages
+  }) as unknown as typeof tagPage.generate
+
+  const body = tagPage.body
+  tagPage.body = ((opts: unknown) =>
+    decorate(body(opts as never) as QuartzComponent, (node, props) => {
+      if (isElement(node, "div", "popover-hint")) {
+        return withProps(node, {
+          children: children(node).filter(
+            (child) => !(isNode(child) && (child.type === "article" || child.type === "p")),
+          ),
+        })
+      }
+      if (isElement(node, "div", "page-listing")) {
+        return withProps(node, {
+          children: children(node).filter((child) => !(isNode(child) && child.type === "p")),
+        })
+      }
+      if (node.type === "h2") {
+        const [link] = children(node)
+        if (isNode(link) && isElement(link, "a", "tag-link")) {
+          return withProps(node, { class: "tag-header bottom" })
+        }
+      }
+      return restoreTagName(node, namesFor(props))
+    })) as typeof tagPage.body
+}
+
+/** Folder pages titled "Folder: <folder path>", listing tags as the pages wrote them. */
+export function customizeFolderPages(pageTypes: PageTypePluginEntry[] | undefined): void {
+  const folderPage = findPageType(pageTypes, "FolderPage")
+
+  const generate = folderPage.generate as unknown as Generate
+  folderPage.generate = (async (args: Parameters<Generate>[0]) => {
+    const pages = (await generate(args)) as { slug: string; title: string }[]
+    for (const page of pages) page.title = `Folder: ${page.slug.replace(/\/index$/, "")}`
+    return pages
+  }) as unknown as typeof folderPage.generate
+
+  const body = folderPage.body
+  folderPage.body = ((opts: unknown) =>
+    decorate(body(opts as never) as QuartzComponent, (node, props) =>
+      restoreTagName(node, namesFor(props)),
+    )) as typeof folderPage.body
+}

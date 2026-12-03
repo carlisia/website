@@ -1,8 +1,114 @@
-@use "./base.scss";
-
 @use "./variables.scss" as *;
-@use "../components/styles/custom.scss" as *;
 
+// The site's styles. Quartz puts its own theme, base and component styles in the
+// `quartz-base` cascade layer and this file after it, unlayered, so a rule here wins over
+// Quartz's whatever its specificity. Where a rule here sets a value to what Quartz used before
+// its own rule changed it, the comment says so.
+
+// Site colors: tags, and the thoughts section (its links, recent notes and graph nodes).
+:root {
+  --tag-color: #b77a22;
+  --sidebar-title: #c23b4b;
+}
+
+[saved-theme="dark"] {
+  --tag-color: #8ab4f8;
+  --sidebar-title: #3ca5b4;
+}
+
+// Text fills each line before it breaks, with no balancing of line lengths, and is hyphenated
+// where a line breaks.
+p,
+ul,
+ol,
+li,
+a,
+tr,
+td {
+  hyphens: auto;
+  text-wrap: wrap;
+}
+
+// In the page's main column a word too long for a line breaks anywhere within it.
+.center :is(p, ul, ol, li, a) {
+  overflow-wrap: anywhere;
+}
+
+// Page frame: tighter sidebars, and the page header 3rem from the top instead of 6rem.
+.page > #quartz-body {
+  // On mobile and tablet screens the page column is as wide as its widest part: when the
+  // left sidebar's row is wider than the screen, the page widens with it, so no empty strip
+  // is left beside the article.
+  @media all and ($mobile) {
+    grid-template-columns: auto;
+  }
+
+  @media all and ($tablet) {
+    grid-template-columns: #{$sidePanelWidth} auto;
+  }
+
+  @media all and not ($mobile) {
+    & .sidebar.left {
+      gap: 1rem;
+      padding: 1.5rem 2rem 2rem 2rem;
+    }
+
+    & .page-header {
+      margin-top: 3rem;
+    }
+  }
+
+  // The right sidebar never grows past the screen: what does not fit is cut off, and each
+  // component scrolls its own list.
+  & .sidebar.right {
+    gap: 0.5rem;
+    overflow: hidden;
+    max-height: 100vh;
+
+    // room below the last component when scrolled to the end
+    &::after {
+      content: "";
+      display: block;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    @media all and ($desktop) {
+      padding: 1.5rem 2rem 1rem 2rem;
+    }
+  }
+}
+
+// A component with a scrolling list fills the space it is given and scrolls inside it.
+// :where() keeps this general rule from overriding a component's own size below.
+:where(div:has(> .overflow)) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  max-height: none;
+}
+
+// A callout's paragraphs and lists are spaced as in the rest of the article: the margins
+// between them merge, which they would not as items of a grid.
+.callout > .callout-content {
+  display: block;
+}
+
+// Bold text that is a callout's whole title shows in the text color, as bold text in a
+// paragraph does, not in the callout's color.
+.page article .callout-title-inner > strong {
+  color: var(--dark);
+}
+
+// A heading's anchor link, shown on hover, in the text color without the link highlight.
+// Quartz's own rule only reaches headings that are direct children of the article.
+article :is(h1, h2, h3, h4, h5, h6) > a[role="anchor"] {
+  color: var(--dark);
+  background-color: transparent;
+}
+
+// Page title: logo above the site name.
 .name-title {
   position: relative;
   white-space: nowrap;
@@ -11,11 +117,15 @@
   align-items: center;
 }
 
-.mobile-explorer {
-  position: absolute;
-  top: 25px;
-  left: 0;
-  z-index: 150;
+// Links to tags and thoughts, under the search box.
+.tagslink-container {
+  .tags-link a {
+    color: var(--tag-color);
+  }
+
+  .thoughts-link a {
+    color: var(--sidebar-title);
+  }
 }
 
 @media screen and ($mobile) {
@@ -27,23 +137,259 @@
     white-space: nowrap;
   }
 
-  .tagslink-container {
-    .thoughts-link {
-      margin-top: 1rem;
+  .tagslink-container .thoughts-link {
+    margin-top: 1rem;
+  }
+}
+
+// Explorer: smaller entries; the mobile menu button pinned to the top left.
+.mobile-explorer {
+  position: absolute;
+  top: 25px;
+  left: 0;
+  z-index: 150;
+}
+
+.explorer-content ul li > a {
+  font-size: 0.85rem;
+}
+
+.folder-container {
+  font-size: 0.9rem;
+}
+
+// Graph: a shorter view that keeps its size when the sidebar is full.
+.graph {
+  flex: 0 0 auto;
+
+  & > .graph-outer {
+    height: 200px;
+  }
+}
+
+// Table of contents: at most 450px tall, scrolling inside; a single line when collapsed.
+.toc {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: none;
+  min-height: auto;
+  max-height: 450px;
+
+  &:has(button.toc-header.collapsed) {
+    flex: 0 0 1.4rem;
+    height: 1.4rem;
+    max-height: 1.4rem;
+    min-height: 1.4rem;
+  }
+}
+
+// Entries are dimmed; the sections on screen are brighter.
+ul.toc-content.overflow {
+  max-height: calc(100% - 2rem);
+  overflow-y: auto;
+
+  & > li > a {
+    font-size: 0.85rem;
+    opacity: 0.35;
+
+    &.in-view {
+      opacity: 0.75;
     }
   }
 }
 
-.tagslink-container {
-  .tags-link {
-    a {
-      color: var(--tag-color);
+// Backlinks ("Mentioned by"): fills the rest of the right sidebar, at least 170px tall.
+.backlinks {
+  display: flex;
+  flex-direction: column;
+  flex: 1 2 auto;
+  height: 100%;
+  min-height: 170px;
+
+  & > h3 {
+    flex-shrink: 0;
+  }
+
+  & > ul.overflow {
+    margin: 0.5rem 0 0.2rem 0;
+    overflow-y: auto;
+    // the general `ul.overflow` limit, not the backlinks one
+    max-height: 100%;
+    min-height: 250px;
+
+    & > li > a {
+      font-size: 0.85rem;
+
+      &.thoughts-link {
+        color: var(--sidebar-title);
+      }
+    }
+  }
+}
+
+// Recent notes: a compact list of titles in the thoughts color. The list does not scroll on
+// its own, so the margins of its first and last titles merge with its own.
+.recent-notes {
+  & > ul.recent-ul {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+    padding-left: 0;
+    overflow-y: visible;
+
+    & > li {
+      margin: 0.1rem 0;
+
+      .section > .desc > a {
+        font-size: 0.85rem;
+        line-height: 1.2;
+        color: var(--sidebar-title);
+        background-color: transparent;
+        display: inline-block;
+        margin: 0;
+        padding: 0;
+      }
     }
   }
 
-  .thoughts-link {
-    a {
-      color: var(--sidebar-title);
+  // the "see more" link
+  p > a {
+    color: var(--sidebar-title);
+    font-size: 1rem;
+    margin-top: 0.1rem;
+    display: inline-block;
+  }
+
+  & > p {
+    margin-top: 0;
+    margin-bottom: 5px;
+  }
+}
+
+// Lists of pages (folder and tag pages): each entry marked by a bar in the tag color, its
+// date beside the title and its tags on the line below.
+ul.section-ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.5em;
+}
+
+li.section-li {
+  position: relative;
+  padding-left: 1em;
+  margin-left: 0.5em;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    bottom: 0.5em;
+    width: 3px;
+    background-color: var(--tag-color);
+    border-radius: 2px;
+  }
+
+  & > .section {
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+
+    @media all and ($mobile) {
+      & > .tags {
+        display: none;
+      }
+    }
+
+    & .meta {
+      margin: 0;
+      font-size: 1rem;
+      opacity: 0.6;
+      white-space: nowrap;
     }
   }
+}
+
+.section {
+  // a page title in a list: h2 on folder and tag pages, h3 on the tag index
+  & :is(h2, h3) a[href*="thoughts/"] {
+    color: var(--sidebar-title);
+  }
+
+  // a listed page's tags: 5px around them (the top is set below)
+  & > .tags {
+    margin: 5px;
+  }
+}
+
+// Tags: plain text in the tag color; a tag page's heading keeps the highlight.
+.section-li > .section > .tags {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  margin-top: 0.2rem;
+  gap: 0.1rem;
+}
+
+a.internal.tag-link {
+  color: var(--tag-color);
+  font-weight: normal;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  background-color: transparent;
+}
+
+h2.tag-header > a.internal.tag-link {
+  background-color: var(--highlight);
+  font-size: 1.2rem;
+}
+
+h2.tag-header.bottom {
+  margin-bottom: 0.2rem;
+}
+
+// Footer: the profile links in a three-column grid, then the link back to the top.
+footer {
+  text-align: left;
+  opacity: 0.7;
+  padding-top: 0.5rem;
+
+  & ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    margin-top: -1rem;
+  }
+}
+
+// the rule above the footer links sits close under the page
+footer hr {
+  margin-top: 2px !important;
+}
+
+.footer-links {
+  display: grid !important;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.5rem 0.05rem;
+  list-style: none;
+}
+
+.footer-links li a {
+  color: var(--tertiary);
+  opacity: 0.7;
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+// The comments draw their own rule (quartz/custom/upstream.tsx), so the page's rule between
+// the article and the comments is not shown.
+.page-footer hr {
+  margin: 1rem auto !important;
+}
+
+main.center > hr {
+  display: none;
 }

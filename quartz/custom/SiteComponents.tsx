@@ -1,0 +1,78 @@
+import {
+  QuartzComponent,
+  QuartzComponentConstructor,
+  QuartzComponentProps,
+} from "../components/types"
+import { joinSegments, pathToRoot } from "../util/path"
+
+/** The site title in the left sidebar: the logo, then the site name, both linking home. */
+export const PageTitle = (() => {
+  const PageTitle: QuartzComponent = ({ fileData, cfg }: QuartzComponentProps) => {
+    const title = cfg.pageTitle
+    const baseDir = pathToRoot(fileData.slug!)
+    return (
+      <h2 class="page-title">
+        <a href={baseDir}>
+          <img class="Logo" src={joinSegments(baseDir, "static/carlisia-campos.png")} alt={title} />
+        </a>
+        <a href={baseDir}>
+          <a class="name-title" href={baseDir}>
+            {title}
+          </a>
+        </a>
+      </h2>
+    )
+  }
+  PageTitle.css = `
+.page-title {
+  font-size: 1.75rem;
+  margin: 0;
+  font-family: var(--titleFont);
+}
+`
+  return PageTitle
+}) satisfies QuartzComponentConstructor
+
+/** Links to the tag index and to the thoughts section, shown under the search box. */
+export const TagsLink = (() => {
+  const TagsLink: QuartzComponent = () => (
+    <nav class="tagslink-container">
+      <div class="tags-link">
+        <a href="/tags/">{"\u{1F3F7}\uFE0F tags"}</a>
+      </div>
+      <div class="thoughts-link">
+        <a href="/thoughts/">{"\u{1F9E0} thoughts"}</a>
+      </div>
+    </nav>
+  )
+  return TagsLink
+}) satisfies QuartzComponentConstructor
+
+export interface FooterOptions {
+  /** Link text to URL, shown in a three-column grid. */
+  links: Record<string, string>
+}
+
+/** The page footer: a rule, the site's profile links, and a link back to the top. */
+export const Footer = ((opts: FooterOptions) => {
+  const Footer: QuartzComponent = ({ displayClass }: QuartzComponentProps) => (
+    <footer class={displayClass ?? ""}>
+      <hr />
+      <ul class="footer-links">
+        {Object.entries(opts.links).map(([text, link]) => (
+          <li>
+            <a href={link}>{text}</a>
+          </li>
+        ))}
+      </ul>
+      <p></p>
+      <ul>
+        <li>
+          <p></p>
+          <a href="#">{"Scroll to top \u2191"}</a>
+        </li>
+      </ul>
+    </footer>
+  )
+  return Footer
+}) satisfies QuartzComponentConstructor<FooterOptions>

@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+#
+# Site configuration: only what differs from quartz.config.default.yaml. The page layout,
+# the site's own components (quartz/custom/) and its comments, recent-notes and tag-list
+# settings are in quartz.ts.
+extends: default
+configuration:
+  pageTitle: Carlisia Campos
+  pageTitleSuffix: " - Carlisia Campos"
+  enableSPA: true
+  enablePopovers: true
+  prefetch: "off"
+  analytics:
+    provider: plausible
+  locale: en-US
+  baseUrl: grokkingtech.io
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      header:
+        name: Inter
+      body: IBM Plex Mono
+      code: Fira Code
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#f4f4f4"
+        gray: "#b8b8b8"
+        darkgray: "#707070"
+        dark: "#2b2b2b"
+        secondary: "#825ce5"
+        tertiary: "#487f89"
+        highlight: rgba(168, 51, 130, 0.10)
+        textHighlight: "#cb6ce688"
+      darkMode:
+        light: "#1a1a1d"
+        lightgray: "#2a2a2d"
+        gray: "#4f4f4f"
+        darkgray: "#dcdcdc"
+        dark: "#ffffff"
+        secondary: "#a83382"
+        tertiary: "#5f81ff"
+        highlight: rgba(130, 92, 229, 0.10)
+        textHighlight: "#487f8988"
+  links:
+    markdownLinkResolution: shortest
+    openLinksInNewTab: true
+    lazyLoad: true
+    disableBrokenWikilinks: false
+plugins:
+  - source: "@quartz-community/created-modified-date"
+    options:
+      defaultDateType: created
+  # GitHub-flavored Markdown runs after Obsidian-flavored Markdown, as it did in Quartz 4.5:
+  # its smart quotes then see wikilinks as links with text, so "[[note|LLM]]'s" gets an
+  # apostrophe rather than an opening quote.
+  - source: "@quartz-community/github-flavored-markdown"
+    order: 45
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    options:
+      enableInHtmlEmbed: true
+      enableCheckbox: false
+      strictLineBreaks: true
+      blockWrappers: false
+      diagramRenderer: mermaid
+  - source: "@quartz-community/og-image"
+    options:
+      colorScheme: darkMode
+      width: 1200
+      height: 630
+  - source: "@quartz-community/folder-page"
+    options:
+      showFolderCount: false
+  # quartz.ts places these from quartz/custom/: the site's own page title and footer, and
+  # changed copies of the graph and backlinks. The graph plugin must stay off, or its own
+  # script would run beside the changed copy.
+  - source: "@quartz-community/page-title"
+    enabled: false
+  - source: "@quartz-community/footer"
+    enabled: false
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/backlinks"
+    enabled: false
+  # Not used by this site.
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/spacer"
+    enabled: false
+  - source: "@quartz-community/cname"
+    enabled: false
+  - source: "@quartz-community/canvas-page"
+    enabled: false
+  - source: "@quartz-community/bases-page"
+    enabled: false
+  - source: "@quartz-community/unlisted-pages"
+    enabled: false
+  - source: "@quartz-community/encrypted-pages"
+    enabled: false

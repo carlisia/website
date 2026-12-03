@@ -22,8 +22,8 @@ export default {
       quote: "Quote",
     },
     backlinks: {
-      title: "Mentioned by",
-      noBacklinksFound: "No mentions found",
+      title: "Backlinks",
+      noBacklinksFound: "No backlinks found",
     },
     themeToggle: {
       lightMode: "Light mode",
@@ -33,7 +33,7 @@ export default {
       title: "Reader mode",
     },
     explorer: {
-      title: "Explore My Notes",
+      title: "Explorer",
     },
     footer: {
       createdWith: "Created with",
