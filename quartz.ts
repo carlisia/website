@@ -8,6 +8,7 @@ import { Darkmode } from "@quartz-community/darkmode"
 import { Explorer } from "@quartz-community/explorer"
 import { ReaderMode } from "@quartz-community/reader-mode"
 import { Search } from "@quartz-community/search"
+import { StackedPages } from "@quartz-community/stacked-pages"
 import { TableOfContents } from "@quartz-community/table-of-contents"
 import { Arrows } from "./quartz/custom/arrows"
 import { LegacyUrls, withLegacyOgImages } from "./quartz/custom/legacyUrls"
@@ -132,6 +133,7 @@ const note = {
     TagList(),
   ],
   afterBody: [
+    StackedPages() as QuartzComponent,
     when(
       (page) => slugOf(page) !== "index",
       Comments({
@@ -168,7 +170,7 @@ const list = {
     ArticleTitle() as QuartzComponent,
     ContentMeta() as QuartzComponent,
   ],
-  afterBody: [] as QuartzComponent[],
+  afterBody: [StackedPages() as QuartzComponent],
   left: [
     PageTitle(),
     Component.DesktopOnly(Search() as QuartzComponent),

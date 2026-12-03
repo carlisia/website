@@ -87,6 +87,9 @@ plugins:
     enabled: false
   - source: "@quartz-community/backlinks"
     enabled: false
+  # Tabs along the page edges for the pages visited in this browser tab; placed in quartz.ts.
+  - source: "@quartz-community/stacked-pages"
+    enabled: true
   # Not used by this site.
   - source: "@quartz-community/note-properties"
     enabled: false
