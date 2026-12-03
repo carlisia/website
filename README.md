@@ -8,6 +8,6 @@ To note: while the content of this repository is published under a [Creative Com
 
 ## Built with
 
-- [Quartz 4 - static site generator](https://quartz.jzhao.xyz/)
+- [Quartz 5 - static site generator](https://quartz.jzhao.xyz/)
 
 - [Netlify - deployment](https://www.netlify.com/)
