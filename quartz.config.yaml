@@ -87,6 +87,13 @@ plugins:
     enabled: false
   - source: "@quartz-community/backlinks"
     enabled: false
+  # No redirect at a page's mixed-case address: Netlify serves addresses ignoring case, so it
+  # would replace the lowercase page and redirect to itself. Netlify's own 301 to lowercase
+  # already covers those addresses.
+  - source: "@quartz-community/alias-redirects"
+    enabled: true
+    options:
+      enableCaseRedirects: false
   # Tabs along the page edges for the pages visited in this browser tab; placed in quartz.ts.
   - source: "@quartz-community/stacked-pages"
     enabled: true
