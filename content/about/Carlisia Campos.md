@@ -28,7 +28,7 @@ socialImage: carlisia-campos.png
 
 - Researching, thinking and writing on the convergence of **AI** (agentic systems), **distributed systems**, cognitive systems, collective intelligence, and **consciousness**
 - Expanding this digital garden
-- Preparing for my [[gophercon 2025#goroutines-and-cells-lessons-in-goal-directed-systems|GopherCon presentation]] in NYC on August 2025
+- Preparing for my [[gophercon NYC#goroutines-and-cells-lessons-in-goal-directed-systems|GopherCon presentation]] in NYC on August 2025
 - Daring myself to experiment with communicating my ideas through video
 
 ## 🧠 Tech

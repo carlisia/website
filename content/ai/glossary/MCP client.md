@@ -31,7 +31,7 @@ An **MCP client** is the component of the [[model context protocol|Model Context
 - **Security context** – Operates within the host's authentication and permission model
 - **Decoupling** – Separates what the agent wants to do from how the tool is actually implemented
 
-The MCP client doesn't decide which tool should be used - that reasoning happens in the [[large-language-model-llm|LLM]] that powers the AI agent. Instead, it ensures that once a tool is chosen, the call happens reliably and in a consistent format.
+The MCP client doesn't decide which tool should be used - that reasoning happens in the [[large language model (llm)|LLM]] that powers the AI agent. Instead, it ensures that once a tool is chosen, the call happens reliably and in a consistent format.
 
 ```text
 LLM: "I need to call weather_api with location='NYC'"

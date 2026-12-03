@@ -18,7 +18,7 @@ This content aims to fill that gap with frameworks, decision tools, and implemen
 
 ## Developer empathy and honest trade-offs
 
-The content doesn’t treat MCP as a silver bullet. It acknowledges challenges and limitations rather than promoting MCP universally. The [[static/mcp-adoption-guide.png|adoption guide]] in particular explicitly identifies use cases where MCP is not appropriate. The [[the role of intention in architecting MCP servers|intention article]] highlights how building for [[AI system|AI systems]] require a process mindset different from our good ol' agile. Most examples include failure modes and what can go wrong.
+The content doesn’t treat MCP as a silver bullet. It acknowledges challenges and limitations rather than promoting MCP universally. The [[the mcp server practical guide for adoption|adoption guide]] in particular explicitly identifies use cases where MCP is not appropriate. The [[the role of intention in architecting MCP servers|intention article]] highlights how building for [[AI system|AI systems]] require a process mindset different from our good ol' agile. Most examples include failure modes and what can go wrong.
 
 ## Enterprise perspective
 
@@ -70,7 +70,7 @@ These entries establish baseline knowledge with clear definitions, characteristi
 
 ### Understanding: the strategy
 
-The [[the strategic case for building MCP servers|strategic case for building MCP servers]] article provides the foundational argument for why developers should adopt the [[mcp protocol|MCP protocol]], positioning it as a response to fundamental challenges in AI infrastructure. It addresses architectural pain points: integration fragmentation, context delivery chaos, tool interface drift, security gaps, and deployment complexity.
+The [[the strategic case for building MCP servers|strategic case for building MCP servers]] article provides the foundational argument for why developers should adopt the [[model context protocol|MCP protocol]], positioning it as a response to fundamental challenges in AI infrastructure. It addresses architectural pain points: integration fragmentation, context delivery chaos, tool interface drift, security gaps, and deployment complexity.
 
 The article articulates why standardization matters, explaining a 6-step client-server interaction model.
 
