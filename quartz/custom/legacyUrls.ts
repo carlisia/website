@@ -24,17 +24,6 @@ function tagPageSlug(tag: string, allTags: Set<string>): FullSlug {
   return joinSegments("tags", tag, hasChildren ? "index" : "") as FullSlug
 }
 
-async function isCaseSensitive(dir: string): Promise<boolean> {
-  await fs.promises.mkdir(dir, { recursive: true })
-  const probe = path.join(dir, `.Case-Probe-${process.pid}-${Math.random().toString(36).slice(2)}`)
-  await fs.promises.writeFile(probe, "")
-  try {
-    return !fs.existsSync(path.join(dir, path.basename(probe).toLowerCase()))
-  } finally {
-    await fs.promises.rm(probe, { force: true })
-  }
-}
-
 function redirectStub(from: FullSlug, to: FullSlug): string {
   const url = resolveRelative(from, to)
   return `<!DOCTYPE html>
@@ -106,14 +95,13 @@ export function legacyAddresses(content: ProcessedContent[]): Map<string, FullSl
  * case it was published and in lowercase (Netlify redirects a URL with capitals to its
  * lowercase form before it looks for a file), and copies the content-hashed stylesheet and
  * scripts to the unhashed names Quartz 4.5 used. A redirect never replaces a page Quartz 5
- * emits: on a case-insensitive file system, an address that differs from a page's only in
+ * emits: Netlify ignores case when serving, so an address differing from a page's only in
  * case is skipped.
  */
 export const LegacyUrls: QuartzEmitterPlugin = () => ({
   name: "LegacyUrls",
   async *emit(ctx, content) {
-    const caseSensitive = await isCaseSensitive(ctx.argv.output)
-    const key = (slug: string) => (caseSensitive ? slug : slug.toLowerCase())
+    const key = (slug: string) => slug.toLowerCase()
 
     const taken = new Set<string>()
     for (const [, file] of content) {
@@ -159,13 +147,12 @@ export function withLegacyOgImages(emitter: QuartzEmitterPluginInstance): void {
       yield* await result
     }
 
-    const caseSensitive = await isCaseSensitive(ctx.argv.output)
     for (const [, file] of content) {
       const rel = file.data.relativePath
       const slug = file.data.slug
       if (!rel || !slug || !rel.endsWith(".md")) continue
       const from = v4SlugifyFilePath(rel)
-      if (caseSensitive ? from === slug : from.toLowerCase() === slug.toLowerCase()) continue
+      if (from.toLowerCase() === slug.toLowerCase()) continue
       const source = joinSegments(ctx.argv.output, `${slug}-og-image.webp`)
       if (!fs.existsSync(source)) continue
       const dest = joinSegments(ctx.argv.output, `${from}-og-image.webp`) as FilePath
