@@ -63,10 +63,14 @@ export const Backlinks = () =>
     return node
   })
 
-/** Recent notes as a compact list of titles: no dates, no tags, no heading around a title. */
+/**
+ * Recent notes as a compact list of titles: no dates, no tags, no heading around a title, and
+ * no hover preview on a title.
+ */
 export const RecentNotes = (opts: Partial<RecentNotesOptions>) =>
   decorate(UpstreamRecentNotes({ showTags: false, ...opts }) as QuartzComponent, (node) => {
     if (isElement(node, "p", "meta")) return null
+    if (isElement(node, "a", "internal")) return withProps(node, { "data-no-popover": "true" })
     if (isElement(node, "div", "desc")) {
       const [title] = children(node)
       if (isNode(title) && title.type === "h3")

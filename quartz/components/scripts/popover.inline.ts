@@ -140,6 +140,27 @@ function setupPopovers() {
       link.removeEventListener("mouseleave", clearActivePopover)
     })
   }
+
+  // The explorer builds its note links in the browser after this runs, so its links are
+  // reached by delegation from the explorer itself rather than bound one by one.
+  for (const explorer of document.querySelectorAll(".explorer")) {
+    const onOver = (event: Event) => {
+      const link = (event.target as Element).closest?.("a.nav-file-title")
+      if (!(link instanceof HTMLAnchorElement) || link === activeAnchor) return
+      mouseEnterHandler.call(link, event as MouseEvent)
+    }
+    const onOut = (event: Event) => {
+      const from = (event.target as Element).closest?.("a.nav-file-title")
+      const to = (event as MouseEvent).relatedTarget as Node | null
+      if (from && !(to && from.contains(to))) clearActivePopover()
+    }
+    explorer.addEventListener("mouseover", onOver)
+    explorer.addEventListener("mouseout", onOut)
+    window.addCleanup(() => {
+      explorer.removeEventListener("mouseover", onOver)
+      explorer.removeEventListener("mouseout", onOut)
+    })
+  }
 }
 
 document.addEventListener("nav", setupPopovers)
