@@ -12,7 +12,7 @@ socialDescription: Learn how to build MCP servers that enable autonomous AI agen
 socialImage: goal-driven-mcp-servers.png
 ---
 
-![goal-driven-mcp-servers.png](static/goal-driven-mcp-servers.png.png)
+![goal-driven-mcp-servers.png](static/goal-driven-mcp-servers.png)
 
 **Register:** [MCP Academy PNW · Luma](https://luma.com/mcpacademypnw)
 
