@@ -6,6 +6,10 @@ import {
   RecentNotes as UpstreamRecentNotes,
   RecentNotesOptions,
 } from "@quartz-community/recent-notes"
+import {
+  StackedPages as UpstreamStackedPages,
+  StackedPagesComponentOptions,
+} from "@quartz-community/stacked-pages"
 import { TagList as UpstreamTagList } from "@quartz-community/tag-list"
 import { QuartzComponent, QuartzComponentProps } from "../components/types"
 import { PageTypePluginEntry } from "../plugins/types"
@@ -138,6 +142,49 @@ export const Graph = (opts?: Partial<GraphOptions>) => {
   }
   graph.afterDOMLoaded = script.replace(GRAPH_COLORS, SITE_GRAPH_COLORS)
   return graph
+}
+
+// The binder's rules, as the stacked-pages plugin ships them. Opening a page: a page that
+// already has a tab makes that tab current wherever it is, and a new page's tab goes right after
+// the current one. Clicking a tab: that tab becomes current before the page opens. Tabs after
+// the current one are drawn on the right edge.
+const BINDER_OPEN =
+  "if(e>=0)t.tabs[e].title=n,t.activeIndex=e;else{let F={slug:D,title:n},i=t.activeIndex+1;" +
+  "for(t.tabs.splice(i,0,F),t.activeIndex=i;t.tabs.length>r.maxTabs;)" +
+  "t.activeIndex>0?(t.tabs.shift(),t.activeIndex--):t.tabs.pop()}"
+const BINDER_CLICK = "D.activeIndex=u,E(D);let t=new URL("
+// The site's rules: the page opened always ends the trail, so every tab is on the left and the
+// order is the order of last visits. A page that already has a tab moves to the end, and past
+// maxTabs the earliest tabs are dropped. Clicking a tab only opens its page, which then moves
+// to the end.
+const SITE_BINDER_OPEN =
+  "e>=0&&t.tabs.splice(e,1),t.tabs.push({slug:D,title:n})," +
+  "t.tabs.length>r.maxTabs&&t.tabs.splice(0,t.tabs.length-r.maxTabs)," +
+  "t.activeIndex=t.tabs.length-1;"
+const SITE_BINDER_CLICK = "let t=new URL("
+
+/**
+ * The binder with every tab on the left. It patches the stacked-pages plugin's script; the
+ * build fails if the script no longer contains the rules it replaces, so an upgrade that
+ * changes them is noticed rather than silently bringing back tabs on the right.
+ */
+export const StackedPages = (opts?: Partial<StackedPagesComponentOptions>) => {
+  const binder = UpstreamStackedPages(opts) as QuartzComponent
+  let script = String(binder.afterDOMLoaded ?? "")
+  for (const [rule, site] of [
+    [BINDER_OPEN, SITE_BINDER_OPEN],
+    [BINDER_CLICK, SITE_BINDER_CLICK],
+  ]) {
+    if (script.split(rule).length !== 2) {
+      throw new Error(
+        "quartz/custom/upstream.tsx: the stacked-pages plugin's tab rules have changed; " +
+          "update BINDER_OPEN and BINDER_CLICK to the new stacked-pages script",
+      )
+    }
+    script = script.replace(rule, site)
+  }
+  binder.afterDOMLoaded = script
+  return binder
 }
 
 function findPageType(pageTypes: PageTypePluginEntry[] | undefined, name: string) {

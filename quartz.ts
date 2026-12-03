@@ -8,7 +8,6 @@ import { Darkmode } from "@quartz-community/darkmode"
 import { Explorer } from "@quartz-community/explorer"
 import { ReaderMode } from "@quartz-community/reader-mode"
 import { Search } from "@quartz-community/search"
-import { StackedPages } from "@quartz-community/stacked-pages"
 import { TableOfContents } from "@quartz-community/table-of-contents"
 import { Arrows } from "./quartz/custom/arrows"
 import { LegacyUrls, withLegacyOgImages } from "./quartz/custom/legacyUrls"
@@ -20,6 +19,7 @@ import {
   Comments,
   Graph,
   RecentNotes,
+  StackedPages,
   TagList,
   customizeFolderPages,
   customizeTagPages,
