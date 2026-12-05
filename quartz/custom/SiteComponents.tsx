@@ -13,7 +13,7 @@ export const PageTitle = (() => {
     return (
       <h2 class="page-title">
         <a href={baseDir}>
-          <img class="Logo" src={joinSegments(baseDir, "static/carlisia-campos.png")} alt={title} />
+          <img class="Logo" src={joinSegments(baseDir, "static/carlisia-campos.jpeg")} alt={title} />
         </a>
         <a href={baseDir}>
           <a class="name-title" href={baseDir}>
