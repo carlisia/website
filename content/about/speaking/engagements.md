@@ -11,6 +11,10 @@ socialDescription: Technical conference talks on AI systems (MCP), Go concurrenc
 
 ### Past
 
+#### 2026
+
+- [[cup o go|Cup o' Go podcast: episode 184]]
+
 #### 2025
 
 - [[gophercon NYC|Gophercon NYC: goroutines and cells]]
@@ -19,17 +23,16 @@ socialDescription: Technical conference talks on AI systems (MCP), Go concurrenc
 
 #### 2021
 
-- [Open Source as a Means of Foolproofing Your Career - YouTube](https://www.youtube.com/watch?v=HOiWOs5d-1Q)
+- [Open Source as a Means of Foolproofing Your Career - Global Tech Women](https://www.youtube.com/watch?v=HOiWOs5d-1Q)
 
 #### 2019
 
-- [KubeCon Shanghai 2019](https://www.youtube.com/watch?v=kRKIJztOosQ)
+- [Plan to Fail: A Good Captain Doesn’t Sail Without Life Rafts - KubeCon Shanghai](https://www.youtube.com/watch?v=kRKIJztOosQ)
 
 #### 2018
 
-- [0111 CTO Conference San Diego 2018](https://speakerdeck.com/carlisia/why-are-your-developers-looking-at-kubernetes-behind-your-back)
+- [Why are your Developers Looking at Kubernetes Behind your Back - 0111 CTO Conference San Diego](https://speakerdeck.com/carlisia/why-are-your-developers-looking-at-kubernetes-behind-your-back)
 
 #### 2017
 
-- [Gophercon Brasil 2017](https://speakerdeck.com/carlisia/the-life-of-a-safe-gopher)
-
+- [The Life of a Safe Gopher - Gophercon Brasil](https://speakerdeck.com/carlisia/the-life-of-a-safe-gopher)

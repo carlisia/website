@@ -1,0 +1,27 @@
+---
+title: "Cup o' Go: episode 184"
+description: Guest on the Cup o' Go podcast, episode 184, with Jonathan Hall and Shay Nehmad. Topics include moving from Rails to Go, GoBridge, co-hosting Go Time, sharing work as an invitation, and Kubernetes backup and restore with Velero.
+aliases:
+  - "Cup o' Go: episode 184"
+tags:
+  - podcast
+  - go
+  - community
+  - kubernetes
+  - 2026
+socialDescription: Guest on Cup o' Go episode 184. Go origin story, GoBridge, how Go Time started, sharing work as an invitation, and what Velero taught me about backup and restore.
+---
+
+I was a guest on [Cup o' Go](https://cupogo.dev/), with Jonathan Hall and Shay Nehmad. It had been years since I sat on the guest side of a Go podcast, and I had forgotten how much fun it is.
+
+Listen: [Obscure security updates, Laravel Go, and interview the Go Time OG, Carlisia Campos](https://cupogo.dev/episodes/obscure-security-updates-laravel-go-and-interview-the-go-time-og-carlisia-campos) (episode 184). The interview starts around the 21 minute mark.
+
+## What we talked about
+
+- **How I got to Go.** I was a Rails developer, tired of twenty five ways to do one thing and dependency updates that took forever. At GopherCon 2015 I watched [Abhishek Kona's talk on rebuilding Parse in Go](https://go.dev/blog/gophercon2015), and every pain point he listed was one of mine. Sold.
+- **GoBridge.** I was one of its founders. For about two years all of my spare time went there: teaching Go and learning Go at the same time.
+- **Go Time.** Right place, right time. The Changelog needed someone in the Go community, and my name kept coming up because I was always raising my hand for something. I was the one on the show asking "ok, but what is this for?" Every room needs one.
+- **Sharing is an invitation.** Not marketing. If you are making something good that serves people, invite them to come see it.
+- **Velero.** The backup is the part that makes us feel good. If you have never run the restore, did you back anything up? Also: why GitOps does not replace it.
+
+They asked for my favorite third-party Go tool, and I blanked. So now they have to have me back for part two.
