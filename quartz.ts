@@ -157,7 +157,7 @@ const note = {
     Component.DesktopOnly(Search() as QuartzComponent),
     toolbar,
     Component.DesktopOnly(when(inThoughts, thoughts("Recent Thinking", 8))),
-    when((page) => slugOf(page) === "index", thoughts("Latest Thoughts", 3)),
+    Component.DesktopOnly(when((page) => slugOf(page) === "index", thoughts("Latest Thoughts", 3))),
     when((page) => !inThoughts(page), explorer),
   ],
   right: [graph, Component.DesktopOnly(TableOfContents() as QuartzComponent), Backlinks()],
@@ -175,7 +175,7 @@ const list = {
     PageTitle(),
     Component.DesktopOnly(Search() as QuartzComponent),
     toolbar,
-    when(inThoughts, thoughts("Recent Thinking", 8)),
+    Component.DesktopOnly(when(inThoughts, thoughts("Recent Thinking", 8))),
     when((page) => !inThoughts(page), explorer),
   ],
   right: [

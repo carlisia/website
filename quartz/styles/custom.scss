@@ -108,6 +108,13 @@ article :is(h1, h2, h3, h4, h5, h6) > a[role="anchor"] {
   background-color: transparent;
 }
 
+// The logo takes 80% of the sidebar's width, centered over the site name.
+.Logo {
+  display: block;
+  width: 80%;
+  margin: 1rem auto;
+}
+
 // Page title: logo above the site name.
 .name-title {
   position: relative;
@@ -130,15 +137,25 @@ article :is(h1, h2, h3, h4, h5, h6) > a[role="anchor"] {
 
 @media screen and ($mobile) {
   .Logo {
-    max-height: 185px;
-    min-height: 150px;
-    max-width: 200px;
-    min-width: 150px;
+    max-height: 160px;
+    min-height: 120px;
+    max-width: 160px;
+    min-width: 120px;
     white-space: nowrap;
   }
 
   .tagslink-container .thoughts-link {
     margin-top: 1rem;
+  }
+
+  // The page title sits close under the site header: no room below the sidebar, and a
+  // small margin above the title instead of the 2rem every h1 gets.
+  .sidebar.left {
+    padding-bottom: 0;
+  }
+
+  .page-header .article-title {
+    margin-top: 0.5rem;
   }
 }
 
