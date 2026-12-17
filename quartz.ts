@@ -10,6 +10,7 @@ import { ReaderMode } from "@quartz-community/reader-mode"
 import { Search } from "@quartz-community/search"
 import { TableOfContents } from "@quartz-community/table-of-contents"
 import { Arrows } from "./quartz/custom/arrows"
+import { Codapi, CodapiEditor } from "./quartz/custom/codapi"
 import { LegacyUrls, withLegacyOgImages } from "./quartz/custom/legacyUrls"
 import { addRootRelativeLinks } from "./quartz/custom/rootRelativeLinks"
 import { Footer, PageTitle, TagsLink } from "./quartz/custom/SiteComponents"
@@ -34,7 +35,7 @@ const config = await loadQuartzConfig()
 
 config.plugins.transformers.push(Arrows(), TagCase())
 addRootRelativeLinks(config.plugins.transformers)
-config.plugins.emitters.push(LegacyUrls())
+config.plugins.emitters.push(LegacyUrls(), CodapiEditor())
 const ogImages = config.plugins.emitters.find((e) => e.name === "CustomOgImages")
 if (!ogImages) throw new Error("quartz.ts: the og-image plugin must stay enabled")
 withLegacyOgImages(ogImages)
@@ -134,6 +135,7 @@ const note = {
   ],
   afterBody: [
     StackedPages() as QuartzComponent,
+    Codapi(),
     when(
       (page) => slugOf(page) !== "index",
       Comments({

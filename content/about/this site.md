@@ -91,6 +91,10 @@ I found it ingenious that a tool would hook comments on my pages directly to GH 
 
 My favorite feature: I can turn comments on/off per page!
 
+### Runnable code
+
+Some code snippets on this site can be edited and run right on the page. [Codapi](https://codapi.org/) runs the code in a sandbox and sends back the output, and [CodeMirror](https://codemirror.net/) is the editor you type into. Both are open source. 🙏
+
 ### Editing
 
 Any markdown editor will work. I happen to prefer these, which I use interchangeably, and sometimes simultaneously:

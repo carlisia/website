@@ -39,8 +39,16 @@
     "quartz": "./quartz/bootstrap-cli.mjs"
   },
   "dependencies": {
+    "@antonz/codapi": "0.20.1",
     "@clack/prompts": "^1.8.0",
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-go": "6.0.1",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
     "@floating-ui/dom": "^1.7.4",
+    "@lezer/highlight": "1.2.5",
     "@myriaddreamin/rehype-typst": "^0.7.0",
     "@napi-rs/simple-git": "1.2.0",
     "@quartz-community/alias-redirects": "^1.0.3",
