@@ -69,10 +69,24 @@ export const Footer = ((opts: FooterOptions) => {
       <ul>
         <li>
           <p></p>
-          <a href="#">{"Scroll to top \u2191"}</a>
+          <a href="#" class="scroll-to-top">
+            {"Scroll to top \u2191"}
+          </a>
         </li>
       </ul>
     </footer>
   )
+  // The link scrolls the window itself. Left to the SPA router, "#" re-renders the page,
+  // which reloads the comments widget while the smooth scroll to the top is still running.
+  // The listener sits on document, so it runs before the router's on window.
+  Footer.afterDOMLoaded = `
+document.addEventListener("click", (event) => {
+  const link = event.target.closest && event.target.closest("a.scroll-to-top")
+  if (!link || event.ctrlKey || event.metaKey) return
+  event.preventDefault()
+  event.stopPropagation()
+  window.scrollTo({ top: 0 })
+})
+`
   return Footer
 }) satisfies QuartzComponentConstructor<FooterOptions>
