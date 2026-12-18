@@ -11,4 +11,4 @@ This is a collection of content I come across and find valuable for delivering g
 
 I got [[gophercon NYC|my first Gophercon submission]] (that wasn't a lightning talk) accepted (the first time I even tried) using this framework:
 
-- [GoBridge's Talk Framework Worksheet](https://gobridge.org/Talks)
+- [GoBridge's Talk Framework Worksheet](https://gobridge.org/Talks) (more on [[gobridge|GoBridge]])

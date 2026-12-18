@@ -4,7 +4,7 @@ description: "Guest on Full Stack Journey, episode 49, with Nolan Brubaker: Kube
 event: Full Stack Journey
 eventDate: 2020-12-15
 kind: podcast
-cover: /static/speaking/full-stack-journey.png
+cover: /static/speaking/full-stack-journey-049.jpg
 aliases:
   - "Full Stack Journey 049: Kubernetes backup and data protection with Velero"
 tags:
@@ -14,7 +14,10 @@ tags:
   - 2020
 ---
 
-Nolan Brubaker and I were guests on Full Stack Journey, a Packet Pushers podcast, to talk about Kubernetes backup and data protection with Velero, and how to get started with the project or get involved in it.
+An episode of Full Stack Journey, a Packet Pushers podcast, about Kubernetes backup and data protection with [[velero|Velero]], and how to get started with the project or get involved in it. Guests:
+
+- Carlisia Campos ([carlisia](https://github.com/carlisia))
+- Nolan Brubaker ([nrb](https://github.com/nrb))
 
 <audio class="speaking-audio" controls preload="none" src="https://media.blubrry.com/packetpushers/content.blubrry.com/packetpushers/FSJ_049_Kubernetes_Backup_And_Data_Protection_With_Open-Source_Velero.mp3" title="Full Stack Journey 049"></audio>
 

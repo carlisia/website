@@ -13,7 +13,10 @@ tags:
   - 2019
 ---
 
-Recording of my talk at KubeCon Shanghai.
+Recording of my talk at KubeCon Shanghai on planning for disaster recovery in Kubernetes with [[velero|Velero]]. Speakers:
+
+- Carlisia Campos ([carlisia](https://github.com/carlisia))
+- Steven Wong ([cantbewong](https://github.com/cantbewong))
 
 ![Plan to Fail: A Good Captain Doesn't Sail Without Life Rafts](https://www.youtube.com/watch?v=kRKIJztOosQ)
 

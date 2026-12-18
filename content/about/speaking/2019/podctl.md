@@ -14,7 +14,10 @@ tags:
   - 2019
 ---
 
-I was a guest on PodCTL, the Kubernetes podcast hosted by Brian Gracely, to talk about Velero: where the project came from, and how it backs up and migrates Kubernetes applications.
+I was a guest on PodCTL, the Kubernetes podcast, to talk about [[velero|Velero]]: where the project came from, and how it backs up and migrates Kubernetes applications. On the episode:
+
+- Brian Gracely ([bgracely](https://github.com/bgracely)), host
+- Carlisia Campos ([carlisia](https://github.com/carlisia))
 
 <audio class="speaking-audio" controls preload="none" src="https://www.buzzsprout.com/110399/episodes/986641-understanding-project-velero-formerly-ark.mp3" title="PodCTL: Understanding Project Velero (formerly Ark)"></audio>
 

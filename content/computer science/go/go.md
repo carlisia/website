@@ -31,5 +31,7 @@ aliases:
 - [golang-dev - Google Groups](https://groups.google.com/g/golang-dev)
 - [Online/offline communities maintained by GoBridge](https://gobridge.org/Communities)
 	- [Join Gophers on Slack | Slack](https://gophers.slack.com/join/shared_invite/zt-1vukscera-OjamkAvBRDw~qgPh~q~cxQ#/shared-invite/email)
+- [[gobridge|GoBridge]]
+- [[go time|Go Time]]
 - [The Go Programming Language - Reddit](https://www.reddit.com/r/golang/)
 - [Newest 'go' Questions - Stack Overflow](https://stackoverflow.com/questions/tagged/go)

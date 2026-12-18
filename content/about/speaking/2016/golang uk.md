@@ -14,7 +14,7 @@ tags:
   - 2016
 ---
 
-Recording of my talk at the Golang UK Conference 2016, the conference now called GopherCon UK.
+Recording of my talk at the Golang UK Conference 2016, the conference now called GopherCon UK. It is about [[gobridge|GoBridge]], which I helped start.
 
 ![GoBridge and the Go Community: Initiatives and Opportunities](https://www.youtube.com/watch?v=ImF_jDpjFNw)
 

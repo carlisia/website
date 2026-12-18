@@ -12,7 +12,13 @@ socialDescription: ACM-W panel on "Women Driving Innovation in Open Source" with
 
 ## Recording
 
-Episode 17 of the ACM-W Celebrating Technology Leaders series.
+Episode 17 of the ACM-W Celebrating Technology Leaders series. On the panel:
+
+- Bushra Anjum, host
+- Carlisia Campos ([carlisia](https://github.com/carlisia))
+- Eriol Fox ([Erioldoesdesign](https://github.com/Erioldoesdesign))
+- Rizel Scarlett ([blackgirlbytes](https://github.com/blackgirlbytes))
+- Mary Grygleski ([mgrygles](https://github.com/mgrygles))
 
 ![Women Driving Innovation in Open Source](https://www.youtube.com/watch?v=GgUZ_PS6vPo)
 

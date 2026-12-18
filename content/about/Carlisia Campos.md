@@ -33,7 +33,7 @@ socialImage: carlisia-campos.jpeg
 
 ## 🧠 Tech
 
-I'm passionate about [[about/resume|building with technology]]. And I am particularly interested in questioning:
+I'm passionate about building with technology. And I am particularly interested in questioning:
 
 - are we building the right things?
   - how do we know this is true?
@@ -65,11 +65,11 @@ A: 42.
 
 ## 🎙 Community
 
-I’ve co-hosted the [Go Time](https://changelog.com/person/carlisia) and [The Podlets](https://www.thepodlets.io/) podcasts, and I love bringing thoughtful technical conversations to life in the company of other geeks.
+I’ve co-hosted the [[go time|Go Time]] and [[the podlets|The Podlets]] podcasts, and I love bringing thoughtful technical conversations to life in the company of other geeks.
 
 I speak at [[about/speaking/speaking|conferences]] and podcasts sometimes.
 
-In collaboration with other very caring people, I helped co-found [GoBridge](https://gobridge.org/) a few years back and get it off the ground and running in a sustainable way.
+In collaboration with other very caring people, I helped co-found [[gobridge|GoBridge]] a few years back and get it off the ground and running in a sustainable way.
 
 ## 🧭 Sabbatical
 

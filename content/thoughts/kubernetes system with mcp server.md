@@ -245,6 +245,9 @@ Instead of potentially outdated wiki pages, this tool acts as a chaos engineerin
 - Tests procedures in simulated environments
 - Calculates realistic RTO/RPO for each scenario
 
+> [!note] Related
+> For the planning side of this, see my KubeCon talk on [[velero|Velero]], [[kubecon shanghai|Plan to Fail: A Good Captain Doesn't Sail Without Life Rafts]].
+
 **Example output:**
 
 > Zone-A failure will trigger automatic traffic redistribution to Zone-B within 30 seconds, with replica scaling increasing capacity by 50%. On-call alerts fire immediately while data sync verification ensures zero data loss. Full recovery achievable in under 2 minutes using this tested runbook...

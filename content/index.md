@@ -12,7 +12,7 @@ socialImage: carlisia-campos.jpeg
 
 ## Hello 👋
 
-**[[about/carlisia campos|I AM]]** a software engineer with extensive experience building server-side applications in [[computer science/go/go|Go]], Kubernetes/Cloud Native technologies, [[tags/mcp|MCP]] servers, and [[tags/open-source|open source]]. As a former engineer and maintainer of the [Velero](https://github.com/vmware-tanzu/velero) and [Knative](https://github.com/knative) open source projects, I've led efforts to enhance scalability, resilience, and developer experience in complex distributed systems. Infrequently I [[engagements|speak]] at technical conferences or podcasts.
+**[[about/carlisia campos|I AM]]** a software engineer with extensive experience building server-side applications in [[computer science/go/go|Go]], Kubernetes/Cloud Native technologies, [[tags/mcp|MCP]] servers, and [[tags/open-source|open source]]. As a former engineer and maintainer of the [[velero|Velero]] and [Knative](https://github.com/knative) open source projects, I've led efforts to enhance scalability, resilience, and developer experience in complex distributed systems. Infrequently I [[about/speaking/speaking|speak]] at technical conferences and podcasts.
 
 ## Why grok? 🔮
 
