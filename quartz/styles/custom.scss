@@ -171,6 +171,14 @@ article :is(h1, h2, h3, h4, h5, h6) > a[role="anchor"] {
   font-size: 0.85rem;
 }
 
+// A page's title that wraps keeps its lines close together, with a gap before the next
+// page, so that each title reads as one entry.
+.explorer-content ul li > a:not(.folder-title) {
+  display: block;
+  line-height: 1.3;
+  padding: 0.3rem 0;
+}
+
 .folder-container {
   font-size: 0.9rem;
 }
@@ -254,8 +262,9 @@ ul.toc-content.overflow {
     padding-left: 0;
     overflow-y: visible;
 
+    // a gap between titles wider than the gap between a wrapped title's lines
     & > li {
-      margin: 0.1rem 0;
+      margin: 0.55rem 0;
 
       .section > .desc > a {
         font-size: 0.85rem;
@@ -363,6 +372,102 @@ h2.tag-header > a.internal.tag-link {
 
 h2.tag-header.bottom {
   margin-bottom: 0.2rem;
+}
+
+// Cards (the cards view of a `base` block, as on the speaking engagements page): a card shows
+// its values without their property names, the title first and in the heading font, and a
+// property without a value takes no line. A card shows a cover only when its note has one:
+// an image as a picture, a color as a band along the card's top.
+// A group's heading is its value alone, and the count of entries above the cards is not shown.
+.bases-cards-wrapper {
+  & > .bases-view-meta,
+  & .bases-card-cover.is-empty,
+  & .bases-group-property,
+  & .bases-card-label,
+  & .bases-card-row:has(.bases-empty-value) {
+    display: none;
+  }
+
+  & > .bases-group-heading {
+    margin: 1.75rem 0 0.6rem;
+    font-family: var(--headerFont);
+    font-size: 1.2rem;
+    color: var(--dark);
+  }
+
+  & .bases-card {
+    transition:
+      box-shadow 0.15s,
+      border-color 0.15s;
+
+    &:hover {
+      border-color: var(--secondary);
+    }
+  }
+
+  // The card's link is the size of the card, so that its hover preview opens beside the
+  // card. As a link without a size, it had the preview open over the card's own text.
+  & .bases-card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  & .bases-card-cover[style*="background-color"] {
+    aspect-ratio: auto !important;
+    height: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  & .bases-card-body {
+    gap: 0.3rem;
+    padding: 0.9rem 1rem 1rem;
+    height: 100%;
+  }
+
+  & .bases-card-row {
+    hyphens: manual;
+
+    &[data-property="title"] {
+      font-family: var(--headerFont);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--dark);
+      margin-bottom: 0.2rem;
+    }
+
+    // the kind of engagement (talk, panel, podcast), in the tag color at the card's foot
+    &[data-property="kind"] {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tag-color);
+    }
+  }
+}
+
+// The speaking page is its folder's page, and its cards already list the folder's notes, so
+// the folder's own list of pages below them is not shown.
+body[data-slug="about/speaking/index"] .page-listing {
+  display: none;
+}
+
+// Players in the speaking notes: a slide deck fills the text column at the deck's own shape
+// (set on the element), and an audio player fills the column.
+.speaking-slides {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 5px;
+}
+
+.speaking-audio {
+  display: block;
+  width: 100%;
 }
 
 // Footer: the profile links in a three-column grid, then the link back to the top.

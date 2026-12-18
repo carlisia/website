@@ -97,6 +97,11 @@ plugins:
   # Tabs along the page edges for the pages visited in this browser tab; placed in quartz.ts.
   - source: "@quartz-community/stacked-pages"
     enabled: true
+  # The cards on the speaking page (about/speaking): a `base` block listing the talk notes.
+  - source: "@quartz-community/bases-page"
+    enabled: true
+    options:
+      linkResolution: shortest
   # Not used by this site.
   - source: "@quartz-community/note-properties"
     enabled: false
@@ -105,8 +110,6 @@ plugins:
   - source: "@quartz-community/cname"
     enabled: false
   - source: "@quartz-community/canvas-page"
-    enabled: false
-  - source: "@quartz-community/bases-page"
     enabled: false
   - source: "@quartz-community/unlisted-pages"
     enabled: false

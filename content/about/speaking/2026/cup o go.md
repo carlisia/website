@@ -1,6 +1,10 @@
 ---
 title: "Cup o' Go: episode 184"
 description: Guest on the Cup o' Go podcast, episode 184, with Jonathan Hall and Shay Nehmad. Topics include moving from Rails to Go, GoBridge, co-hosting Go Time, sharing work as an invitation, and Kubernetes backup and restore with Velero.
+event: Cup o' Go
+eventDate: 2026-12-12
+kind: podcast
+cover: /static/speaking/cup-o-go-184.jpg
 aliases:
   - "Cup o' Go: episode 184"
 tags:
@@ -13,6 +17,8 @@ socialDescription: Guest on Cup o' Go episode 184. Go origin story, GoBridge, ho
 ---
 
 I was a guest on [Cup o' Go](https://cupogo.dev/), with Jonathan Hall and Shay Nehmad. It had been years since I sat on the guest side of a Go podcast, and I had forgotten how much fun it is.
+
+![Cup o' Go episode 184](https://www.youtube.com/watch?v=Y93udFX1vpI)
 
 Listen: [Obscure security updates, Laravel Go, and interview the Go Time OG, Carlisia Campos](https://cupogo.dev/episodes/obscure-security-updates-laravel-go-and-interview-the-go-time-og-carlisia-campos) (episode 184). The interview starts around the 21 minute mark.
 

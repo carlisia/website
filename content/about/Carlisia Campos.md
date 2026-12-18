@@ -6,7 +6,7 @@ aliases:
 tags:
 comments: false
 socialDescription: Carlisia Campos has extensive experience in Go, distributed systems, Cloud Native technologies and, recently, AI-aligned systems such as Model Context Protocol (MCP) servers. She is passionate about bridging the gap between complex technical concepts and intuitive mental models. Her work and research explore how ideas from biological and goal-directed systems can inform software design.
-socialImage: carlisia-campos.png
+socialImage: carlisia-campos.jpeg
 ---
 
 > [!success] _Just a small town girl, livin’ in a lonely world…_ 🎶 🎼
@@ -23,17 +23,17 @@ socialImage: carlisia-campos.png
 😭
 🙄
 🧨
+💃
 
 ## 🌿 What I’m cultivating now
 
 - Researching, thinking and writing on the convergence of **AI** (agentic systems), **distributed systems**, cognitive systems, collective intelligence, and **consciousness**
 - Expanding this digital garden
-- Preparing for my [[gophercon NYC#goroutines-and-cells-lessons-in-goal-directed-systems|GopherCon presentation]] in NYC on August 2025
 - Daring myself to experiment with communicating my ideas through video
 
 ## 🧠 Tech
 
-I'm passionate about building with technology. And I am particularly interested in questioning:
+I'm passionate about [[about/resume|building with technology]]. And I am particularly interested in questioning:
 
 - are we building the right things?
   - how do we know this is true?
@@ -67,7 +67,7 @@ A: 42.
 
 I’ve co-hosted the [Go Time](https://changelog.com/person/carlisia) and [The Podlets](https://www.thepodlets.io/) podcasts, and I love bringing thoughtful technical conversations to life in the company of other geeks.
 
-I speak at [[engagements|conferences]] and podcasts sometimes.
+I speak at [[about/speaking/speaking|conferences]] and podcasts sometimes.
 
 In collaboration with other very caring people, I helped co-found [GoBridge](https://gobridge.org/) a few years back and get it off the ground and running in a sustainable way.
 

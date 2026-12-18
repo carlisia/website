@@ -1,0 +1,21 @@
+---
+title: "The New Stack: Kubernetes Back Up, Restore and Migration with Velero"
+description: "Video interview with The New Stack, with Tom Spoonemore and Efri Nattel-Shay: backing up, restoring and migrating Kubernetes clusters with Velero."
+event: The New Stack
+eventDate: 2019-11-27
+kind: interview
+cover: /static/speaking/new-stack-velero-2019.jpg
+aliases:
+  - "The New Stack: Kubernetes Back Up, Restore and Migration with Velero"
+tags:
+  - interview
+  - kubernetes
+  - velero
+  - 2019
+---
+
+Tom Spoonemore, Efri Nattel-Shay and I talked with The New Stack about backing up, restoring and migrating Kubernetes clusters with Velero.
+
+![Kubernetes Back Up, Restore and Migration with Velero](https://www.youtube.com/watch?v=71NoY5CIcQ8)
+
+[Watch on YouTube](https://www.youtube.com/watch?v=71NoY5CIcQ8)

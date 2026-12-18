@@ -1,10 +1,22 @@
 ---
-title: ACM-W Open Source
+title: Women Driving Innovation in Open Source
 description: Panel discussion on "Women Driving Innovation in Open Source" hosted by ACM-W Celebrating Technology Leaders series. Exploring pathways to open source, advice for newcomers and contributors, and building inclusive and sustainable OSS communities.
+event: ACM-W Celebrating Technology Leaders
+eventDate: 2025-06-15
+kind: panel
+cover: /static/speaking/acm-w-open-source-2025.jpg
 aliases: ACM-W Open Source
 tags: [conference, 2025, open-source]
 socialDescription: ACM-W panel on "Women Driving Innovation in Open Source" with host Dr. Bushra Anjum and panelists from GitHub, Mozilla, and open source leadership. Topics include finding your path in OSS, contributor advice, and building inclusive communities.
 ---
+
+## Recording
+
+Episode 17 of the ACM-W Celebrating Technology Leaders series.
+
+![Women Driving Innovation in Open Source](https://www.youtube.com/watch?v=GgUZ_PS6vPo)
+
+[Watch on YouTube](https://www.youtube.com/watch?v=GgUZ_PS6vPo)
 
 ## Announcement
 

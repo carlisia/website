@@ -1,6 +1,10 @@
 ---
 title: "GopherCon NYC: goroutines and cells"
 description: GopherCon NYC talk exploring nature-inspired concurrency patterns in Go by applying bioelectric signaling principles from cells. Learn how graded communication, rhythmic synchronization, and decentralized coordination can create adaptive, resilient systems. Based on the bio-adapt open-source library for goal-directed systems.
+event: GopherCon NYC
+eventDate: 2025-08-27
+kind: talk
+cover: /static/speaking/gophercon-nyc-2025.jpg
 aliases:
   - "GopherCon NYC: goroutines and cells"
 tags:
@@ -49,5 +53,6 @@ The bio-adapt library provides production-ready primitives for goal-directed coo
 
 ## Resources
 
+- **[Recording on YouTube](https://www.youtube.com/watch?v=ddHxUhJoo1A)**
 - **[Official Conference Agenda](https://www.gophercon.com/agenda/speakers/3690564)**
 - **[bio-adapt on GitHub](https://github.com/carlisia/bio-adapt)**
