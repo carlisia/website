@@ -18,7 +18,7 @@ views:
     name: Shows
     sort:
       - property: dates
-        direction: ASC
+        direction: DESC
     order:
       - title
       - event
