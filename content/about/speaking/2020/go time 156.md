@@ -4,7 +4,7 @@ description: "Go Time, episode 156: a guest spot on monitoring and debugging dis
 event: Go Time
 eventDate: 2020-11-19
 kind: podcast
-cover: /static/speaking/go-time-156.png
+cover: /static/speaking/go-time-156.jpg
 aliases:
   - "Go Time 156: When distributed systems Go wrong"
 tags:

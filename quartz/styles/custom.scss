@@ -108,11 +108,23 @@ article :is(h1, h2, h3, h4, h5, h6) > a[role="anchor"] {
   background-color: transparent;
 }
 
-// The logo takes 80% of the sidebar's width, centered over the site name.
+// The logo takes 80% of the sidebar's width, centered over the site name. It is square, and
+// its height is set from its width, so that the sidebar below it does not move when the
+// picture loads.
 .Logo {
   display: block;
   width: 80%;
+  aspect-ratio: 1 / 1;
   margin: 1rem auto;
+}
+
+// The strip of page tabs on the left edge (stacked pages) is 40px wide and shows from the
+// second page visited, on screens 800px and wider. Its room is kept from the first page, so
+// that the page does not move sideways when the strip appears.
+@media all and (min-width: 800px) {
+  body .page {
+    padding-left: 40px;
+  }
 }
 
 // Page title: logo above the site name.

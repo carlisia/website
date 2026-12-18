@@ -5,7 +5,7 @@ event: Changelog
 kind: co-host
 episodes: 77 episodes
 dates: 2016 - 2018
-cover: /static/speaking/go-time.png
+cover: /static/speaking/go-time.jpg
 aliases:
   - Go Time
 tags:
