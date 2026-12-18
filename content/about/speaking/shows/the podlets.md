@@ -14,13 +14,19 @@ tags:
   - cloud-native
 ---
 
-I was the creator and co-host of [The Podlets](https://thepodlets.io/), a cloud native podcast that explored the field one buzzword at a time. The show ran 22 episodes from November 2019 to July 2020, and I hosted 19 of them, starting with [Cloud Native](https://thepodlets.io/episodes/001-cloud-native/).
+I was the creator and co-host of [The Podlets](https://thepodlets.io/), a cloud native podcast that explored the field one buzzword at a time. The show ran 22 episodes from November 2019 to July 2020, and I hosted 19 of them.
 
-- **All episodes:** [thepodlets.io/episodes](https://thepodlets.io/episodes/)
+The Podlets sprouted at Heptio, where [Kris Nóva](https://github.com/krisnova) and I worked together, even though it came into existence under the sponsorship of VMware, after the acquisition. A special shoutout to Nóva, who was essential in getting the idea and the project off the ground, and who co-hosted the inaugural episode, [Cloud Native](https://thepodlets.io/episodes/001-cloud-native/), along with others that followed.
+
+> [!quote] In memory of Kris Nóva
+> Nóva was an amazing human, incredibly capable, friend, and a generous mentor. She passed away in August 2023, and she is dearly missed. The New Stack wrote a tribute: [Good-bye, Kris Nóva](https://thenewstack.io/good-bye-kris-nova/).
+
+**All episodes:** [thepodlets.io/episodes](https://thepodlets.io/episodes/)
 
 ## Hosts
 
 - Carlisia Campos ([carlisia](https://github.com/carlisia))
+- Kris Nóva ([krisnova](https://github.com/krisnova))
 - Josh Rosso ([joshrosso](https://github.com/joshrosso))
 - Duffie Cooley ([mauilion](https://github.com/mauilion))
 - Bryan Liles ([bryanl](https://github.com/bryanl))
@@ -28,4 +34,3 @@ I was the creator and co-host of [The Podlets](https://thepodlets.io/), a cloud 
 - Michael Gasch ([embano1](https://github.com/embano1))
 - Olive Power ([opowbow](https://github.com/opowbow))
 - Nicholas Lane ([soggiest](https://github.com/soggiest))
-- Kris Nóva ([kris-nova](https://github.com/kris-nova))
