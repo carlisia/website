@@ -11,7 +11,7 @@ socialDescription: Learn how to upgrade Kubernetes infrastructure management usi
 socialImage: kubernetes-mcp-server.png
 ---
 
-![Kubernetes MCP server](static/kubernetes-mcp-server.png)
+![Kubernetes MCP server|1598x896](static/kubernetes-mcp-server.png)
 
 Picture this: It's 3 AM, and your production Kubernetes cluster is experiencing issues. Instead of frantically jumping between kubectl, Grafana, and log aggregators, you simply ask your AI assistant: "Why is production slow?" Within seconds, you get a complete analysis, root cause identification, and actionable remediation steps. Science fiction? Maybe. But maybe this is exactly the sort of tooling being built with [[model-context-protocol|MCP]] servers today.
 

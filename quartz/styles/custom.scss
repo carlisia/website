@@ -108,6 +108,24 @@ article :is(h1, h2, h3, h4, h5, h6) > a[role="anchor"] {
   background-color: transparent;
 }
 
+// Body text is drawn in a local monospace font until IBM Plex Mono arrives. The fonts named
+// here have the same character width as IBM Plex Mono (0.6em), so lines keep their breaks
+// and the page does not move when the web font replaces them.
+@font-face {
+  font-family: "Plex Mono Fallback";
+  src: local("Menlo"), local("DejaVu Sans Mono"), local("Liberation Mono"), local("Courier New");
+}
+
+:root {
+  --bodyFont: "IBM Plex Mono", "Plex Mono Fallback", ui-monospace, monospace;
+}
+
+// An image given a size in its note (`![alt|1598x896](...)`) keeps its proportions when it is
+// narrowed to fit the page. The size reserves its room before the picture loads.
+article img[width][height] {
+  height: auto;
+}
+
 // The logo takes 80% of the sidebar's width, centered over the site name. It is square, and
 // its height is set from its width, so that the sidebar below it does not move when the
 // picture loads.
