@@ -192,12 +192,14 @@ article :is(h1, h2, h3, h4, h5, h6) > a[role="anchor"] {
   }
 }
 
-// Table of contents: at most 450px tall, scrolling inside; a single line when collapsed.
+// Table of contents: as tall as its entries, at most 450px, scrolling inside; a single line
+// when collapsed. The height it does not use goes to the backlinks below it.
 .toc {
   display: flex;
   flex-direction: column;
   overflow: hidden;
   flex: none;
+  height: auto;
   min-height: auto;
   max-height: 450px;
 
@@ -211,7 +213,10 @@ article :is(h1, h2, h3, h4, h5, h6) > a[role="anchor"] {
 
 // Entries are dimmed; the sections on screen are brighter.
 ul.toc-content.overflow {
-  max-height: calc(100% - 2rem);
+  // shrinks to the room left under the heading, so that a long list scrolls
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: none;
   overflow-y: auto;
 
   & > li > a {
@@ -243,8 +248,12 @@ ul.toc-content.overflow {
     max-height: 100%;
     min-height: 250px;
 
+    // a wrapped title keeps its lines close together, with a gap before the next title
     & > li > a {
+      display: block;
       font-size: 0.85rem;
+      line-height: 1.3;
+      padding: 0.3rem 0;
 
       &.thoughts-link {
         color: var(--sidebar-title);
