@@ -12,6 +12,7 @@ import { TableOfContents } from "@quartz-community/table-of-contents"
 import { Arrows } from "./quartz/custom/arrows"
 import { withBaseBlockLinks } from "./quartz/custom/baseBlockLinks"
 import { Codapi, CodapiEditor } from "./quartz/custom/codapi"
+import { GoogleTag } from "./quartz/custom/googleTag"
 import { LegacyUrls, withLegacyOgImages } from "./quartz/custom/legacyUrls"
 import { PageDates } from "./quartz/custom/pageDates"
 import { addRootRelativeLinks } from "./quartz/custom/rootRelativeLinks"
@@ -215,6 +216,7 @@ export const layout = await loadQuartzLayout({
           stackoverflow: "https://stackoverflow.com/users/3389881/carlisia",
         },
       }),
+      GoogleTag({ containerId: "GTM-WG4N2PQ4" }),
     ],
     ...note,
   },

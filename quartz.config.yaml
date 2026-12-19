@@ -10,8 +10,7 @@ configuration:
   enableSPA: true
   enablePopovers: true
   prefetch: "off"
-  analytics:
-    provider: plausible
+  analytics: null
   locale: en-US
   baseUrl: grokkingtech.io
   ignorePatterns:
