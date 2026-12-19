@@ -6,9 +6,11 @@ import {
   bracketMatching,
   indentOnInput,
   indentUnit,
+  StreamLanguage,
   syntaxHighlighting,
 } from "@codemirror/language"
-import { EditorState, Prec } from "@codemirror/state"
+import { shell } from "@codemirror/legacy-modes/mode/shell"
+import { EditorState, Extension, Prec } from "@codemirror/state"
 import { EditorView, drawSelection, keymap, lineNumbers } from "@codemirror/view"
 import { tags as t } from "@lezer/highlight"
 
@@ -33,6 +35,26 @@ const highlight = HighlightStyle.define([
   },
   { tag: [t.comment, t.lineComment, t.blockComment], class: "cm-c" },
 ])
+
+// Shell builtins (echo, shift, return) take the number colour, as they do in the site's
+// static shell blocks. A style of its own, so that Go's standard names keep theirs.
+const shellHighlight = HighlightStyle.define([{ tag: t.standard(t.variableName), class: "cm-n" }])
+
+// What an editor needs to know about the language it holds: the grammar and any highlighting
+// of its own, what one level of indentation is, and the name a screen reader gives the code.
+type Language = { extensions: Extension[]; indent: string; name: string }
+
+// The languages by codapi sandbox name. A snippet of any other sandbox gets an editor with
+// no highlighting.
+const languages: Record<string, Language> = {
+  go: { extensions: [go()], indent: "\t", name: "Go code" },
+  shell: {
+    extensions: [StreamLanguage.define(shell), syntaxHighlighting(shellHighlight)],
+    indent: "  ",
+    name: "Shell script",
+  },
+}
+const plainText: Language = { extensions: [], indent: "  ", name: "Code" }
 
 // The frame of a static code block, in the site's colour variables.
 const theme = EditorView.theme({
@@ -92,6 +114,7 @@ function attach(snippet: HTMLElement) {
   if (!source) return
   snippet.dataset.editorAttached = "true"
   const { block, code } = source
+  const language = languages[snippet.getAttribute("sandbox") ?? ""] ?? plainText
 
   // The highlighter leaves a space on blank lines; drop trailing whitespace on every line.
   const doc = (code.textContent ?? "")
@@ -128,14 +151,14 @@ function attach(snippet: HTMLElement) {
         indentOnInput(),
         bracketMatching(),
         closeBrackets(),
-        indentUnit.of("\t"),
+        indentUnit.of(language.indent),
         EditorState.tabSize.of(4),
-        go(),
+        ...language.extensions,
         syntaxHighlighting(highlight),
         Prec.highest(keymap.of([{ key: "Mod-Enter", run }])),
         keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, indentWithTab]),
         theme,
-        EditorView.contentAttributes.of({ "aria-label": "Go code, editable" }),
+        EditorView.contentAttributes.of({ "aria-label": `${language.name}, editable` }),
         EditorView.updateListener.of((update) => {
           if (!update.docChanged) return
           const text = update.state.doc.toString()
