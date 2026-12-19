@@ -14,6 +14,7 @@ import { Codapi, CodapiEditor } from "./quartz/custom/codapi"
 import { GoogleTag } from "./quartz/custom/googleTag"
 import { LegacyUrls, withLegacyOgImages } from "./quartz/custom/legacyUrls"
 import { PageDates } from "./quartz/custom/pageDates"
+import { withSearchTitle } from "./quartz/custom/searchText"
 import { addRootRelativeLinks } from "./quartz/custom/rootRelativeLinks"
 import { Footer, PageTitle, TagsLink } from "./quartz/custom/SiteComponents"
 import { TagCase } from "./quartz/custom/tagCase"
@@ -230,3 +231,5 @@ export const layout = await loadQuartzLayout({
     tag: list,
   },
 })
+
+layout.defaults.head = withSearchTitle(layout.defaults.head!)

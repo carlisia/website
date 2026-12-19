@@ -17,6 +17,7 @@
 
 - **Posts** are the pages in `content/thoughts/`. A post shows its `created` date, which never changes, so every post needs `created: YYYY-MM-DD (PT)` in its frontmatter.
 - **Notes** are every other page. A note shows the date of the last commit that changed it and needs no date in its frontmatter.
+- **`searchTitle`** is a shorter title for search results, for a page whose `title` is over 60 characters. The page itself and its social cards keep `title`.
 - **`socialDescription`** is the text search results and social cards show, with `description` standing in when it is not set. Keep it to 200 characters.
 - **`content/_drafts/`** is ignored by git and never published. Any other file in `content/` is published once it is committed.
 

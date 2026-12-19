@@ -10,7 +10,8 @@ export const MAX_SOCIAL_LENGTH = 200
 // Every key a page of this site may set. A key outside this list is taken for a typo
 // ("decription"), which the site would otherwise ignore without a word.
 const KNOWN_KEYS = new Set([
-  ...["title", "description", "socialDescription", "socialImage", "tags", "aliases", "id"],
+  ...["title", "description", "searchTitle", "socialDescription", "socialImage"],
+  ...["tags", "aliases", "id"],
   ...["created", "updated", "draft", "comments", "permalink", "cssclasses"],
   // The cards on the speaking page.
   ...["event", "eventDate", "kind", "cover", "dates", "episodes"],

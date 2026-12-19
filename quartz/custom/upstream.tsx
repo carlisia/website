@@ -13,10 +13,12 @@ import {
 import { TableOfContents as UpstreamTableOfContents } from "@quartz-community/table-of-contents"
 import { TagList as UpstreamTagList } from "@quartz-community/tag-list"
 import { QuartzComponent, QuartzComponentProps } from "../components/types"
+import { GlobalConfiguration } from "../cfg"
 import { PageTypePluginEntry } from "../plugins/types"
 import { QuartzPluginData } from "../plugins/vfile"
 import { slugifyFilePath, FilePath } from "../util/path"
 import { Node, decorate, isElement, isNode, withProps } from "./decorate"
+import { folderContents, listingDescription, titlesTagged } from "./searchText"
 import { restoreTagName, tagName, tagNames } from "./tagCase"
 
 const namesByFiles = new WeakMap<QuartzPluginData[], Map<string, string>>()
@@ -218,12 +220,24 @@ function findPageType(pageTypes: PageTypePluginEntry[] | undefined, name: string
   return pageType
 }
 
-type Generate = (args: { content: [unknown, { data: QuartzPluginData }][] }) => unknown
+type Generate = (args: {
+  content: [unknown, { data: QuartzPluginData }][]
+  cfg: GlobalConfiguration
+}) => unknown
+type ListingPage = { slug: string; title: string; data: Record<string, unknown> }
+
+/**
+ * Gives a generated listing page its description, for search results and social cards only:
+ * one set in `data.description` would also be printed on the page.
+ */
+function describeListing(page: ListingPage, description: string): void {
+  page.data = { ...page.data, frontmatter: { title: page.title, tags: [], description } }
+}
 
 /**
  * Tag pages as Quartz 4.5 showed them: titled "Tag: <tag>" with the tag as written; the tag
  * index lists each tag under a heading with its pages, without the index note's text and
- * without page counts.
+ * without page counts. Each tag page's description names the pages it lists.
  */
 export function customizeTagPages(pageTypes: PageTypePluginEntry[] | undefined): void {
   const tagPage = findPageType(pageTypes, "TagPage")
@@ -235,11 +249,18 @@ export function customizeTagPages(pageTypes: PageTypePluginEntry[] | undefined):
 
   const generate = tagPage.generate as unknown as Generate
   tagPage.generate = (async (args: Parameters<Generate>[0]) => {
-    const pages = (await generate(args)) as { slug: string; title: string }[]
-    const names = tagNames(args.content.map(([, file]) => file.data))
+    const pages = (await generate(args)) as ListingPage[]
+    const files = args.content.map(([, file]) => file.data)
+    const names = tagNames(files)
     for (const page of pages) {
       const tag = page.slug.replace(/^tags\//, "").replace(/\/index$/, "")
-      if (tag !== "index") page.title = `Tag: ${tagName(names, tag)}`
+      if (tag === "index") continue
+      const name = tagName(names, tag)
+      page.title = `Tag: ${name}`
+      describeListing(
+        page,
+        listingDescription(`tagged "${name}"`, titlesTagged(files, tag), args.cfg),
+      )
     }
     return pages
   }) as unknown as typeof tagPage.generate
@@ -269,14 +290,23 @@ export function customizeTagPages(pageTypes: PageTypePluginEntry[] | undefined):
     })) as typeof tagPage.body
 }
 
-/** Folder pages titled "Folder: <folder path>", listing tags as the pages wrote them. */
+/**
+ * Folder pages titled "Folder: <folder path>", listing tags as the pages wrote them. Each one's
+ * description names the notes and subfolders it lists.
+ */
 export function customizeFolderPages(pageTypes: PageTypePluginEntry[] | undefined): void {
   const folderPage = findPageType(pageTypes, "FolderPage")
 
   const generate = folderPage.generate as unknown as Generate
   folderPage.generate = (async (args: Parameters<Generate>[0]) => {
-    const pages = (await generate(args)) as { slug: string; title: string }[]
-    for (const page of pages) page.title = `Folder: ${page.slug.replace(/\/index$/, "")}`
+    const pages = (await generate(args)) as ListingPage[]
+    const files = args.content.map(([, file]) => file.data)
+    for (const page of pages) {
+      const folder = page.slug.replace(/\/index$/, "")
+      page.title = `Folder: ${folder}`
+      const { path, titles } = folderContents(files, folder)
+      describeListing(page, listingDescription(`in ${path}`, titles, args.cfg))
+    }
     return pages
   }) as unknown as typeof folderPage.generate
 
