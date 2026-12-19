@@ -1,4 +1,4 @@
 ---
 id: index
-title: All Tags
+title: All tags
 ---

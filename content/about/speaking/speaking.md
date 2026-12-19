@@ -4,7 +4,7 @@ description: Conference talks and speaking engagements covering Go concurrency, 
 comments: false
 aliases:
   - about/speaking/engagements
-socialDescription: Technical conference talks on Go concurrency (GopherCon), Kubernetes (KubeCon), and open source leadership. Speaking at industry conferences including GopherCon NYC, ACM-W, and Women Transforming Technology, and on podcasts including Go Time and The Podlets.
+socialDescription: "Talks and podcasts on Go concurrency, Kubernetes, and open source careers, at GopherCon, KubeCon, ACM-W and more, plus Go Time and The Podlets."
 ---
 
 ## Podcasts I co-hosted

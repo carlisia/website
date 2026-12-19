@@ -1,5 +1,6 @@
 ---
 title: This website
+description: "Part blog, part digital garden: how this site is organized and why I think through ideas by writing them down in public."
 tags:
   - open-source
 ---

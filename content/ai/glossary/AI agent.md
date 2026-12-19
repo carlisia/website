@@ -1,7 +1,6 @@
 ---
 title: AI agent
 description: An AI system that uses an LLM for reasoning and autonomously pursues goals through decision-making, tool invocation, and adaptation. Adds goal-directed behavior and memory on top of raw model outputs.
-created:
 id: obs-orousE2G
 aliases:
   - AI agents

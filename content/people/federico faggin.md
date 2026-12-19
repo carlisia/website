@@ -1,5 +1,6 @@
 ---
 title: Dr. Federico Faggin
+description: "Links to Dr. Federico Faggin's profile and interviews, on the journey from computers to consciousness."
 aliases:
   - Dr. Federico Faggin
 tags:

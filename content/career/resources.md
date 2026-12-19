@@ -1,5 +1,6 @@
 ---
 title: Resources
+description: "A collection of content I find valuable for sustainably growing a career in the tech industry."
 tags:
   - career
 ---

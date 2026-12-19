@@ -1,7 +1,6 @@
 ---
 title: AI system
 description: The complete integration of LLM, agents, tools, and orchestration that delivers AI functionality. Combines generative capabilities, reasoning, external actions, and reliability into a unified architecture.
-created:
 id: obs-xa3wxZYO
 aliases:
   - AI systems

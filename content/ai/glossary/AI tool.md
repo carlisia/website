@@ -1,7 +1,6 @@
 ---
 title: AI tool
 description: A capability beyond an LLM's native text generation that agents can invoke to access data, perform actions, or integrate with services. Tools execute what LLMs can only decide or describe.
-created:
 id: obs-8sN2jJAP
 aliases:
   - tool

@@ -1,9 +1,7 @@
 ---
 title: Agentic system
 description: An AI system built around autonomous agents that pursue goals through multi-step reasoning and tool use. Includes supporting infrastructure like MCP components, hosts, and orchestration for reliable operation at scale.
-created:
 id: obs-M7jvlr11
-aliases:
 tags:
   - mcpAcademy
   - ai

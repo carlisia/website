@@ -1,9 +1,7 @@
 ---
 title: Orchestration layer
 description: The coordination logic that connects LLMs, agents, and tools into reliable AI systems. Manages workflows, retries, observability, and policy enforcement - ensuring decisions execute safely at scale.
-created:
 id: obs-5EaYpLMN
-aliases:
 tags:
   - mcpAcademy
   - ai

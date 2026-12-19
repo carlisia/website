@@ -2,6 +2,7 @@
 title: "The Life of a Safe Gopher"
 description: "GopherCon Brasil talk, The Life of a Safe Gopher: the slides."
 event: GopherCon Brasil
+eventDate: 2017-11-17
 kind: talk
 dates: "Nov 17-19, 2017"
 cover: /static/speaking/gophercon-brasil-2017.jpg

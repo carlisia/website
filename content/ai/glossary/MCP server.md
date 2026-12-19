@@ -1,7 +1,6 @@
 ---
 title: MCP server
 description: The MCP component that exposes tools, data, and resources in a standardized format for agents to consume via MCP clients. Enables discoverability, reusability, and interoperability across AI systems.
-created:
 id: obs-IJ6EOfnq
 aliases:
   - MCP servers

@@ -13,7 +13,7 @@ tags:
   - biology
   - systems
   - 2025
-socialDescription: Goroutines and Cells - Lessons in Goal-Directed Systems at GopherCon NYC 2025. Discover how biological intelligence principles can transform Go concurrency patterns. Learn graded signaling, rhythmic synchronization, and decentralized coordination using the bio-adapt library.
+socialDescription: "Goroutines and cells: a GopherCon NYC 2025 talk on what biological intelligence can teach Go concurrency, built on the open-source bio-adapt library."
 ---
 
 > [!note] Wednesday, August 27, 2025 • 10:05 AM EDT

@@ -1,7 +1,6 @@
 ---
 title: Understanding consent in the Model Context Protocol (MCP)
 description: Deep dive into MCP's consent mechanism for granular delegation, multi-layer authorization, and secure agent permissions
-updated: 2025-09-17 (PT)
 id: obs-HmrfrKXj
 aliases:
   - MCP consent

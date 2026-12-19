@@ -1,14 +1,12 @@
 ---
 title: Platform engineering
-description:
-created:
+description: "A collection of books, guides, and talks on platform engineering."
 id: obs-r868aLkM
 aliases:
   - platform
   - product
 tags:
 socialDescription:
-socialImage:
 ---
 
 ## Resources

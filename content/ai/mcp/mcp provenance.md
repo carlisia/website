@@ -1,7 +1,6 @@
 ---
 title: Understanding provenance in the Model Context Protocol (MCP)
 description: How MCP tracks resource origins, context usage, and decision transparency for accountability and trust in AI workflows
-created: 2025-09-17 (PT)
 id: obs-P44n5SAc
 aliases:
   - MCP provenance

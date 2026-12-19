@@ -7,7 +7,7 @@ kind: panel
 cover: /static/speaking/acm-w-open-source-2025.jpg
 aliases: ACM-W Open Source
 tags: [conference, 2025, open-source]
-socialDescription: ACM-W panel on "Women Driving Innovation in Open Source" with host Dr. Bushra Anjum and panelists from GitHub, Mozilla, and open source leadership. Topics include finding your path in OSS, contributor advice, and building inclusive communities.
+socialDescription: "ACM-W panel on women driving innovation in open source: finding your path in OSS, advice for contributors, and building inclusive communities."
 ---
 
 ## Recording

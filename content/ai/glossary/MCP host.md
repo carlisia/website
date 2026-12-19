@@ -1,7 +1,6 @@
 ---
 title: MCP host
 description: The runtime environment where agents and MCP clients operate. Manages transport protocols, connections to servers, security boundaries, and provides the infrastructure for controlled agent execution.
-created:
 id: obs-TuYfFqzY
 aliases:
   - MCP hosts

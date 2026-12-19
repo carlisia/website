@@ -3,6 +3,7 @@ tags:
   - programming
   - go
 title: Go
+description: "Go documentation, starting points for newcomers, and community links."
 aliases:
   - go
   - golang

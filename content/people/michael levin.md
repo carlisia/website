@@ -1,5 +1,6 @@
 ---
 title: Dr. Michael Levin
+description: "Research papers by Dr. Michael Levin on collective intelligence, reconfigurable organisms, and care as the driver of intelligence."
 tags:
   - research
   - biology

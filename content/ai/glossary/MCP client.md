@@ -1,7 +1,6 @@
 ---
 title: MCP client
 description: The MCP component that allows agents to discover and invoke tools in a standardized way. Executes agent decisions through protocol-compliant calls, providing consistent access without custom integrations.
-created:
 id: obs-jXMSeUhc
 aliases:
   - MCP clients

@@ -1,7 +1,6 @@
 ---
 title: Large language model - LLM
 description: An AI model trained to predict text tokens, enabling generation, reasoning, and tool selection. The foundational intelligence layer of AI systems, but lacks execution, memory, or persistence capabilities.
-created:
 id: obs-zJwsM5go
 aliases: LLM, llm
 tags:

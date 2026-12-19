@@ -1,11 +1,9 @@
 ---
 title: Provenance
-description:
-created:
+description: "Where the term provenance comes from and what it means in computing and data systems: tracing the origin and history of data."
 id: obs-iufqP9kC
 aliases: provenance
 tags:
-draft:
 ---
 
 ## Definition

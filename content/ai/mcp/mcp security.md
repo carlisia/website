@@ -1,7 +1,6 @@
 ---
 title: Understanding security in the Model Context Protocol (MCP)
 description: Comprehensive guide to MCP security covering OAuth 2.1 authorization, token validation, consent enforcement, and AI-specific threat defense
-created: 2025-09-17 (PT)
 id: obs-UxzIRUuo
 aliases:
   - MCP security

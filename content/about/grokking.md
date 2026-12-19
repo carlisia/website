@@ -1,5 +1,6 @@
 ---
 title: Grokking
+description: "What grok means, where the word comes from, and why this site is called grokkingtech."
 aliases: grokking, grok
 tags: []
 ---

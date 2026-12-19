@@ -8,7 +8,6 @@ tags:
   - mcp
   - protocol
 description: Open protocol standardizing AI system access to external tools, data, and resources
-created: 2025-01-01
 socialDescription: MCP enables standardized communication between AI systems and external resources through interoperable components
 ---
 

@@ -1,6 +1,5 @@
 ---
 title: Go concurrency
-aliases: [Untitled]
 tags: concurrency
 ---
 

@@ -5,7 +5,7 @@ aliases:
   - Carlisia
 tags:
 comments: false
-socialDescription: Carlisia Campos has extensive experience in Go, distributed systems, Cloud Native technologies and, recently, AI-aligned systems such as Model Context Protocol (MCP) servers. She is passionate about bridging the gap between complex technical concepts and intuitive mental models. Her work and research explore how ideas from biological and goal-directed systems can inform software design.
+socialDescription: "Carlisia Campos works in Go, distributed systems, Cloud Native and AI-aligned systems such as MCP servers, bridging complex technical concepts and intuitive mental models."
 socialImage: carlisia-campos.jpeg
 ---
 
