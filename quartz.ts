@@ -8,7 +8,6 @@ import { Darkmode } from "@quartz-community/darkmode"
 import { Explorer } from "@quartz-community/explorer"
 import { ReaderMode } from "@quartz-community/reader-mode"
 import { Search } from "@quartz-community/search"
-import { TableOfContents } from "@quartz-community/table-of-contents"
 import { Arrows } from "./quartz/custom/arrows"
 import { withBaseBlockLinks } from "./quartz/custom/baseBlockLinks"
 import { Codapi, CodapiEditor } from "./quartz/custom/codapi"
@@ -24,6 +23,7 @@ import {
   Graph,
   RecentNotes,
   StackedPages,
+  TableOfContents,
   TagList,
   customizeFolderPages,
   customizeTagPages,
@@ -168,7 +168,7 @@ const note = {
     Component.DesktopOnly(when((page) => slugOf(page) === "index", thoughts("Latest Thoughts", 3))),
     when((page) => !inThoughts(page), explorer),
   ],
-  right: [graph, Component.DesktopOnly(TableOfContents() as QuartzComponent), Backlinks()],
+  right: [graph, Component.DesktopOnly(TableOfContents()), Backlinks()],
 }
 
 // A list of pages: the layout for folder and tag pages.

@@ -1,4 +1,4 @@
-import { ComponentChildren } from "preact"
+import { ComponentChildren, createElement } from "preact"
 import { Backlinks as UpstreamBacklinks } from "@quartz-community/backlinks"
 import { Comments as UpstreamComments, CommentsOptions } from "@quartz-community/comments"
 import { Graph as UpstreamGraph, GraphOptions } from "@quartz-community/graph"
@@ -10,6 +10,7 @@ import {
   StackedPages as UpstreamStackedPages,
   StackedPagesComponentOptions,
 } from "@quartz-community/stacked-pages"
+import { TableOfContents as UpstreamTableOfContents } from "@quartz-community/table-of-contents"
 import { TagList as UpstreamTagList } from "@quartz-community/tag-list"
 import { QuartzComponent, QuartzComponentProps } from "../components/types"
 import { PageTypePluginEntry } from "../plugins/types"
@@ -47,13 +48,37 @@ export function isFolderNote(fileData: QuartzPluginData): boolean {
 }
 
 /**
+ * A right-sidebar panel whose heading is an h2. The panel follows the page's content, which may
+ * have no heading below its h1, so an h3 there would skip a level. The panel's own heading
+ * styles follow the heading, so it looks as the plugin designed it; the build fails if the
+ * plugin's stylesheet no longer styles an h3.
+ */
+function sidebarPanel(panel: QuartzComponent): QuartzComponent {
+  const css = String(panel.css ?? "")
+  if (!/\bh3\b/.test(css)) {
+    throw new Error(
+      "quartz/custom/upstream.tsx: a sidebar panel's plugin no longer styles its heading as " +
+        "an h3; update sidebarPanel to the plugin's new heading",
+    )
+  }
+  const decorated = decorate(panel, (node) =>
+    node.type === "h3" ? createElement("h2", node.props) : node,
+  )
+  decorated.css = css.replace(/\bh3\b/g, "h2")
+  return decorated
+}
+
+/** The table of contents, as a sidebar panel. */
+export const TableOfContents = () => sidebarPanel(UpstreamTableOfContents() as QuartzComponent)
+
+/**
  * Backlinks titled "Mentioned by". Its links open without a hover preview, and a link to a
  * page in thoughts/ carries the `thoughts-link` class, which colors it like the thoughts
  * section.
  */
 export const Backlinks = () =>
-  decorate(UpstreamBacklinks() as QuartzComponent, (node) => {
-    if (node.type === "h3") return withProps(node, { children: "Mentioned by" })
+  decorate(sidebarPanel(UpstreamBacklinks() as QuartzComponent), (node) => {
+    if (node.type === "h2") return withProps(node, { children: "Mentioned by" })
     if (node.type === "li" && node.props.children === "No backlinks found") {
       return withProps(node, { children: "No mentions found" })
     }
@@ -141,7 +166,7 @@ export const Graph = (opts?: Partial<GraphOptions>) => {
     )
   }
   graph.afterDOMLoaded = script.replace(GRAPH_COLORS, SITE_GRAPH_COLORS)
-  return graph
+  return sidebarPanel(graph)
 }
 
 // The binder's rules, as the stacked-pages plugin ships them. Opening a page: a page that
