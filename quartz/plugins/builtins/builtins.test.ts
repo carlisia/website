@@ -37,6 +37,7 @@ import {
   applyContentIndexExtensions,
   buildContentIndex,
   contentIndexOptions,
+  generateSiteMap,
   prepareContentIndex,
   serializeContentIndex,
 } from "./contentIndex"
@@ -1035,6 +1036,30 @@ describe("ctx.contentIndex", () => {
     const idx = prepareContentIndex(ctx, [page("a"), page("b")])
     assert.strictEqual(ctx.contentIndex, idx)
     assert.deepStrictEqual([...ctx.contentIndex!.keys()], ["a", "b"])
+  })
+
+  test("the sitemap lists notes and folders, and leaves tag listings out", () => {
+    const ctx = {
+      cfg: {
+        configuration: { baseUrl: "example.com" },
+        plugins: { transformers: [], filters: [], emitters: [], pageTypes: [] },
+      },
+    } as unknown as BuildCtx
+    const idx = buildContentIndex(ctx, [
+      page("notes/go"),
+      page("notes/index"),
+      page("tags/go"),
+      page("tags/index"),
+      page("tagsoup"),
+    ])
+    const locs = [
+      ...generateSiteMap(ctx.cfg.configuration, idx).matchAll(/<loc>([^<]+)<\/loc>/g),
+    ].map((m) => m[1])
+    assert.deepStrictEqual(locs, [
+      "https://example.com/notes/go",
+      "https://example.com/notes/",
+      "https://example.com/tagsoup",
+    ])
   })
 
   test("the ContentIndex emitter reuses ctx.contentIndex instead of rebuilding it", async () => {

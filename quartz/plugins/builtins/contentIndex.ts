@@ -8,7 +8,14 @@ import { ContentIndexConfig, GlobalConfiguration } from "../../cfg"
 import { BuildCtx } from "../../util/ctx"
 import { escapeHTML } from "../../util/escape"
 import { i18n } from "../../i18n"
-import { FilePath, FullSlug, SimpleSlug, joinSegments, simplifySlug } from "../../util/path"
+import {
+  FilePath,
+  FullSlug,
+  SimpleSlug,
+  isTagPageSlug,
+  joinSegments,
+  simplifySlug,
+} from "../../util/path"
 import { ContentDetails, ContentIndexExtension, QuartzEmitterPlugin } from "../types"
 import { ProcessedContent, QuartzPluginData } from "../vfile"
 
@@ -224,13 +231,15 @@ async function write(ctx: BuildCtx, slug: string, ext: string, content: string):
   return pathToPage
 }
 
-function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndexMap): string {
+/** The sitemap: every indexed page but the tag listings, which carry `noindex` (see Head). */
+export function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndexMap): string {
   const base = cfg.baseUrl ?? ""
   const createURLEntry = (slug: SimpleSlug, content: ContentDetails): string => `<url>
     <loc>https://${joinSegments(base, encodeURI(slug))}</loc>
     ${content.date && `<lastmod>${content.date.toISOString()}</lastmod>`}
   </url>`
   const urls = Array.from(idx)
+    .filter(([slug]) => !isTagPageSlug(slug))
     .map(([slug, content]) => createURLEntry(simplifySlug(slug), content))
     .join("")
   return `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`

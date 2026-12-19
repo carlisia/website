@@ -1,5 +1,12 @@
 import { i18n } from "../i18n"
-import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug } from "../util/path"
+import {
+  FullSlug,
+  getFileExtension,
+  isTagPageSlug,
+  joinSegments,
+  pathToRoot,
+  simplifySlug,
+} from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
@@ -40,7 +47,7 @@ export default (() => {
       fileData.relativePath !== undefined &&
       fileData.slug !== "index" &&
       !fileData.slug!.endsWith("/index") &&
-      !fileData.slug!.startsWith("tags/")
+      !isTagPageSlug(fileData.slug!)
     // Real dates only: a date no source gave is the build time (see util/dates), and an
     // invalid `published:` gives none.
     const published = isArticle ? realDate(fileData, "published")?.toISOString() : undefined
@@ -112,6 +119,8 @@ export default (() => {
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
+        {/* Tag listings stay out of search results; `follow` keeps their links to notes. */}
+        {isTagPageSlug(fileData.slug!) && <meta name="robots" content="noindex, follow" />}
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
         {js

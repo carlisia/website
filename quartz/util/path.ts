@@ -51,6 +51,15 @@ export function applySlugOptions(s: string): string {
   return getSlugOptions().stripDiacritics ? stripDiacritics(s) : s
 }
 
+/**
+ * Whether the slug is a tag listing: the tag index (`tags`, `tags/index`) or one tag's page
+ * (`tags/go`). These pages list notes and have no text of their own, so search engines are
+ * told not to index them and the sitemap leaves them out.
+ */
+export function isTagPageSlug(slug: string): boolean {
+  return slug === "tags" || slug.startsWith("tags/")
+}
+
 export const QUARTZ = "quartz"
 
 // from micromorph/src/utils.ts

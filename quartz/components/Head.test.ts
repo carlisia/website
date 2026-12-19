@@ -97,4 +97,13 @@ describe("Head", () => {
     assert.strictEqual(meta(head({ slug: "my-tags/x" }), "og:type"), "article")
     assert.strictEqual(meta(head({ slug: "a", relativePath: undefined }), "og:type"), "website")
   })
+
+  test("tag listings are marked noindex; notes and folders are not", () => {
+    const robots = (html: string) => /<meta name="robots" content="([^"]*)"/.exec(html)?.[1]
+    assert.strictEqual(robots(head({ slug: "tags/go" })), "noindex, follow")
+    assert.strictEqual(robots(head({ slug: "tags/index" })), "noindex, follow")
+    assert.strictEqual(robots(head({ slug: "notes/tags" })), undefined)
+    assert.strictEqual(robots(head({ slug: "tagsoup" })), undefined)
+    assert.strictEqual(robots(head({ slug: "index" })), undefined)
+  })
 })

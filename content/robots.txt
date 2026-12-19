@@ -47,7 +47,6 @@ Allow: /
 # Allow AI agents and crawlers to index structured metadata
 Allow: /ai-facts.json
 
-Disallow: /tags/
 
 # ========================
 # Sitemap
