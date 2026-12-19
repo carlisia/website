@@ -1,5 +1,5 @@
 ---
-title: Resources
+title: Speaking resources
 description: "A collection of content I find valuable for delivering great technical talks."
 tags:
   - speaking
