@@ -17,9 +17,9 @@ reviewers:
       - ardan-bkennedy
 
 files:
-  'public/**':
+  "public/**":
     - tech-writer
-  '**/*.md':
+  "**/*.md":
     - tech-writer
 
 options:

@@ -1,0 +1,27 @@
+#!/bin/sh
+# Runs before every commit: the type check, the format check on the staged code files, the
+# frontmatter check on the staged notes and posts, and the tests. Any failure stops the
+# commit. Enabled per clone with:
+#   git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+echo "pre-commit: types"
+npx tsc --noEmit
+
+# Only staged files, and only code: notes in content/ are not held to Prettier's style.
+echo "pre-commit: format"
+git diff --cached --name-only --diff-filter=ACMR -z -- \
+  'quartz/*.ts' 'quartz/*.tsx' 'quartz/*.scss' quartz.ts quartz.config.yaml |
+  xargs -0 npx prettier --check --no-error-on-unmatched-pattern
+
+# Only staged notes and posts: an unpublished one is checked when it is first staged.
+echo "pre-commit: frontmatter"
+git diff --cached --name-only --diff-filter=ACMR -z -- 'content/*.md' |
+  xargs -0 npx tsx quartz/custom/frontmatterCheck.ts
+
+echo "pre-commit: tests"
+npm test --silent >/dev/null 2>&1 || {
+  echo "pre-commit: tests failed; run 'npm test' to see them" >&2
+  exit 1
+}
