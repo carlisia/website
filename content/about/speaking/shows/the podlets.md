@@ -19,7 +19,7 @@ I was the creator and co-host of [The Podlets](https://thepodlets.io/), a cloud 
 The Podlets sprouted at Heptio, where [Kris Nóva](https://github.com/krisnova) and I worked together, even though it came into existence under the sponsorship of VMware, after the acquisition. A special shoutout to Nóva, who was essential in getting the idea and the project off the ground, and who co-hosted the inaugural episode, [Cloud Native](https://thepodlets.io/episodes/001-cloud-native/), along with others that followed.
 
 > [!quote] In memory of Kris Nóva
-> Nóva was an amazing human, incredibly capable, friend, and a generous mentor. She passed away in August 2023, and she is dearly missed. The New Stack wrote a tribute: [Good-bye, Kris Nóva](https://thenewstack.io/good-bye-kris-nova/).
+> Nóva was an amazing human, incredibly capable, friend, and a generous mentor. She passed away in August 2023, and she is dearly missed. The Nivenly Foundation wrote a tribute: [In Memory of Kris Nóva](https://nivenly.org/memorials/krisnova/).
 
 **All episodes:** [thepodlets.io/episodes](https://thepodlets.io/episodes/)
 
