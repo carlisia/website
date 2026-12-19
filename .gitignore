@@ -16,3 +16,6 @@ replit.nix
 content/_drafts/
 
 .claude
+
+# Local Netlify folder
+.netlify
