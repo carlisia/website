@@ -1,5 +1,5 @@
 ---
-title: We Know Because We Experience
+title: We know because we experience
 description: Exploring the intersection of quantum physics, consciousness, and distributed systems through Federico Faggin's insights. A journey into understanding reality as a distributed system and what it means for leadership and human experience.
 created: 2024-10-07 (PT)
 updated: 2024-10-07 (PT)

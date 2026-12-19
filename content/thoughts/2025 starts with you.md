@@ -1,14 +1,14 @@
 ---
 created: 2024-12-08 (PT)
-update: 2024-12-08 (PT)
-title: 2025 Starts with (a New?) You
+updated: 2024-12-08 (PT)
+title: 2025 starts with (a new?) you
 tags:
   - new-year
   - insight
   - life
   - "2025"
 description: It is valuable to take a beat to connect with our imagination and desires and consider this - if we have been wanting to bring something new to life, something truly innovative and harmoniously impactful, something next level but in alignment with our values, something that might seem completely out of the realm of possibilities and yet deeply needed and purposeful, and do so IN FLOW, and at the scale we want... maybe we need to allow a different part of ourselves to step in and lead?
-socialDescription: It is valuable to take a beat to connect with our imagination and desires and consider this - if we have been wanting to bring something new to life, something truly innovative and harmoniously impactful, something next level but in alignment with our values, something that might seem completely out of the realm of possibilities and yet deeply needed and purposeful, and do so IN FLOW, and at the scale we want... maybe we need to allow a different part of ourselves to step in and lead?
+socialDescription: "If we want to bring something new and truly innovative to life, in flow and at the scale we want, maybe a different part of ourselves needs to step in and lead."
 socialImage: headphones.png
 ---
 

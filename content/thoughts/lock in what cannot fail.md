@@ -6,7 +6,7 @@ updated: 2026-12-15 (PT)
 id: obs-vs5ikKgJ
 aliases:
 tags: ai, design, strategy
-socialDescription: Agents can change software faster, and across more of a system, than we can reliably fix after deployment. That calls for more ownership of the code, not less, and for design at a finer grain. Lock in resilience where failure is not an option, the way airplane software does, and free the rest to evolve with speed and experimentation.
+socialDescription: "Agents change software faster than we can reliably fix it after deployment. Lock in resilience where failure is not an option, and free the rest to evolve."
 ---
 
 I think we are in real need to have a conversation that goes much beyond the black and white AI will save/destroy us/software engineering/all the things.

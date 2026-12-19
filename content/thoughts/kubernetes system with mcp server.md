@@ -7,7 +7,7 @@ id: obs-sL2AmtT3
 aliases:
 tags: [mcpAcademy, mcp, kubernetes, api]
 draft:
-socialDescription: Learn how to upgrade Kubernetes infrastructure management using a Model Context Protocol (MCP) server. This comprehensive guide shows you how to build an intelligent system that diagnoses issues in seconds, predicts deployment impacts, optimizes workload placement, and automates disaster recovery—all through natural language conversations. Reduce MTTR and transform complex DevOps workflows into simple AI interactions.
+socialDescription: "Build an MCP server that turns Kubernetes management into conversation: diagnose issues in seconds, predict deployment impact, and automate disaster recovery."
 socialImage: kubernetes-mcp-server.png
 ---
 
