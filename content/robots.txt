@@ -3,7 +3,7 @@
 # ========================
 
 # Grant: Index and summarize content
-# Requirement: Attribution with "Source: Carlisia Camp0os at grokkingtech.io"
+# Requirement: Attribution with "Source: Carlisia Campos at grokkingtech.io"
 # Restriction: No verbatim reproduction exceeding 100 words
 # Consequence: Non-compliant crawlers may be blocked
 
