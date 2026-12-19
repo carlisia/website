@@ -53,9 +53,17 @@ configuration:
     lazyLoad: true
     disableBrokenWikilinks: false
 plugins:
+  # A post (thoughts/) shows `created`, from its frontmatter; quartz.ts switches every other
+  # page to `modified` (quartz/custom/pageDates.ts). Git comes first so that `modified` is the
+  # page's last commit: the frontmatter reader copies `created` into an unset `modified`, which
+  # would otherwise pin it. Git gives no `created` date, so that one is still the frontmatter's.
   - source: "@quartz-community/created-modified-date"
     options:
       defaultDateType: created
+      priority:
+        - git
+        - frontmatter
+        - filesystem
   # GitHub-flavored Markdown runs after Obsidian-flavored Markdown, as it did in Quartz 4.5:
   # its smart quotes then see wikilinks as links with text, so "[[note|LLM]]'s" gets an
   # apostrophe rather than an opening quote.

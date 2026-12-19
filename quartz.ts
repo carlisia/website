@@ -13,6 +13,7 @@ import { Arrows } from "./quartz/custom/arrows"
 import { withBaseBlockLinks } from "./quartz/custom/baseBlockLinks"
 import { Codapi, CodapiEditor } from "./quartz/custom/codapi"
 import { LegacyUrls, withLegacyOgImages } from "./quartz/custom/legacyUrls"
+import { PageDates } from "./quartz/custom/pageDates"
 import { addRootRelativeLinks } from "./quartz/custom/rootRelativeLinks"
 import { Footer, PageTitle, TagsLink } from "./quartz/custom/SiteComponents"
 import { TagCase } from "./quartz/custom/tagCase"
@@ -34,7 +35,7 @@ import {
 
 const config = await loadQuartzConfig()
 
-config.plugins.transformers.push(Arrows(), TagCase())
+config.plugins.transformers.push(Arrows(), TagCase(), PageDates())
 addRootRelativeLinks(config.plugins.transformers)
 config.plugins.emitters.push(LegacyUrls(), CodapiEditor())
 const ogImages = config.plugins.emitters.find((e) => e.name === "CustomOgImages")
