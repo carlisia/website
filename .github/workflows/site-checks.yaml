@@ -1,0 +1,44 @@
+name: Site checks
+
+# The checks the pre-commit hook runs, on every note and post rather than the staged ones,
+# and a full build. Netlify deploys on its own and does not wait for this workflow.
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  checks:
+    if: ${{ github.repository == 'carlisia/website' }}
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Los_Angeles
+    steps:
+      # The whole history: a note's date is the date of its last commit.
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check types and style
+        run: npm run check
+
+      - name: Check frontmatter
+        run: npx tsx quartz/custom/frontmatterCheck.ts
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npx quartz build
