@@ -17,9 +17,10 @@
 
 - **Posts** are the pages in `content/thoughts/`. A post shows its `created` date, which never changes, so every post needs `created: YYYY-MM-DD (PT)` in its frontmatter.
 - **Notes** are every other page. A note shows the date of the last commit that changed it and needs no date in its frontmatter.
-- **Titles** are in sentence case. A talk keeps the capitalization it was given.
 - **`socialDescription`** is the text search results and social cards show, with `description` standing in when it is not set. Keep it to 200 characters.
 - **`content/_drafts/`** is ignored by git and never published. Any other file in `content/` is published once it is committed.
+
+The rules a review applies to writing, images, publishing and code are in [CODING_STANDARDS.md](./CODING_STANDARDS.md).
 
 ### Checks
 
