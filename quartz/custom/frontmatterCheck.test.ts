@@ -38,6 +38,36 @@ describe("frontmatterProblems", () => {
     assert.deepStrictEqual(note({ description: long, socialDescription: "Short." }), [])
   })
 
+  test("a talk or an episode is named for itself, not for its event", () => {
+    const check = (file: string, title: string, event = "Go Time") =>
+      frontmatterProblems(`about/speaking/2020/${file}.md`, {
+        title,
+        event,
+        eventDate: "2020-11-19",
+      })
+    assert.deepStrictEqual(check("when systems go wrong", "When systems Go wrong"), [])
+    assert.match(check("when systems go wrong", "Go Time 156: When systems")[0], /`title` names/)
+    assert.match(check("go time 156", "When systems Go wrong")[0], /the file is named after/)
+    assert.match(check("a b", "A talk", "A B Conference")[0], /the file is named after/)
+    // A show's own page carries the show's name.
+    const show = { title: "Go Time", event: "Go Time", eventDate: "2016-05-19" }
+    assert.deepStrictEqual(frontmatterProblems("about/speaking/shows/go time.md", show), [])
+  })
+
+  test("a talk, an episode or a show needs its date", () => {
+    const check = (eventDate: unknown) =>
+      frontmatterProblems("about/speaking/2020/a talk.md", { title: "A talk", eventDate })
+    assert.deepStrictEqual(check("2020-11-19"), [])
+    for (const missing of [undefined, null, "", "soon", "Nov 19, 2020"]) {
+      assert.match(check(missing)[0], /needs an `eventDate`/)
+    }
+    const show = (data: object) =>
+      frontmatterProblems("about/speaking/shows/a show.md", { title: "A show", ...data })
+    assert.match(show({})[0], /needs an `eventDate`/)
+    assert.deepStrictEqual(show({ eventDate: "2016-05-19" }), [])
+    assert.deepStrictEqual(frontmatterProblems("about/speaking/a note.md", { title: "A" }), [])
+  })
+
   test("the alias a new Obsidian note starts with is reported", () => {
     const problems = frontmatterProblems("ai/a note.md", { title: "A note", aliases: ["Untitled"] })
     assert.deepStrictEqual(problems, ["alias `Untitled`"])

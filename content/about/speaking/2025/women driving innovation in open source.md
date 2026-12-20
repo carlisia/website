@@ -2,10 +2,11 @@
 title: Women Driving Innovation in Open Source
 description: Panel discussion on "Women Driving Innovation in Open Source" hosted by ACM-W Celebrating Technology Leaders series. Exploring pathways to open source, advice for newcomers and contributors, and building inclusive and sustainable OSS communities.
 event: ACM-W Celebrating Technology Leaders
-eventDate: 2025-06-15
+eventDate: 2025-05-14
 kind: panel
+aliases:
+  - about/speaking/2025/acm-w opensource
 cover: /static/speaking/acm-w-open-source-2025.jpg
-aliases: ACM-W Open Source
 tags: [conference, 2025, open-source]
 socialDescription: "ACM-W panel on women driving innovation in open source: finding your path in OSS, advice for contributors, and building inclusive communities."
 ---
@@ -14,11 +15,13 @@ socialDescription: "ACM-W panel on women driving innovation in open source: find
 
 Episode 17 of the ACM-W Celebrating Technology Leaders series. On the panel:
 
-- Bushra Anjum, host
+- Adriana Wilde ([agw106](https://github.com/agw106)), host
 - Carlisia Campos ([carlisia](https://github.com/carlisia))
 - Eriol Fox ([Erioldoesdesign](https://github.com/Erioldoesdesign))
 - Rizel Scarlett ([blackgirlbytes](https://github.com/blackgirlbytes))
 - Mary Grygleski ([mgrygles](https://github.com/mgrygles))
+
+Organized by Bushra Anjum and Taylor Yang.
 
 ![Women Driving Innovation in Open Source](https://www.youtube.com/watch?v=GgUZ_PS6vPo)
 

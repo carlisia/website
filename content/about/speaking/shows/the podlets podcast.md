@@ -1,13 +1,12 @@
 ---
-title: The Podlets
+title: The Podlets podcast
 description: "The Podlets, a cloud native podcast: I created the show and co-hosted 19 of its 22 episodes, from 2019 to 2020."
 event: VMware
+eventDate: 2019-11-05
 kind: creator and co-host
 episodes: 19 of 22 episodes
 dates: 2019 - 2020
 cover: /static/speaking/the-podlets.png
-aliases:
-  - The Podlets
 tags:
   - podcast
   - kubernetes

@@ -1,12 +1,10 @@
 ---
-title: "Velero Community Meeting: Tilt setup demo"
-description: "Demo at the Velero community meeting of December 1, 2020: running Velero locally with Tilt for fast, iterative development."
+title: "Velero with Tilt demo"
+description: "Demo of running Velero with Tilt for fast, iterative local development, from the Velero community meeting of December 1, 2020."
 event: Velero Community Meeting
 eventDate: 2020-12-01
 kind: demo
 cover: /static/speaking/velero-tilt-demo-2020.jpg
-aliases:
-  - "Velero Community Meeting: Tilt setup demo"
 tags:
   - kubernetes
   - velero
@@ -18,7 +16,7 @@ At the [[velero|Velero]] community meeting of December 1, 2020, I demoed the Til
 > [!note] The demo starts at 9:04
 > The player below opens there.
 
-<iframe class="external-embed youtube" src="https://www.youtube.com/embed/AXoG1k03kdc?start=544" title="Velero Community Meeting - Dec 1, 2020" allow="fullscreen" frameborder="0" width="600px" loading="lazy"></iframe>
+<iframe class="external-embed youtube" src="https://www.youtube.com/embed/AXoG1k03kdc?start=544" title="Velero with Tilt demo" allow="fullscreen" frameborder="0" width="600px" loading="lazy"></iframe>
 
 [Watch on YouTube, from the start of the demo](https://www.youtube.com/watch?v=AXoG1k03kdc&t=544s)
 

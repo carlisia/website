@@ -39,15 +39,15 @@ I was one of its maintainers, first at Heptio and then at VMware. It was the fir
 
 ## My talks and interviews about Velero
 
-- Cup o' Go: [[cup o go|Episode 184]] (2026)
-- Rawkode Live: [[rawkode live|Hands-on Introduction to Velero]] (2021)
-- Full Stack Journey: [[full stack journey|Kubernetes backup and data protection with Velero]] (2020)
-- Velero Community Meeting: [[velero community meeting tilt demo|Tilt setup demo]] (2020)
-- VMware Cloud Native Apps: [[learn from our maintainer|Learn from our maintainer: build/run/test your Velero code locally and in cluster]] (2020)
-- The Podlets: [[podlets disaster and recovery|Disaster and Recovery]] (2019)
-- The New Stack: [[the new stack|Kubernetes Back Up, Restore and Migration with Velero]] (2019)
-- KubeCon Shanghai: [[kubecon shanghai|Plan to Fail: A Good Captain Doesn't Sail Without Life Rafts]] (2019)
-- PodCTL: [[podctl|Understanding Project Velero (formerly Ark)]] (2019)
+- Cup o' Go: [[interview the go time og carlisia campos|Obscure security updates, Laravel Go, and interview the Go Time OG, Carlisia Campos]] (2026)
+- Rawkode Live: [[hands-on introduction to velero|Hands-on Introduction to Velero]] (2021)
+- Full Stack Journey: [[kubernetes backup and data protection with velero|Kubernetes Backup And Data Protection With Open-Source Velero]] (2020)
+- Velero Community Meeting: [[velero with tilt demo|Velero with Tilt demo]] (2020)
+- VMware Cloud Native Apps: [[build run and test your velero code locally and in cluster|Learn from our maintainer: build/run/test your Velero code locally and in cluster]] (2020)
+- The Podlets: [[kubernetes disaster and recovery|Kubernetes Disaster and Recovery]] (2019)
+- The New Stack: [[kubernetes back up restore and migration with velero|Kubernetes Back Up, Restore and Migration with Velero]] (2019)
+- KubeCon Shanghai: [[plan to fail a good captain doesnt sail without life rafts|Plan to Fail: A Good Captain Doesn't Sail Without Life Rafts]] (2019)
+- PodCTL: [[understanding project velero formerly ark|Understanding Project Velero (formerly Ark)]] (2019)
 
 ## Links
 

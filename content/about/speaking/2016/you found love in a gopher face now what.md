@@ -1,12 +1,10 @@
 ---
-title: "GopherCon 2016: You Found Love in a Gopher Face. Now What?"
-description: "GopherCon 2016 talk, You Found Love in a Gopher Face. Now What?: the recording."
+title: "You Found Love in a Gopher Face. Now What?"
+description: "Getting past the early days of learning Go: what to ignore, what to focus on, and where to find help. The recording of my GopherCon 2016 talk."
 event: GopherCon
-eventDate: 2016-10-09
+eventDate: 2016-07-12
 kind: talk
 cover: /static/speaking/gophercon-2016.jpg
-aliases:
-  - "GopherCon 2016: You Found Love in a Gopher Face. Now What?"
 tags:
   - conference
   - go

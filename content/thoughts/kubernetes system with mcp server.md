@@ -249,7 +249,7 @@ Instead of potentially outdated wiki pages, this tool acts as a chaos engineerin
 - Calculates realistic RTO/RPO for each scenario
 
 > [!note] Related
-> For the planning side of this, see my KubeCon talk on [[velero|Velero]], [[kubecon shanghai|Plan to Fail: A Good Captain Doesn't Sail Without Life Rafts]].
+> For the planning side of this, see my KubeCon talk on [[velero|Velero]], [[plan to fail a good captain doesnt sail without life rafts|Plan to Fail: A Good Captain Doesn't Sail Without Life Rafts]].
 
 **Example output:**
 

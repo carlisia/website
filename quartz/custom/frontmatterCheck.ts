@@ -2,7 +2,7 @@ import fs from "fs"
 import path from "path"
 import { pathToFileURL } from "url"
 import { readFrontmatterData } from "../plugins/builtins/frontmatter"
-import { isPost } from "./pageDates"
+import { hasEventDate, isAppearance, isPost } from "./pageDates"
 
 /** The longest text a search result or a social card shows before cutting it off. */
 export const MAX_SOCIAL_LENGTH = 200
@@ -24,6 +24,22 @@ function isDate(value: unknown): boolean {
   return typeof value === "string" && !isNaN(new Date(value).getTime())
 }
 
+const words = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+
+/** Whether `name` is the event's name, or one opens with the other ("Go Time 156: ..."). */
+function namedAfter(event: string, name: string): boolean {
+  const [a, b] = [words(event) + " ", words(name) + " "]
+  return a.startsWith(b) || b.startsWith(a)
+}
+
+/** Whether the value is a date written as YYYY-MM-DD, which YAML may hand over as a date. */
+const isDay = (value: unknown) =>
+  isDate(value) && (value instanceof Date || /^\d{4}-\d{2}-\d{2}$/.test(String(value)))
+
 /**
  * What is wrong with a page's frontmatter, one sentence each; empty when nothing is.
  * `relativePath` is the file's path inside the content folder ("thoughts/a post.md") and
@@ -44,6 +60,19 @@ export function frontmatterProblems(relativePath: string, data: Record<string, u
   const shown = data[key]
   if (typeof shown === "string" && shown.length > MAX_SOCIAL_LENGTH) {
     problems.push(`\`${key}\` is ${shown.length} characters; the limit is ${MAX_SOCIAL_LENGTH}`)
+  }
+  if (hasEventDate(relativePath) && !isDay(data.eventDate)) {
+    problems.push("a talk, an episode or a show needs an `eventDate`, such as `2026-01-31`")
+  }
+  // The same show or conference can come again, so its name cannot tell two appearances apart.
+  if (isAppearance(relativePath) && typeof data.event === "string") {
+    const { event, title } = data
+    if (typeof title === "string" && namedAfter(event, title)) {
+      problems.push(`\`title\` names the event, "${event}"; use the name of the talk or episode`)
+    }
+    if (namedAfter(event, path.posix.basename(relativePath, ".md"))) {
+      problems.push(`the file is named after the event, "${event}"; use the talk or episode`)
+    }
   }
   const aliases = Array.isArray(data.aliases) ? data.aliases : [data.aliases]
   if (aliases.some((alias) => alias === "Untitled")) problems.push("alias `Untitled`")

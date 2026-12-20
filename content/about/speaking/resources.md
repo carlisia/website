@@ -9,6 +9,6 @@ This is a collection of content I come across and find valuable for delivering g
 
 ## Framework for proposals
 
-I got [[gophercon NYC|my first Gophercon submission]] (that wasn't a lightning talk) accepted (the first time I even tried) using this framework:
+I got my first Gophercon submission (that wasn't a lightning talk), [[goroutines and cells lessons in goal-directed systems|Goroutines and Cells: Lessons in Goal-Directed Systems]], accepted (the first time I even tried) using this framework:
 
 - [GoBridge's Talk Framework Worksheet](https://gobridge.org/Talks) (more on [[gobridge|GoBridge]])

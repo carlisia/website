@@ -16,10 +16,11 @@
 ### Content
 
 - **Posts** are the pages in `content/thoughts/`. A post shows its `created` date, which never changes, so every post needs `created: YYYY-MM-DD (PT)` in its frontmatter.
+- **Talks, panels, episodes and interviews** are the pages in `content/about/speaking/<year>/`. One shows its `eventDate`, the day it took place, which never changes, so every one needs `eventDate: YYYY-MM-DD` in its frontmatter. The shows in `content/about/speaking/shows/` work the same way: their `eventDate` is the day of the first episode.
 - **Notes** are every other page. A note shows the date of the last commit that changed it and needs no date in its frontmatter.
 - **`searchTitle`** is a shorter title for search results, for a page whose `title` is over 60 characters. The page itself and its social cards keep `title`.
 - **`socialDescription`** is the text search results and social cards show, with `description` standing in when it is not set. Keep it to 200 characters.
-- **`noindex: true`** keeps a page out of search results and the sitemap. The page stays on the site; remove the line once it has content to find.
+- **`noindex: true`** keeps a page out of search results and the sitemap. The page stays on the site; remove the line once it has content to find. A folder without an index note gets a generated list page, which is always kept out; add an index note to bring the folder into search.
 - **`content/_drafts/`** is ignored by git and never published. Any other file in `content/` is published once it is committed.
 
 The rules a review applies to writing, images, publishing and code are in [CODING_STANDARDS.md](./CODING_STANDARDS.md).

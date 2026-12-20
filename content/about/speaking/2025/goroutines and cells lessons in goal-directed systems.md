@@ -1,12 +1,12 @@
 ---
-title: "GopherCon NYC: goroutines and cells"
+title: "Goroutines and Cells: Lessons in Goal-Directed Systems"
 description: GopherCon NYC talk exploring nature-inspired concurrency patterns in Go by applying bioelectric signaling principles from cells. Learn how graded communication, rhythmic synchronization, and decentralized coordination can create adaptive, resilient systems. Based on the bio-adapt open-source library for goal-directed systems.
 event: GopherCon NYC
 eventDate: 2025-08-27
 kind: talk
-cover: /static/speaking/gophercon-nyc-2025.jpg
 aliases:
-  - "GopherCon NYC: goroutines and cells"
+  - about/speaking/2025/gophercon NYC
+cover: /static/speaking/gophercon-nyc-2025.jpg
 tags:
   - conference
   - concurrency
@@ -20,8 +20,6 @@ socialDescription: "Goroutines and cells: a GopherCon NYC 2025 talk on what biol
 > Room 502, Level 5, North Javits, NYC
 
 ---
-
-## Goroutines and cells: lessons in goal-directed systems
 
 This talk explores a new way to approach concurrency in Go by drawing inspiration from bioelectric signaling in cells. It contrasts how biological systems achieve scalable, decentralized coordination with traditional concurrency patterns such as worker pools and fixed-rate limiters, which often struggle to adapt to dynamic workloads.
 

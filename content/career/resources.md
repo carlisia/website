@@ -7,3 +7,4 @@ tags:
 
 This is a collection of content I come across and find valuable for sustainably growing a career in the tech industry.
 
+- [[open source as a means of foolproofing your career|Open Source as a Means of Foolproofing Your Career]]

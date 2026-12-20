@@ -1,13 +1,11 @@
 ---
-title: "Full Stack Journey 049: Kubernetes backup and data protection with Velero"
-searchTitle: "Full Stack Journey 049: Kubernetes backup with Velero"
+title: "Kubernetes Backup And Data Protection With Open-Source Velero"
+searchTitle: "Kubernetes Backup and Data Protection with Velero"
 description: "Guest on Full Stack Journey, episode 49, with Nolan Brubaker: Kubernetes backup and data protection with the open source project Velero."
 event: Full Stack Journey
 eventDate: 2020-12-15
 kind: podcast
 cover: /static/speaking/full-stack-journey-049.jpg
-aliases:
-  - "Full Stack Journey 049: Kubernetes backup and data protection with Velero"
 tags:
   - podcast
   - kubernetes
@@ -20,6 +18,6 @@ An episode of Full Stack Journey, a Packet Pushers podcast, about Kubernetes bac
 - Carlisia Campos ([carlisia](https://github.com/carlisia))
 - Nolan Brubaker ([nrb](https://github.com/nrb))
 
-<audio class="speaking-audio" controls preload="none" src="https://media.blubrry.com/packetpushers/content.blubrry.com/packetpushers/FSJ_049_Kubernetes_Backup_And_Data_Protection_With_Open-Source_Velero.mp3" title="Full Stack Journey 049"></audio>
+<audio class="speaking-audio" controls preload="none" src="https://media.blubrry.com/packetpushers/content.blubrry.com/packetpushers/FSJ_049_Kubernetes_Backup_And_Data_Protection_With_Open-Source_Velero.mp3" title="Kubernetes Backup And Data Protection With Open-Source Velero"></audio>
 
 Listen: [Full Stack Journey 049: Kubernetes Backup And Data Protection With Open-Source Velero](https://packetpushers.net/podcasts/full-stack-journey/full-stack-journey-049-kubernetes-backup-and-data-protection-with-open-source-velero/).

@@ -6,8 +6,6 @@ event: Full Stack Talks
 eventDate: 2016-12-08
 kind: talk
 cover: /static/speaking/fullstack-talks-2016.jpg
-aliases:
-  - "Go: The language, the purpose, the eco-system, and the community"
 tags:
   - meetup
   - go

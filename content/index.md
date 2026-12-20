@@ -12,7 +12,7 @@ socialImage: carlisia-campos.jpeg
 
 ## Hello 👋
 
-**[[about/carlisia campos|I AM]]** a senior software engineer who specializes in Go and infrastructure, with extensive experience building server-side applications in [[computer science/go/go|Go]], Kubernetes/Cloud Native technologies, [[tags/mcp|MCP]] servers, and [[tags/open-source|open source]]. As a former engineer and maintainer of the [[velero|Velero]] and [Knative](https://github.com/knative) open source projects, I've led efforts to enhance scalability, resilience, and developer experience in complex distributed systems. I [[about/speaking/speaking|speak]] at conferences such as GopherCon and KubeCon, and I co-hosted the [[go time|Go Time]] and [[the podlets|The Podlets]] podcasts.
+**[[about/carlisia campos|I AM]]** a senior software engineer who specializes in Go and infrastructure, with extensive experience building server-side applications in [[computer science/go/go|Go]], Kubernetes/Cloud Native technologies, [[tags/mcp|MCP]] servers, and [[tags/open-source|open source]]. As a former engineer and maintainer of the [[velero|Velero]] and [Knative](https://github.com/knative) open source projects, I've led efforts to enhance scalability, resilience, and developer experience in complex distributed systems. I [[about/speaking/speaking|speak]] at conferences such as GopherCon and KubeCon, and I co-hosted the [[go time podcast|Go Time]] and [[the podlets podcast|The Podlets]] podcasts.
 
 ## Why grok? 🔮
 

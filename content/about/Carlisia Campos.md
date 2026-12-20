@@ -17,7 +17,7 @@ I'm a senior software engineer who specializes in Go and infrastructure: the sys
 - **Kubernetes networking.** I was a maintainer of [Knative](https://github.com/knative) Serving networking, release lead for Knative v1.3, and led its Gateway API conformance work.
 - **Supporting users.** On Velero I took week-long community support rotations, working issues from users' logs. At Teleport I joined team efforts on customer issues.
 - **MCP servers.** I build them in Go, and write about how to design them: [[tags/mcp|MCP]].
-- **The Go community.** I was on the original panel of [[go time|Go Time]], co-hosted [[the podlets|The Podlets]], and co-founded [[gobridge|GoBridge]]. I have spoken at GopherCon, KubeCon and other conferences: [[about/speaking/speaking|speaking]].
+- **The Go community.** I was on the original panel of [[go time podcast|Go Time]], co-hosted [[the podlets podcast|The Podlets]], and co-founded [[gobridge|GoBridge]]. I have spoken at GopherCon, KubeCon and other conferences: [[about/speaking/speaking|speaking]].
 
 > [!success] _Just a small town girl, livin’ in a lonely world…_ 🎶 🎼
 
@@ -75,7 +75,7 @@ A: 42.
 
 ## 🎙 Community
 
-I’ve co-hosted the [[go time|Go Time]] and [[the podlets|The Podlets]] podcasts, and I love bringing thoughtful technical conversations to life in the company of other geeks.
+I’ve co-hosted the [[go time podcast|Go Time]] and [[the podlets podcast|The Podlets]] podcasts, and I love bringing thoughtful technical conversations to life in the company of other geeks.
 
 I speak at [[about/speaking/speaking|conferences]] and podcasts sometimes.
 

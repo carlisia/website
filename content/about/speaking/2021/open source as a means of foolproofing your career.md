@@ -5,8 +5,6 @@ event: Women Transforming Technology Conference
 eventDate: 2021-05-03
 kind: talk
 cover: /static/speaking/wt2-2021.jpg
-aliases:
-  - "Open Source as a Means of Foolproofing Your Career"
 tags:
   - conference
   - open-source

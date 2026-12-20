@@ -6,8 +6,6 @@ event: VMware Cloud Native Apps
 eventDate: 2020-04-23
 kind: talk
 cover: /static/speaking/velero-maintainer-2020.jpg
-aliases:
-  - "Learn from our maintainer: build/run/test your Velero code locally and in cluster"
 tags:
   - kubernetes
   - velero

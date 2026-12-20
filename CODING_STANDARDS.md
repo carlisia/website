@@ -9,6 +9,7 @@ The rules a review of this repo applies. The pre-commit hook and the `Site check
 - **Links to this site's own pages are bare.** The link stands alone, with no description beside it. The "Mentioned by" list on each page already shows what links to it, so a note carries no hand-written list of related notes.
 - **Cross-links are proposed, then added.** Suggest a new link between notes and let the author decide.
 - **Titles are in sentence case.** A talk, an episode or any other named work keeps the capitalization it was given.
+- **An appearance is named for the talk or the episode, never the show or the conference.** The same show can come again. This covers its title, its file name, which becomes its address, and the text of links to it; the event goes in `event`. When the name is over 60 characters, `searchTitle` and the file name use a shorter form of it.
 - **A description stands alone.** `description` and `socialDescription` each read as a complete summary to someone who has not seen the page: one or two sentences, in the author's voice.
 
 ## Images
@@ -21,6 +22,7 @@ The rules a review of this repo applies. The pre-commit hook and the `Site check
 
 - **A new file under `content/` is a page going live.** For each one in a diff, confirm it is meant to be published now: its frontmatter is complete and it is not a test page or an unfinished draft. Drafts belong in `content/_drafts/`.
 - **A post's `created` date is permanent.** Use the date the post was created: it is set when the draft is started.
+- **The date of a talk or an episode is the day it took place,** and is permanent. `eventDate` is that day, not the day its recording was published; for a conference of several days it is the day of the talk. A show uses the day of its first episode.
 - **A changed page is looked at.** Build the site, open the page, and check what the change touched: a callout, a card, an image, the date line.
 
 ## Code

@@ -24,7 +24,7 @@ I was one of its founders. For about two years all of my spare time went there, 
 
 ## Useful if you want to
 
-- **Give a talk:** the [Talk Framework Worksheet](https://gobridge.org/Talks) gets an idea onto paper and into focus. It is the framework behind [[gophercon NYC|my GopherCon NYC proposal]]; see my [[about/speaking/resources|resources for speakers]].
+- **Give a talk:** the [Talk Framework Worksheet](https://gobridge.org/Talks) gets an idea onto paper and into focus. It is the framework behind my GopherCon NYC proposal for [[goroutines and cells lessons in goal-directed systems|Goroutines and Cells: Lessons in Goal-Directed Systems]]; see my [[about/speaking/resources|resources for speakers]].
 - **Organize a workshop:** start with the [organizing guide](https://github.com/gobridge/organizing).
 - **Find other gophers:** see the [communities GoBridge maintains](https://gobridge.org/Communities).
 
