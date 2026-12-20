@@ -19,6 +19,6 @@ For software design where failure is not an option (different from good failure 
 
 One reason airplane software doesn't modernize is so it doesn't give up the decades of real load testing it has gone thru. We might have to start thinking this way.
 
-I have been enjoying following what [****Neil Siegel****](https://www.linkedin.com/in/neilsiegel/) has been sharing lately about that precise type of software development (failure not an option) that he does.
+I have been enjoying following what [Neil Siegel](https://www.linkedin.com/in/neilsiegel/) has been sharing lately about that precise type of software development (failure not an option) that he does.
 
 We can work to make all our agents as deterministic as possible, but I think the answer is in locking in software resilience but only where it totally matters, and freeing other parts to evolve with rigorous engineering, yes, but also with the flexibility and speed the moment requires.
