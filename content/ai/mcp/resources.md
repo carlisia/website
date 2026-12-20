@@ -1,7 +1,6 @@
 ---
 title: MCP resources
 description: Comprehensive collection of Model Context Protocol documentation, tools, and learning materials
-created: 2025-01-01
 id: obs-U54gjWYO
 aliases:
   - MCP resources
