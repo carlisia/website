@@ -228,10 +228,14 @@ type ListingPage = { slug: string; title: string; data: Record<string, unknown> 
 
 /**
  * Gives a generated listing page its description, for search results and social cards only:
- * one set in `data.description` would also be printed on the page.
+ * one set in `data.description` would also be printed on the page. With `noindex`, the page
+ * stays on the site but is left out of search results and the sitemap.
  */
-function describeListing(page: ListingPage, description: string): void {
-  page.data = { ...page.data, frontmatter: { title: page.title, tags: [], description } }
+function describeListing(page: ListingPage, description: string, noindex = false): void {
+  page.data = {
+    ...page.data,
+    frontmatter: { title: page.title, tags: [], description, noindex },
+  }
 }
 
 /**
@@ -292,7 +296,8 @@ export function customizeTagPages(pageTypes: PageTypePluginEntry[] | undefined):
 
 /**
  * Folder pages titled "Folder: <folder path>", listing tags as the pages wrote them. Each one's
- * description names the notes and subfolders it lists.
+ * description names the notes and subfolders it lists. They are kept out of search results; a
+ * folder with its own index note is not generated here, so that note decides for itself.
  */
 export function customizeFolderPages(pageTypes: PageTypePluginEntry[] | undefined): void {
   const folderPage = findPageType(pageTypes, "FolderPage")
@@ -305,7 +310,7 @@ export function customizeFolderPages(pageTypes: PageTypePluginEntry[] | undefine
       const folder = page.slug.replace(/\/index$/, "")
       page.title = `Folder: ${folder}`
       const { path, titles } = folderContents(files, folder)
-      describeListing(page, listingDescription(`in ${path}`, titles, args.cfg))
+      describeListing(page, listingDescription(`in ${path}`, titles, args.cfg), true)
     }
     return pages
   }) as unknown as typeof folderPage.generate
