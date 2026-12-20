@@ -1,6 +1,6 @@
 ---
 title: Dr. Michael Levin
-description: "Research papers by Dr. Michael Levin on collective intelligence, reconfigurable organisms, and care as the driver of intelligence."
+description: "Dr. Michael Levin studies how cells use bioelectricity to build bodies, and co-created xenobots: his work, and papers on collective intelligence."
 tags:
   - research
   - biology
@@ -8,6 +8,21 @@ tags:
   - ai
   - systems
 ---
+
+Michael Levin is a developmental and synthetic biologist, with degrees in both computer science and biology. He studies how groups of cells work toward a shared goal, and what that says about intelligence in general.
+
+- **Bioelectricity.** His lab works out how cells use electrical signals to decide what to build. One brief change to those signals makes a flatworm regrow with two heads, and its pieces keep growing two heads after that, with no change to its genes.
+- **Xenobots.** He is one of the creators of these living robots, designed by AI and built from frog cells, with Sam Kriegman, Douglas Blackiston and Josh Bongard. Their paper, the first one below, won a Cozzarelli Prize from PNAS.
+- **Anthrobots.** His lab followed with robots made of human tracheal cells, which can move across damaged nerve cells and help them heal.
+
+He holds the Vannevar Bush chair at Tufts University, where he directs the Allen Discovery Center. He also co-directs the Institute for Computationally Designed Organisms with Josh Bongard.
+
+What each paper below is about:
+
+- **Reconfigurable organisms:** AI designs new living forms in simulation, and they are then built from cells.
+- **Care:** a proposal, drawing on Buddhist ideas, that what a being cares about is a useful way to think about its intelligence, whatever it is made of.
+- **Stress sharing:** in simulation, cells that share their stress reach the right shape faster.
+- **Thoughts and thinkers:** objects and processes are two ways of describing the same thing.
 
 ## Research
 

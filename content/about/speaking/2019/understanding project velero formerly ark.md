@@ -20,3 +20,13 @@ I was a guest on PodCTL, the Kubernetes podcast, to talk about [[velero|Velero]]
 <audio class="speaking-audio" controls preload="none" src="https://www.buzzsprout.com/110399/episodes/986641-understanding-project-velero-formerly-ark.mp3" title="Understanding Project Velero (formerly Ark)"></audio>
 
 Listen: [Understanding Project Velero (formerly Ark)](https://www.buzzsprout.com/110399/episodes/986641-understanding-project-velero-formerly-ark) (show 63).
+
+## What we talked about
+
+- How I got involved in the project.
+- The scope of Velero, which had just been renamed from Ark: backup and recovery, disaster recovery, and copying a production environment for development and testing.
+- The architecture behind it.
+- How storage providers plug into it, beyond the public clouds it supported at the time.
+- The roadmap, and how to get involved.
+
+The episode came out in March 2019 and runs about 25 minutes.

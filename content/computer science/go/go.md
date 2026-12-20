@@ -11,6 +11,8 @@ aliases:
   - Golang
 ---
 
+This is where I keep my Go links: the official documentation, what I point newcomers to first, and the places where the community talks.
+
 ## Documentation
 
 - [Release History - The Go Programming Language](https://go.dev/doc/devel/release)

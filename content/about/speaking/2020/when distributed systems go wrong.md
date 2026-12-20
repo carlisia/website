@@ -22,3 +22,10 @@ I came back to [[go time podcast|Go Time]] as a guest, to talk about monitoring 
 <audio class="speaking-audio" controls preload="none" src="https://cdn.changelog.com/uploads/gotime/156/go-time-156.mp3" title="When distributed systems Go wrong"></audio>
 
 Listen: [When distributed systems Go wrong](https://changelog.com/gotime/156) (episode 156).
+
+## What I brought to it
+
+- **Start from the architecture.** Before you decide who monitors what, look at the structure, the requirements, and how many layers the system has.
+- **Be able to drill down, but don't live there.** It is easy to end up looking at ten graphs of the same thing when only one of them gives you something to act on.
+- **Dashboards are throwaways.** Make them, discard them, make new ones. What you need to see today is not what you need to see next month.
+- **My unpopular opinion:** if you are consuming a system, read the error messages. You would be surprised how often we don't, and I include myself.

@@ -21,3 +21,13 @@ An interview with The New Stack about backing up, restoring and migrating Kubern
 ![Kubernetes Back Up, Restore and Migration with Velero](https://www.youtube.com/watch?v=71NoY5CIcQ8)
 
 [Watch on YouTube](https://www.youtube.com/watch?v=71NoY5CIcQ8)
+
+## About the interview
+
+It was recorded at KubeCon and published in November 2019. The three of us came to Velero from different sides:
+
+- I was one of its maintainers, on the technical staff at VMware.
+- Tom was the director of cloud native apps at VMware.
+- Efri was a director of product management at Dell, whose PowerProtect product supports Velero, so its customers can back up their Kubernetes clusters.
+
+Velero began at Heptio, under the name Ark.

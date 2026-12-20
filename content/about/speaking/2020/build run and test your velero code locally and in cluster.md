@@ -17,3 +17,9 @@ A show and tell of the developer workflow for [[velero|Velero]]: installing the 
 ![Learn from our maintainer: build/run/test your Velero code locally and in cluster](https://www.youtube.com/watch?v=Aiz9M4aVFdA)
 
 [Watch on YouTube](https://www.youtube.com/watch?v=Aiz9M4aVFdA)
+
+## What to expect
+
+It is long, on purpose. I start from nothing and explain every command and flag as I go, and I show what happens inside the cluster as the code and the configuration change. I use Octant, a dashboard for looking inside a Kubernetes cluster, through most of it.
+
+The fast loop comes first: the server runs on your machine, so you can build, run and test without pushing an image. Then I switch to bundling the change in an image and pushing it to the cluster.
