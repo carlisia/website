@@ -1,14 +1,16 @@
 ---
 title: MCP content & frameworks
 description: Comprehensive frameworks and decision tools for Model Context Protocol (MCP) adoption, including an 8-constraint evaluation model and intention statement framework for building effective AI systems.
-created:
 id: obs-wnP43bl7
 aliases:
+  - about/projects/mcp-frameworks
 tags:
   - mcp
   - framework
-socialDescription: Original frameworks for MCP adoption - from strategic evaluation to server design. Includes quantitative decision tools and implementation guides for engineering leaders building AI systems.
+  - strategy
+socialDescription: "Original frameworks for MCP adoption, from strategic evaluation to server design, with decision tools and implementation guides for engineering leaders."
 ---
+**Open source:** ✅
 
 I have authored a [[tags/mcp|comprehensive body of work]] on the Model Context Protocol (MCP), a series of interconnected articles to guide developers through a complete adoption journey.
 

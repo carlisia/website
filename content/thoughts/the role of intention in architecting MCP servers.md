@@ -13,9 +13,22 @@ tags:
   - intention
   - ai
 draft:
-socialDescription: "Designing MCP servers flips the usual rule of minimizing constraints: the clearer the intention, the more effective the tools. A practical framework, with real-world examples."
+socialDescription: "Designing MCP servers flips the usual rule of minimizing constraints: the clearer the intention, the better the tools. A framework with real-world examples."
 socialImage: intention-agentic-systems.png
 ---
+
+To design a good [[MCP server]], start with intention. Before writing any code, state who the server helps, what it helps them do, under which constraints, and why that matters. An LLM selects and composes tools from what is explicitly provided and nothing else, so clear constraints are what make tools predictable, discoverable, and usable.
+
+## tl;dr
+
+Here's what designing with intention looks like:
+
+- **Write the intention statement first**: "This MCP server helps [WHO] to [DO WHAT] with [WHAT CONSTRAINTS] so that [WHY THIS MATTERS]".
+- **Give each tool one purpose with a clear boundary**: a handful of focused tools, instead of one mega-tool that does everything or 50 atomic tools that mirror an existing API.
+- **Write metadata an LLM can act on**: specific names, descriptions that say when to use the tool, and typed parameters with explicit valid values.
+- **Return structured outputs**: predictable fields let tools chain in sequence or run in parallel, with no hidden dependencies between them.
+- **Evolve deliberately**: deepen to serve the same intention better, fork a sibling server for an adjacent need, pivot only when the original intention was wrong.
+- **Say no** to good ideas that serve a different intention.
 
 ## The paradox of building with AI in the loop
 
