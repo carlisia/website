@@ -2,7 +2,7 @@
 title: grokkingtech.io
 comments: false
 description: Carlisia Campos at grokkingtech bridges systems, meaning, and purpose with clarity. This site explores modern software architecture, distributed systems, and AI-aligned design through the lens of Go, Kubernetes, and open source. Carlisia draws from her deep engineering experience building scalable, resilient systems (including her leadership in Velero and Knative) to uncover how intentional architecture shapes the future.
-socialDescription: "Carlisia Campos on software architecture, distributed systems, and AI-aligned design, through the lens of Go, Kubernetes, and open source."
+socialDescription: "Carlisia Campos, a senior engineer specializing in Go and infrastructure, on software architecture, distributed systems, Kubernetes, open source, and AI design."
 socialImage: carlisia-campos.jpeg
 ---
 
@@ -12,7 +12,7 @@ socialImage: carlisia-campos.jpeg
 
 ## Hello 👋
 
-**[[about/carlisia campos|I AM]]** a software engineer with extensive experience building server-side applications in [[computer science/go/go|Go]], Kubernetes/Cloud Native technologies, [[tags/mcp|MCP]] servers, and [[tags/open-source|open source]]. As a former engineer and maintainer of the [[velero|Velero]] and [Knative](https://github.com/knative) open source projects, I've led efforts to enhance scalability, resilience, and developer experience in complex distributed systems. Infrequently I [[about/speaking/speaking|speak]] at technical conferences and podcasts.
+**[[about/carlisia campos|I AM]]** a Go engineer who specializes in infrastructure, with extensive experience building server-side applications in [[computer science/go/go|Go]], Kubernetes/Cloud Native technologies, [[tags/mcp|MCP]] servers, and [[tags/open-source|open source]]. As a former engineer and maintainer of the [[velero|Velero]] and [Knative](https://github.com/knative) open source projects, I've led efforts to enhance scalability, resilience, and developer experience in complex distributed systems. I [[about/speaking/speaking|speak]] at conferences such as GopherCon and KubeCon, and I co-hosted the [[go time|Go Time]] and [[the podlets|The Podlets]] podcasts.
 
 ## Why grok? 🔮
 
