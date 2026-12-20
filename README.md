@@ -15,12 +15,12 @@
 
 ### Content
 
-- **Posts** are the pages in `content/thoughts/`. A post shows its `created` date, so every post needs `created: YYYY-MM-DD (PT)` in its frontmatter.
+- **Posts** are the pages in `content/thoughts/`. A post shows its `created` date, so every post needs `created: YYYY-MM-DD (PT)` in its frontmatter. Posts are what the RSS feed, `/index.xml`, lists.
 - **Talks, panels, episodes and interviews** are the pages in `content/about/speaking/<year>/`, and the shows are in `content/about/speaking/shows/`. Each one shows its `eventDate`, so it needs `eventDate: YYYY-MM-DD` in its frontmatter.
 - **Notes** are every other page. A note automatically shows the date of the last commit that changed it. Leave dates out of its frontmatter: once the note is committed, a date there would not change the one shown.
 - **`searchTitle`** is a shorter title for search results, for a page whose `title` is over 60 characters. The page itself and its social cards keep `title`.
 - **`socialDescription`** is the text search results and social cards show, with `description` standing in when it is not set. Keep it to 160 characters.
-- **`noindex: true`** keeps a page out of search results and the sitemap. The page stays on the site; remove the line once it has content to find. A folder without an index note gets a generated list page, which is always kept out; add an index note to bring the folder into search.
+- **`noindex: true`** keeps a page out of search results, the sitemap and the RSS feed. The page stays on the site; remove the line once it has content to find. A folder without an index note gets a generated list page, which is always kept out; add an index note to bring the folder into search.
 
 Read [CODING_STANDARDS.md](./CODING_STANDARDS.md) before you write, edit or review a page or code. It holds the rules for writing, images, publishing and code.
 

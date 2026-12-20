@@ -14,6 +14,7 @@ import { Codapi, CodapiEditor } from "./quartz/custom/codapi"
 import { GoogleTag } from "./quartz/custom/googleTag"
 import { LegacyUrls, withLegacyOgImages } from "./quartz/custom/legacyUrls"
 import { PageDates } from "./quartz/custom/pageDates"
+import { PostFeed } from "./quartz/custom/postFeed"
 import { withSearchTitle } from "./quartz/custom/searchText"
 import { addRootRelativeLinks } from "./quartz/custom/rootRelativeLinks"
 import { SocialImage } from "./quartz/custom/socialImage"
@@ -40,7 +41,7 @@ const config = await loadQuartzConfig()
 
 config.plugins.transformers.push(Arrows(), TagCase(), PageDates(), SocialImage())
 addRootRelativeLinks(config.plugins.transformers)
-config.plugins.emitters.push(LegacyUrls(), CodapiEditor())
+config.plugins.emitters.push(LegacyUrls(), CodapiEditor(), PostFeed())
 const ogImages = config.plugins.emitters.find((e) => e.name === "CustomOgImages")
 if (!ogImages) throw new Error("quartz.ts: the og-image plugin must stay enabled")
 withLegacyOgImages(ogImages)

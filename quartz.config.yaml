@@ -13,6 +13,9 @@ configuration:
   analytics: null
   locale: en-US
   baseUrl: grokkingtech.io
+  # The feed is quartz/custom/postFeed.tsx, which lists posts only.
+  contentIndex:
+    enableRSS: false
   ignorePatterns:
     - private
     - templates
