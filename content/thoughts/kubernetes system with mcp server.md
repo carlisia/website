@@ -1,5 +1,6 @@
 ---
 title: Building an intelligent Kubernetes management system with an MCP Server
+searchTitle: "Building a Kubernetes management system with an MCP server"
 description: Learn how to upgrade Kubernetes infrastructure management using a Model Context Protocol (MCP) server. This comprehensive guide shows you how to build an intelligent system that diagnoses issues in seconds, predicts deployment impacts, optimizes workload placement, and automates disaster recovery—all through natural language conversations. Reduce MTTR and transform complex DevOps workflows into simple AI interactions.
 created: 2025-07-22 (PT)
 updated: 2025-07-22 (PT)
@@ -16,6 +17,8 @@ socialImage: kubernetes-mcp-server.png
 Picture this: It's 3 AM, and your production Kubernetes cluster is experiencing issues. Instead of frantically jumping between kubectl, Grafana, and log aggregators, you simply ask your AI assistant: "Why is production slow?" Within seconds, you get a complete analysis, root cause identification, and actionable remediation steps. Science fiction? Maybe. But maybe this is exactly the sort of tooling being built with [[model-context-protocol|MCP]] servers today.
 
 So buckle up for a walk-thru of a hypothetical use-case scenario that will highlight the type of deep enterprise value that can be unlocked by using an MCP server to effectively surface existing APIs. Hopefully it will spark ideas for you. Some implementation guidance at the end.
+
+For the Kubernetes MCP servers that exist today and how to set one up safely: [[managing kubernetes with an mcp server]].
 
 ## Discussions
 
