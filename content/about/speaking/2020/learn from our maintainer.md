@@ -1,5 +1,6 @@
 ---
 title: "Learn from our maintainer: build/run/test your Velero code locally and in cluster"
+searchTitle: "Build, run and test your Velero code locally and in cluster"
 description: "A walkthrough of the Velero developer workflow: building, running and testing Velero code against a local server, then in a cluster."
 event: VMware Cloud Native Apps
 eventDate: 2020-04-23

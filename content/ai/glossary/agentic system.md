@@ -5,7 +5,7 @@ id: obs-M7jvlr11
 tags:
   - mcpAcademy
   - ai
-socialDescription: Agentic systems are AI systems with autonomy - they plan, adapt, and persist across multiple steps. Requires agents plus infrastructure, not just an LLM with function calling.
+socialDescription: "Agentic systems are AI systems with autonomy: they plan, adapt, and persist across multiple steps. That takes agents plus infrastructure, not just an LLM."
 socialImage: agentic-system.png
 ---
 

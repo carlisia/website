@@ -13,7 +13,7 @@ tags:
   - community
   - kubernetes
   - 2026
-socialDescription: Guest on Cup o' Go episode 184. Go origin story, GoBridge, how Go Time started, sharing work as an invitation, and what Velero taught me about backup and restore.
+socialDescription: "Guest on Cup o' Go episode 184: my Go origin story, GoBridge, how Go Time started, sharing work as an invitation, and what Velero taught me about backups."
 ---
 
 I was a guest on [Cup o' Go](https://cupogo.dev/). It had been years since I sat on the guest side of a Go podcast, and I had forgotten how much fun it is. On the episode:

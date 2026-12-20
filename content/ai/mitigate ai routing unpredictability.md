@@ -6,7 +6,7 @@ tags:
   - ai
   - prompt
   - strategy
-socialDescription: 15 strategies to manage AI routing unpredictability - prompt engineering, validation patterns, caching, monitoring & architectural solutions for stable AI systems.
+socialDescription: "15 strategies to manage AI routing unpredictability: prompt engineering, validation patterns, caching, monitoring, and architecture for stable AI systems."
 socialImage: ai-routing.png
 ---
 

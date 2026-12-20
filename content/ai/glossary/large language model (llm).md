@@ -6,7 +6,7 @@ aliases: LLM, llm
 tags:
   - mcpAcademy
   - ai
-socialDescription: LLMs are the reasoning engine - they generate text and choose tools, but can't execute actions or maintain state. Understanding what they can and can't do is crucial for AI system design.
+socialDescription: "LLMs are the reasoning engine: they generate text and choose tools, but can't execute actions or keep state. Knowing those limits is key to AI system design."
 socialImage: llm.png
 ---
 

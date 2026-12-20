@@ -7,7 +7,7 @@ aliases:
 tags:
   - mcpAcademy
   - ai
-socialDescription: Agents add autonomy to LLMs - they maintain state, pursue goals, and adapt strategies. Not all AI systems are agents; agency requires goal-directed behavior, not just input-output processing.
+socialDescription: "Agents add autonomy to LLMs: they maintain state, pursue goals, and adapt. Not every AI system is an agent; agency requires goal-directed behavior."
 socialImage: ai-agent.png
 ---
 

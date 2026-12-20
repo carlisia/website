@@ -7,7 +7,7 @@ aliases:
 tags:
   - mcpAcademy
   - ai
-socialDescription: An AI system is the full stack - model + agent + tools + orchestration. No single component alone constitutes a complete system. Understanding the layers is key to building reliably.
+socialDescription: "An AI system is the full stack: model, agent, tools, and orchestration. No single component is a complete system on its own."
 socialImage: ai-system.png
 ---
 

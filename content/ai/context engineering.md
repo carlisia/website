@@ -5,7 +5,7 @@ id: obs-Jf57mJiB
 aliases: context engineering
 tags:
   - ai
-socialDescription: Context engineering is the new paradigm - designing what information goes into the AI context window and when. Essential for effective AI coding assistants and agent systems.
+socialDescription: "Context engineering is designing what information goes into the AI context window, and when. Essential for AI coding assistants and agent systems."
 ---
 
 ## Resources

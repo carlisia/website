@@ -1,5 +1,6 @@
 ---
 title: "Go: The language, the purpose, the eco-system, and the community"
+searchTitle: "Go: the language, purpose, eco-system, and community"
 description: "Full Stack Talks meetup in Carlsbad, CA: an introduction to Go, its purpose, its ecosystem and its community. The slides."
 event: Full Stack Talks
 eventDate: 2016-12-08

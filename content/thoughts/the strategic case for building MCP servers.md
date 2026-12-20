@@ -9,7 +9,7 @@ tags:
   - mcpAcademy
   - mcp
   - strategy
-socialDescription: MCP transforms how we build AI integrations. Learn why developers should adopt this protocol for creating standardized, composable servers that AI systems can understand and use effectively.
+socialDescription: "Why developers should adopt the Model Context Protocol (MCP): standardized, composable servers that AI systems can understand and use effectively."
 socialImage: building-mcp-servers.png
 ---
 

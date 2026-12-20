@@ -1,6 +1,6 @@
 ---
 title: Platform engineering
-description: "A collection of books, guides, and talks on platform engineering."
+description: "Books, guides, and talks on platform engineering, including the DORA guides and Kelsey Hightower on the platform engineer."
 id: obs-r868aLkM
 aliases:
   - platform

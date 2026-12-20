@@ -6,7 +6,7 @@ updated: 2025-09-04 (PT)
 id: obs-NF4mSTxd
 aliases:
 tags: ai, design, strategy
-socialDescription: How routing layers that silently switch between AI models are forcing better MCP server design. Engineering strategies for when your API calls hit different models with wildly different capabilities.
+socialDescription: "AI routing layers silently switch between models. Engineering strategies for MCP servers when your API calls hit models with wildly different capabilities."
 socialImage: ai-routing-blog-wide.png
 ---
 

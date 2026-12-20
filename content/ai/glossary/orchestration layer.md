@@ -5,7 +5,7 @@ id: obs-5EaYpLMN
 tags:
   - mcpAcademy
   - ai
-socialDescription: Orchestration doesn't decide what to do - it ensures what the agent decides actually happens, with retries, logging, and guardrails. The reliability layer of AI systems.
+socialDescription: "Orchestration doesn't decide what to do. It ensures what the agent decides actually happens, with retries, logging, and guardrails."
 socialImage: ai-orchestration.png
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Velero
-description: "Velero, the open source tool for backing up, restoring and migrating Kubernetes clusters: what it does, where it came from, its original maintainers, and my talks and interviews about it."
+description: "Velero, the open source tool for backing up, restoring and migrating Kubernetes clusters: what it does, its history and maintainers, and my talks about it."
 aliases:
   - Heptio Ark
 tags:

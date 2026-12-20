@@ -1,5 +1,6 @@
 ---
 title: "Golang UK 2016: GoBridge and the Go Community: Initiatives and Opportunities"
+searchTitle: "Golang UK 2016: GoBridge and the Go Community"
 description: "Golang UK Conference 2016 talk on GoBridge and the Go community, its initiatives and opportunities: the recording."
 event: Golang UK Conference
 eventDate: 2016-09-08

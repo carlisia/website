@@ -12,7 +12,7 @@ tags:
   - mcpAcademy
   - mcp
   - ai
-socialDescription: MCP clients are the execution layer - agents decide what tool to use, clients handle how to call it. Enables dynamic discovery and standardized access without hardcoded integrations.
+socialDescription: "MCP clients are the execution layer: agents decide which tool to use, and clients handle how to call it, with dynamic discovery and standardized access."
 socialImage: mcp-client.png
 ---
 

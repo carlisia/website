@@ -1,6 +1,6 @@
 ---
 title: "The Life of a Safe Gopher"
-description: "GopherCon Brasil talk, The Life of a Safe Gopher: the slides."
+description: "Slides from The Life of a Safe Gopher, my Go/TLS talk at GopherCon Brasil in November 2017."
 event: GopherCon Brasil
 eventDate: 2017-11-17
 kind: talk

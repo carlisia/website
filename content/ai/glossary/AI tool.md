@@ -9,7 +9,7 @@ aliases:
 tags:
   - mcpAcademy
   - ai
-socialDescription: Tools are action-enablers - they query databases, call APIs, and perform operations LLMs can't do directly. Not intelligent themselves, but powerful when combined with agents and orchestration.
+socialDescription: "Tools are action-enablers: they query databases, call APIs, and do what LLMs can't do directly. Not intelligent themselves, but powerful with agents."
 socialImage: ai-tool.png
 ---
 

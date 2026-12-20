@@ -1,5 +1,6 @@
 ---
 title: "Full Stack Journey 049: Kubernetes backup and data protection with Velero"
+searchTitle: "Full Stack Journey 049: Kubernetes backup with Velero"
 description: "Guest on Full Stack Journey, episode 49, with Nolan Brubaker: Kubernetes backup and data protection with the open source project Velero."
 event: Full Stack Journey
 eventDate: 2020-12-15

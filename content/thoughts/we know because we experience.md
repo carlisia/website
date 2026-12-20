@@ -7,7 +7,7 @@ tags:
   - consciousness
   - systems
   - leadership
-socialDescription: Federico Faggin's journey from inventing the microprocessor to exploring consciousness offers profound insights on technology, reality, and what it means to be human in an interconnected world.
+socialDescription: "Federico Faggin went from inventing the microprocessor to exploring consciousness. What his insights say about technology, reality, and being human."
 ---
 
 > [!QUOTE]

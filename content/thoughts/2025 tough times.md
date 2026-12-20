@@ -7,7 +7,7 @@ id: obs-VzWmDUvS
 aliases:
 tags: leadership, 2025
 draft:
-socialDescription: "A reflection on power, surrender, and leadership in tough times, inspired by Arnold Schwarzenegger's thoughts on mindset and working with gravity, not against it."
+socialDescription: "A reflection on power, surrender, and leadership in tough times, inspired by Arnold Schwarzenegger on mindset and working with balance, not against it."
 ---
 
 I really, really like Arnold Schwarzenegger. I find him sensible and kind, and I like the type of impact he aims to make. There is something that shines brighter about people who have earned multiple wins in life.

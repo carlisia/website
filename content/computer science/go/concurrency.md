@@ -1,5 +1,6 @@
 ---
 title: Go concurrency
+description: "Resources I keep on Go concurrency: writeups on goroutines and Go's concurrency model, and a goroutine leak pattern to watch for."
 tags: concurrency
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Why are your Developers Looking at Kubernetes Behind your Back"
+searchTitle: "Why Developers Look at Kubernetes Behind Your Back"
 description: "Talk at the 0111 CTO Conference in San Diego on why developers reach for Kubernetes: the slides."
 event: 0111 CTO Conference San Diego
 eventDate: 2018-10-25
