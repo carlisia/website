@@ -218,6 +218,7 @@ export function buildContentIndex(
           : undefined,
       date: entryDate(data),
       description: (data.description as string | undefined) ?? "",
+      noindex: frontmatter.noindex === true ? true : undefined,
     }
     index.set(slug, applyContentIndexExtensions(ctx, extensions, entry, data))
   }
@@ -231,7 +232,7 @@ async function write(ctx: BuildCtx, slug: string, ext: string, content: string):
   return pathToPage
 }
 
-/** The sitemap: every indexed page but the tag listings, which carry `noindex` (see Head). */
+/** The sitemap: every indexed page but those that carry `noindex` (see Head). */
 export function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndexMap): string {
   const base = cfg.baseUrl ?? ""
   const createURLEntry = (slug: SimpleSlug, content: ContentDetails): string => `<url>
@@ -239,7 +240,7 @@ export function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndexMap):
     ${content.date && `<lastmod>${content.date.toISOString()}</lastmod>`}
   </url>`
   const urls = Array.from(idx)
-    .filter(([slug]) => !isTagPageSlug(slug))
+    .filter(([slug, content]) => !isTagPageSlug(slug) && content.noindex !== true)
     .map(([slug, content]) => createURLEntry(simplifySlug(slug), content))
     .join("")
   return `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`

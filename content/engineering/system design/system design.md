@@ -1,5 +1,6 @@
 ---
 title: System design
+noindex: true
 aliases:
   - system design
 tags:

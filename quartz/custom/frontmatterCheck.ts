@@ -12,7 +12,7 @@ export const MAX_SOCIAL_LENGTH = 200
 const KNOWN_KEYS = new Set([
   ...["title", "description", "searchTitle", "socialDescription", "socialImage"],
   ...["tags", "aliases", "id"],
-  ...["created", "updated", "draft", "comments", "permalink", "cssclasses"],
+  ...["created", "updated", "draft", "comments", "permalink", "cssclasses", "noindex"],
   // The cards on the speaking page.
   ...["event", "eventDate", "kind", "cover", "dates", "episodes"],
 ])

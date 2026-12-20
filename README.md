@@ -19,6 +19,7 @@
 - **Notes** are every other page. A note shows the date of the last commit that changed it and needs no date in its frontmatter.
 - **`searchTitle`** is a shorter title for search results, for a page whose `title` is over 60 characters. The page itself and its social cards keep `title`.
 - **`socialDescription`** is the text search results and social cards show, with `description` standing in when it is not set. Keep it to 200 characters.
+- **`noindex: true`** keeps a page out of search results and the sitemap. The page stays on the site; remove the line once it has content to find.
 - **`content/_drafts/`** is ignored by git and never published. Any other file in `content/` is published once it is committed.
 
 The rules a review applies to writing, images, publishing and code are in [CODING_STANDARDS.md](./CODING_STANDARDS.md).

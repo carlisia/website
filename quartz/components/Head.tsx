@@ -119,8 +119,11 @@ export default (() => {
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
-        {/* Tag listings stay out of search results; `follow` keeps their links to notes. */}
-        {isTagPageSlug(fileData.slug!) && <meta name="robots" content="noindex, follow" />}
+        {/* Tag listings and pages that set `noindex: true` stay out of search results;
+            `follow` keeps their links to notes. */}
+        {(isTagPageSlug(fileData.slug!) || fileData.frontmatter?.noindex === true) && (
+          <meta name="robots" content="noindex, follow" />
+        )}
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
         {js

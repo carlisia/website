@@ -105,5 +105,8 @@ describe("Head", () => {
     assert.strictEqual(robots(head({ slug: "notes/tags" })), undefined)
     assert.strictEqual(robots(head({ slug: "tagsoup" })), undefined)
     assert.strictEqual(robots(head({ slug: "index" })), undefined)
+    const note = (noindex: boolean) => head({ slug: "a", frontmatter: { title: "T", noindex } })
+    assert.strictEqual(robots(note(true)), "noindex, follow")
+    assert.strictEqual(robots(note(false)), undefined)
   })
 })

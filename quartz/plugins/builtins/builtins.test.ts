@@ -1062,6 +1062,22 @@ describe("ctx.contentIndex", () => {
     ])
   })
 
+  test("a page that sets noindex stays in the index and out of the sitemap", () => {
+    const ctx = {
+      cfg: {
+        configuration: { pageTitle: "T", locale: "en-US", baseUrl: "example.com" },
+        plugins: { transformers: [], filters: [], emitters: [], pageTypes: [] },
+      },
+    } as unknown as BuildCtx
+    const hidden = page("hidden")
+    hidden[1].data.frontmatter = { title: "Hidden", noindex: true }
+    const idx = buildContentIndex(ctx, [page("shown"), hidden])
+    assert.deepStrictEqual([...idx.keys()], ["shown", "hidden"])
+    const sitemap = generateSiteMap(ctx.cfg.configuration, idx)
+    assert.match(sitemap, /example\.com\/shown</)
+    assert.doesNotMatch(sitemap, /hidden/)
+  })
+
   test("the ContentIndex emitter reuses ctx.contentIndex instead of rebuilding it", async () => {
     const fs = await import("node:fs/promises")
     const os = await import("node:os")
