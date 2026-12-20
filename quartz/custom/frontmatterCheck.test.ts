@@ -1,8 +1,9 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
-import { MAX_SOCIAL_LENGTH, frontmatterProblems } from "./frontmatterCheck"
+import { frontmatterProblems } from "./frontmatterCheck"
+import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH } from "./searchText"
 
-const long = "x".repeat(MAX_SOCIAL_LENGTH + 1)
+const long = "x".repeat(MAX_DESCRIPTION_LENGTH + 1)
 
 describe("frontmatterProblems", () => {
   test("a complete post and a complete note pass", () => {
@@ -32,10 +33,29 @@ describe("frontmatterProblems", () => {
 
   test("the text a social card shows has a length limit", () => {
     const note = (data: object) => frontmatterProblems("ai/a note.md", { title: "A note", ...data })
-    assert.match(note({ socialDescription: long })[0], /`socialDescription` is 201 characters/)
-    assert.match(note({ description: long })[0], /`description` is 201 characters/)
+    assert.match(note({ socialDescription: long })[0], /`socialDescription` is 161 characters/)
+    assert.match(note({ description: long })[0], /`description` is 161 characters/)
     // A long description is fine when a short socialDescription is shown instead.
     assert.deepStrictEqual(note({ description: long, socialDescription: "Short." }), [])
+  })
+
+  test("a title too long for a search result needs a shorter searchTitle", () => {
+    const note = (data: Record<string, unknown>) => frontmatterProblems("ai/a note.md", data)
+    const title = "x".repeat(MAX_TITLE_LENGTH + 1)
+    assert.match(note({ title })[0], /`title` is 61 characters.*add a shorter `searchTitle`/)
+    assert.match(note({ title, searchTitle: title })[0], /`searchTitle` is 61 characters/)
+    assert.deepStrictEqual(note({ title, searchTitle: "Short" }), [])
+    assert.deepStrictEqual(note({ title: "x".repeat(MAX_TITLE_LENGTH) }), [])
+  })
+
+  test("a date that only a post uses is reported anywhere else", () => {
+    const data = { title: "A page", created: "2025-05-29 (PT)", updated: "2025-06-01 (PT)" }
+    const problems = frontmatterProblems("ai/a note.md", data)
+    assert.strictEqual(problems.length, 2)
+    assert.match(problems[0], /`created` is not used outside posts/)
+    assert.deepStrictEqual(frontmatterProblems("thoughts/a post.md", data), [])
+    const empty = { title: "A note", created: "", updated: null }
+    assert.deepStrictEqual(frontmatterProblems("ai/a note.md", empty), [])
   })
 
   test("a talk or an episode is named for itself, not for its event", () => {

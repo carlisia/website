@@ -15,33 +15,42 @@
 
 ### Content
 
-- **Posts** are the pages in `content/thoughts/`. A post shows its `created` date, which never changes, so every post needs `created: YYYY-MM-DD (PT)` in its frontmatter.
-- **Talks, panels, episodes and interviews** are the pages in `content/about/speaking/<year>/`. One shows its `eventDate`, the day it took place, which never changes, so every one needs `eventDate: YYYY-MM-DD` in its frontmatter. The shows in `content/about/speaking/shows/` work the same way: their `eventDate` is the day of the first episode.
-- **Notes** are every other page. A note shows the date of the last commit that changed it and needs no date in its frontmatter.
+- **Posts** are the pages in `content/thoughts/`. A post shows its `created` date, so every post needs `created: YYYY-MM-DD (PT)` in its frontmatter.
+- **Talks, panels, episodes and interviews** are the pages in `content/about/speaking/<year>/`, and the shows are in `content/about/speaking/shows/`. Each one shows its `eventDate`, so it needs `eventDate: YYYY-MM-DD` in its frontmatter.
+- **Notes** are every other page. A note automatically shows the date of the last commit that changed it. Leave dates out of its frontmatter: once the note is committed, a date there would not change the one shown.
 - **`searchTitle`** is a shorter title for search results, for a page whose `title` is over 60 characters. The page itself and its social cards keep `title`.
-- **`socialDescription`** is the text search results and social cards show, with `description` standing in when it is not set. Keep it to 200 characters.
+- **`socialDescription`** is the text search results and social cards show, with `description` standing in when it is not set. Keep it to 160 characters.
 - **`noindex: true`** keeps a page out of search results and the sitemap. The page stays on the site; remove the line once it has content to find. A folder without an index note gets a generated list page, which is always kept out; add an index note to bring the folder into search.
-- **`content/_drafts/`** is ignored by git and never published. Any other file in `content/` is published once it is committed.
 
-The rules a review applies to writing, images, publishing and code are in [CODING_STANDARDS.md](./CODING_STANDARDS.md).
+Read [CODING_STANDARDS.md](./CODING_STANDARDS.md) before you write, edit or review a page or code. It holds the rules for writing, images, publishing and code.
+
+### Preview
+
+```fish
+npx quartz build --serve
+```
+
+The site is then at <http://localhost:8080>, and rebuilds when a file changes.
+
+An agent runs its own preview beside that one, with its own ports and output folder, and stops it when done:
+
+```fish
+npx quartz build --serve \
+  --port 8090 --wsPort 3090 \
+  -o .quartz-cache/preview
+```
 
 ### Checks
 
 - `npm run check` runs the type check and the format check. Notes and posts are not format-checked.
 - `npm test` runs the tests.
-- The frontmatter check covers every note and post, or only the files named after the command.
-- The pre-commit hook in `.githooks/` runs all three on what is staged. Enable it once per clone with `git config core.hooksPath .githooks`.
+- `npx tsx quartz/custom/frontmatterCheck.ts` checks the frontmatter of every page, or only of the files named after the command.
+- The pre-commit hook in `.githooks/` checks the types and runs the tests for the whole project, and checks the format and frontmatter of the staged files. Enable it once per clone with `git config core.hooksPath .githooks`.
 - The `Site checks` workflow runs the same checks and a full build on every push to `main` and on pull requests.
-
-To see frontmatter problems any time, without committing:
-
-```fish
-npx tsx quartz/custom/frontmatterCheck.ts
-```
 
 ## License
 
-To note: while the content of this repository is published under a [Creative Commons](./LICENSE) license, the software that powers the site generation uses [their own, distinct license](https://github.com/jackyzha0/quartz/blob/v4/LICENSE.txt).
+The content of this repository is published under [CC0 1.0](./LICENSE). Quartz, the software that generates the site, is under the [MIT license](https://github.com/jackyzha0/quartz/blob/v5/LICENSE.txt).
 
 ## Built with
 

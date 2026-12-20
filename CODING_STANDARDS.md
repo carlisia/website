@@ -1,6 +1,6 @@
 # Standards
 
-The rules a review of this repo applies. The pre-commit hook and the `Site checks` workflow already enforce types, formatting, tests, and frontmatter keys, dates and lengths, so a review covers only what follows: the calls a script cannot make.
+The rules for writing, editing and reviewing pages and code in this repo. The pre-commit hook and the `Site checks` workflow already enforce types, formatting, tests, and frontmatter keys, dates and lengths, so what follows is the calls a script cannot make.
 
 ## Writing
 
@@ -21,11 +21,11 @@ The rules a review of this repo applies. The pre-commit hook and the `Site check
 ## Publishing
 
 - **A new file under `content/` is a page going live.** For each one in a diff, confirm it is meant to be published now: its frontmatter is complete and it is not a test page or an unfinished draft. Drafts belong in `content/_drafts/`.
-- **A post's `created` date is permanent.** Use the date the post was created: it is set when the draft is started.
+- **A post's `created` date is permanent.** It is the day the draft was started.
 - **The date of a talk or an episode is the day it took place,** and is permanent. `eventDate` is that day, not the day its recording was published; for a conference of several days it is the day of the talk. A show uses the day of its first episode.
-- **A changed page is looked at.** Build the site, open the page, and check what the change touched: a callout, a card, an image, the date line.
+- **A changed page is looked at.** Run the preview (see [README.md](./README.md#preview)), open the page, and check what the change touched: a callout, a card, an image, the date line.
 
 ## Code
 
-- **Site code lives in `quartz/custom/`,** wired in by `quartz.ts`, with settings in `quartz.config.yaml`. Every other file under `quartz/`, and the workflows that came with it, belong to upstream Quartz and are replaced when it is synced: a change there needs a reason that `quartz/custom/` cannot serve.
+- **Site code goes in `quartz/custom/`.** Every other file under `quartz/`, and the workflows that came with it, belong to upstream Quartz and are replaced when it is synced: a change there needs a reason that `quartz/custom/` cannot serve.
 - **A rule a script can check becomes a check.** Add it to `quartz/custom/frontmatterCheck.ts` or the pre-commit hook, with a test, and leave this file to judgement calls.

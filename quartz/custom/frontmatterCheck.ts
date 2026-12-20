@@ -3,9 +3,7 @@ import path from "path"
 import { pathToFileURL } from "url"
 import { readFrontmatterData } from "../plugins/builtins/frontmatter"
 import { hasEventDate, isAppearance, isPost } from "./pageDates"
-
-/** The longest text a search result or a social card shows before cutting it off. */
-export const MAX_SOCIAL_LENGTH = 200
+import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH } from "./searchText"
 
 // Every key a page of this site may set. A key outside this list is taken for a typo
 // ("decription"), which the site would otherwise ignore without a word.
@@ -54,12 +52,28 @@ export function frontmatterProblems(relativePath: string, data: Record<string, u
   if (isPost(relativePath) && !isDate(data.created)) {
     problems.push("a post needs a `created` date, such as `2026-01-31 (PT)`")
   }
+  if (!isPost(relativePath)) {
+    for (const key of ["created", "updated"].filter((key) => !isEmpty(data[key]))) {
+      problems.push(`\`${key}\` is not used outside posts; remove it`)
+    }
+  }
+  // searchTitle is what search results show; title stands in for it when it is not set.
+  const titleKey = isEmpty(data.searchTitle) ? "title" : "searchTitle"
+  const searched = data[titleKey]
+  if (typeof searched === "string" && searched.length > MAX_TITLE_LENGTH) {
+    const fix = titleKey === "title" ? "; add a shorter `searchTitle`" : ""
+    problems.push(
+      `\`${titleKey}\` is ${searched.length} characters; the limit is ${MAX_TITLE_LENGTH}${fix}`,
+    )
+  }
   // socialDescription is what search results and social cards show; description stands in
   // for it when it is not set.
   const key = isEmpty(data.socialDescription) ? "description" : "socialDescription"
   const shown = data[key]
-  if (typeof shown === "string" && shown.length > MAX_SOCIAL_LENGTH) {
-    problems.push(`\`${key}\` is ${shown.length} characters; the limit is ${MAX_SOCIAL_LENGTH}`)
+  if (typeof shown === "string" && shown.length > MAX_DESCRIPTION_LENGTH) {
+    problems.push(
+      `\`${key}\` is ${shown.length} characters; the limit is ${MAX_DESCRIPTION_LENGTH}`,
+    )
   }
   if (hasEventDate(relativePath) && !isDay(data.eventDate)) {
     problems.push("a talk, an episode or a show needs an `eventDate`, such as `2026-01-31`")
