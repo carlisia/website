@@ -45,8 +45,9 @@ npx quartz build --serve \
 - `npm run check` runs the type check and the format check. Notes and posts are not format-checked.
 - `npm test` runs the tests.
 - `npx tsx quartz/custom/frontmatterCheck.ts` checks the frontmatter of every page, or only of the files named after the command.
-- The pre-commit hook in `.githooks/` checks the types and runs the tests for the whole project, and checks the format and frontmatter of the staged files. Enable it once per clone with `git config core.hooksPath .githooks`.
-- The `Site checks` workflow runs the same checks and a full build on every push to `main` and on pull requests.
+- `npx tsx quartz/custom/siteCheck.ts` checks the site last built in `public/`: duplicate titles, missing descriptions, skipped heading levels, dead links inside the site, and missing social images.
+- The pre-commit hook in `.githooks/` runs all but the built-site check, on the last commit plus what is staged. Edits that are not staged are left out. Enable it once per clone with `git config core.hooksPath .githooks`.
+- The `Site checks` workflow runs all of them, with a full build, on every push to `main` and on pull requests.
 
 ## License
 

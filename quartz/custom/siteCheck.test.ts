@@ -1,0 +1,75 @@
+import test, { describe } from "node:test"
+import assert from "node:assert"
+import { siteProblems } from "./siteCheck"
+
+const page = (title: string, { head = "", body = "", description = "About it." } = {}) =>
+  `<!DOCTYPE html><html><head><title>${title}</title>` +
+  `<meta name="description" content="${description}"/>${head}</head><body>${body}</body></html>`
+
+/** The problems of a site made of `pages`, by file, with `others` as its files that are not pages. */
+const check = (pages: Record<string, string>, others: string[] = []) =>
+  Object.fromEntries(
+    siteProblems(new Set([...Object.keys(pages), ...others]), new Map(Object.entries(pages))),
+  )
+
+const noindex = '<meta name="robots" content="noindex"/>'
+
+describe("siteProblems", () => {
+  test("two searchable pages cannot share a title", () => {
+    const found = check({ "a.html": page("Same"), "b.html": page("Same") })
+    assert.deepStrictEqual(found, { "b.html": ['same title as a.html: "Same"'] })
+    const hidden = { "a.html": page("Same"), "b.html": page("Same", { head: noindex }) }
+    assert.deepStrictEqual(check(hidden), {})
+  })
+
+  test("a searchable page needs a description, and every page a title", () => {
+    const bare = { description: "" }
+    assert.deepStrictEqual(check({ "a.html": page("A", bare) }), { "a.html": ["no description"] })
+    assert.deepStrictEqual(check({ "a.html": page("A", { ...bare, head: noindex }) }), {})
+    assert.deepStrictEqual(check({ "404.html": page("Not Found", bare) }), {})
+    const icon = { head: noindex, body: "<svg><title>An icon</title></svg>" }
+    assert.deepStrictEqual(check({ "a.html": page("", icon) }), { "a.html": ["no title"] })
+  })
+
+  test("a heading cannot skip a level on the way down", () => {
+    const body = (levels: number[]) => ({ body: levels.map((n) => `<h${n}>x</h${n}>`).join("") })
+    assert.deepStrictEqual(check({ "a.html": page("A", body([2, 3, 1, 2, 3, 4, 2])) }), {})
+    assert.deepStrictEqual(check({ "a.html": page("A", body([1, 3])) }), {
+      "a.html": ["heading level jumps from h1 to h3"],
+    })
+  })
+
+  test("a link inside the site leads to a built file", () => {
+    const links = (...hrefs: string[]) => ({
+      body: hrefs.map((href) => `<a href="${href}">x</a>`).join(""),
+    })
+    const good = links("./b", "../", "../c", "/d%26e/", "#x", "", "../f.pdf", "https://x.com/y")
+    const pages = {
+      "index.html": page("Home", links("a/", "mailto:a@example.com")),
+      "a/index.html": page("A", good),
+      "a/b.html": page("B", links("../c?x=1#y", ".")),
+      "c.html": page("C"),
+      "d&e/index.html": page("D"),
+    }
+    assert.deepStrictEqual(check(pages, ["f.pdf"]), {})
+    assert.deepStrictEqual(check({ "a/b.html": page("B", links("c", "/%E0")) }), {
+      "a/b.html": ["dead link: c", "dead link: /%E0"],
+    })
+  })
+
+  test("a social image is a built file", () => {
+    const image = (url: string) => ({ head: `<meta property="og:image" content="${url}"/>` })
+    const files = ["static/a.jpg"]
+    const good = image("https://grokkingtech.io/static/a.jpg")
+    assert.deepStrictEqual(check({ "a.html": page("A", good) }, files), {})
+    const doubled = "https://grokkingtech.io/static//static/a.jpg"
+    assert.deepStrictEqual(check({ "a.html": page("A", image(doubled)) }, files), {
+      "a.html": [`missing social image: ${doubled}`],
+    })
+  })
+
+  test("a forward is not checked", () => {
+    const forward = '<title>a</title><meta http-equiv="refresh" content="0; url=./a"/>'
+    assert.deepStrictEqual(check({ "old.html": forward, "a.html": page("a") }), {})
+  })
+})

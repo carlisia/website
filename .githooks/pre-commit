@@ -1,24 +1,26 @@
 #!/bin/sh
-# Runs before every commit: the type check, the format check on the staged code files, the
-# frontmatter check on the staged notes and posts, and the tests. Any failure stops the
-# commit. Enabled per clone with:
+# Runs before every commit, on the site as the commit will leave it: the last commit plus
+# what is staged. Edits that are not staged stay out of the checks, as they stay out of the
+# commit. Every page is checked, because a change to a rule can fail a page that the commit
+# does not touch. Any failure stops the commit. Enabled per clone with:
 #   git config core.hooksPath .githooks
 set -e
 cd "$(git rev-parse --show-toplevel)"
+repo=$PWD
 
-echo "pre-commit: types"
-npx tsc --noEmit
+# A copy of the staged site, without the images and fonts, which no check reads.
+copy=$(mktemp -d)
+trap 'trash "$copy"' EXIT
+git ls-files -z -- ':!quartz/static' |
+  git checkout-index -z --stdin --prefix="$copy/"
+ln -s "$repo/node_modules" "$copy/node_modules"
+cd "$copy"
 
-# Only staged files, and only code: notes in content/ are not held to Prettier's style.
-echo "pre-commit: format"
-git diff --cached --name-only --diff-filter=ACMR -z -- \
-  'quartz/*.ts' 'quartz/*.tsx' 'quartz/*.scss' quartz.ts quartz.config.yaml |
-  xargs -0 npx prettier --check --no-error-on-unmatched-pattern
+echo "pre-commit: types and format"
+npm run --silent check
 
-# Only staged notes and posts: an unpublished one is checked when it is first staged.
 echo "pre-commit: frontmatter"
-git diff --cached --name-only --diff-filter=ACMR -z -- 'content/*.md' |
-  xargs -0 npx tsx quartz/custom/frontmatterCheck.ts
+npx tsx quartz/custom/frontmatterCheck.ts
 
 echo "pre-commit: tests"
 npm test --silent >/dev/null 2>&1 || {

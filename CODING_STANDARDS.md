@@ -1,6 +1,6 @@
 # Standards
 
-The rules for writing, editing and reviewing pages and code in this repo. The pre-commit hook and the `Site checks` workflow already enforce types, formatting, tests, and frontmatter keys, dates and lengths, so what follows is the calls a script cannot make.
+The rules for writing, editing and reviewing pages and code in this repo. The pre-commit hook and the `Site checks` workflow already enforce types, formatting, tests, frontmatter keys, dates and lengths, and the titles, headings, links and social images of the built site, so what follows is the calls a script cannot make.
 
 ## Writing
 
