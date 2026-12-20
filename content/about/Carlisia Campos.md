@@ -5,9 +5,19 @@ aliases:
   - Carlisia
 tags:
 comments: false
-socialDescription: "Carlisia Campos works in Go, distributed systems, Cloud Native and AI-aligned systems such as MCP servers, bridging complex technical concepts and intuitive mental models."
+socialDescription: "Carlisia Campos is a senior software engineer specializing in Go and infrastructure: Kubernetes, distributed systems, Cloud Native and, recently, AI systems."
 socialImage: carlisia-campos.jpeg
 ---
+
+I'm a senior software engineer who specializes in Go and infrastructure: the systems other software runs on.
+
+- **Control planes.** Most recently, at Teleport, I designed how the control plane learns what each self-hosted discovery agent is configured to find. Two independently scheduled writers share one resource, kept consistent with revision-checked compare-and-swap writes.
+- **Cloud provisioning, on AWS and Azure.** Also at Teleport, I worked on the system that finds cloud machines and installs an agent on them. I built detection for EC2 installs that succeed but never join the cluster, and filtering that stops install attempts on Azure VMs that cannot take one. We provisioned with Terraform, and I built an AI-driven workflow that provisions only what a given test needs. Earlier, at Fastly, I built Go provisioning libraries for the TLS certificates on a multi-region edge network.
+- **Backup, restore and migration on Kubernetes.** I was a maintainer of [[velero|Velero]], at Heptio and then VMware: the tool teams use to back up a cluster, restore it, and move its workloads to another cluster or cloud. I designed custom resources and controllers for it, and led the split of 250k lines of AWS, GCP and Azure code into plugins that release on their own. I ran its backup, restore and migration paths by hand as part of release testing.
+- **Kubernetes networking.** I was a maintainer of [Knative](https://github.com/knative) Serving networking, release lead for Knative v1.3, and led its Gateway API conformance work.
+- **Supporting users.** On Velero I took week-long community support rotations, working issues from users' logs. At Teleport I joined team efforts on customer issues.
+- **MCP servers.** I build them in Go, and write about how to design them: [[tags/mcp|MCP]].
+- **The Go community.** I was on the original panel of [[go time|Go Time]], co-hosted [[the podlets|The Podlets]], and co-founded [[gobridge|GoBridge]]. I have spoken at GopherCon, KubeCon and other conferences: [[about/speaking/speaking|speaking]].
 
 > [!success] _Just a small town girl, livin’ in a lonely world…_ 🎶 🎼
 
