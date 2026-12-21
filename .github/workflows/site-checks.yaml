@@ -19,12 +19,12 @@ jobs:
       TZ: America/Los_Angeles
     steps:
       # The whole history: a note's date is the date of its last commit.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
