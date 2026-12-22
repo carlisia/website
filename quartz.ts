@@ -19,6 +19,7 @@ import { PostFeed } from "./quartz/custom/postFeed"
 import { withSearchTitle } from "./quartz/custom/searchText"
 import { addRootRelativeLinks } from "./quartz/custom/rootRelativeLinks"
 import { SocialImage } from "./quartz/custom/socialImage"
+import { addStaticImages } from "./quartz/custom/staticImages"
 import { Footer, PageTitle, TagsLink } from "./quartz/custom/SiteComponents"
 import { TagCase } from "./quartz/custom/tagCase"
 import {
@@ -42,6 +43,7 @@ const config = await loadQuartzConfig()
 
 config.plugins.transformers.push(Arrows(), TagCase(), PageDates(), SocialImage())
 addRootRelativeLinks(config.plugins.transformers)
+addStaticImages(config.plugins.transformers)
 config.plugins.emitters.push(LegacyUrls(), CodapiEditor(), PostFeed())
 const ogImages = config.plugins.emitters.find((e) => e.name === "CustomOgImages")
 if (!ogImages) throw new Error("quartz.ts: the og-image plugin must stay enabled")

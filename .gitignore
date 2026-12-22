@@ -5,6 +5,7 @@ public
 prof
 tsconfig.tsbuildinfo
 .obsidian
+.pandoc
 .quartz-cache
 .quartz/
 quartz/cli/tui/dist/
