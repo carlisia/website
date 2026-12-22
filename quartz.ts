@@ -13,6 +13,7 @@ import { withBaseBlockLinks } from "./quartz/custom/baseBlockLinks"
 import { Codapi, CodapiEditor } from "./quartz/custom/codapi"
 import { GoogleTag } from "./quartz/custom/googleTag"
 import { LegacyUrls, withLegacyOgImages } from "./quartz/custom/legacyUrls"
+import { customizeNotFound, withNotFoundBase } from "./quartz/custom/notFound"
 import { PageDates } from "./quartz/custom/pageDates"
 import { PostFeed } from "./quartz/custom/postFeed"
 import { withSearchTitle } from "./quartz/custom/searchText"
@@ -34,8 +35,8 @@ import {
 } from "./quartz/custom/upstream"
 
 // Plugin settings live in quartz.config.yaml. This file adds what YAML cannot express: the
-// site's own transformers and emitters, its changes to the folder and tag pages, and the page
-// layout, which places the site's own components (quartz/custom/) beside upstream ones.
+// site's own transformers and emitters, its changes to the folder, tag and 404 pages, and the
+// page layout, which places the site's own components (quartz/custom/) beside upstream ones.
 
 const config = await loadQuartzConfig()
 
@@ -50,6 +51,7 @@ if (!pages) throw new Error("quartz.ts: the page emitter (PageTypeDispatcher) is
 withBaseBlockLinks(pages)
 customizeTagPages(config.plugins.pageTypes)
 customizeFolderPages(config.plugins.pageTypes)
+customizeNotFound(config.plugins.pageTypes)
 
 export default config
 
@@ -231,7 +233,10 @@ export const layout = await loadQuartzLayout({
       right: folderSlot("right"),
     },
     tag: list,
+    // The missing page keeps the left pane, so a reader can search for what they came for;
+    // the right pane describes the current page, which a missing page has none of.
+    "404": { beforeBody: [], afterBody: [], left: note.left, right: [] },
   },
 })
 
-layout.defaults.head = withSearchTitle(layout.defaults.head!)
+layout.defaults.head = withNotFoundBase(withSearchTitle(layout.defaults.head!))

@@ -91,6 +91,24 @@ document.addEventListener("click", (event) => {
   event.stopPropagation()
   window.scrollTo({ top: 0 })
 })
+// The link shows only on a page taller than the window. It is hidden rather than removed, so
+// the footer keeps its height and showing the link never makes the page scroll by itself.
+document.addEventListener("nav", () => {
+  const link = document.querySelector("a.scroll-to-top")
+  if (!link) return
+  const update = () => {
+    const scrolls = document.documentElement.scrollHeight > window.innerHeight + 1
+    link.style.visibility = scrolls ? "" : "hidden"
+  }
+  const observer = new ResizeObserver(update)
+  observer.observe(document.body)
+  window.addEventListener("resize", update)
+  update()
+  window.addCleanup(() => {
+    observer.disconnect()
+    window.removeEventListener("resize", update)
+  })
+})
 `
   return Footer
 }) satisfies QuartzComponentConstructor<FooterOptions>

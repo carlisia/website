@@ -509,6 +509,116 @@ body[data-slug="about/speaking/index"] .page-listing {
   width: 100%;
 }
 
+// Search: the page behind the search box is dimmed as well as blurred, and the box and its
+// results have an edge in the theme's accent, so they stand out from the page. In dark mode
+// they also sit on a lighter gray, since the page is the same dark color as the box.
+.search-container {
+  background: rgba(20, 20, 30, 0.35);
+}
+[saved-theme="dark"] .search-container {
+  background: rgba(0, 0, 0, 0.6);
+}
+.search-container > .search-space > .search-prompt > input,
+.search-layout,
+.search-container > .search-space > .search-preview {
+  border-color: color-mix(in srgb, var(--secondary) 55%, transparent);
+  box-shadow: 0 16px 48px rgba(20, 20, 30, 0.25);
+}
+[saved-theme="dark"] .search-container > .search-space > .search-prompt > input,
+[saved-theme="dark"] .search-layout,
+[saved-theme="dark"] .search-container > .search-space > .search-preview {
+  background: var(--lightgray);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+.search-container > .search-space > .search-prompt > input:focus {
+  border-color: var(--secondary);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--secondary) 30%, transparent),
+    0 16px 48px rgba(20, 20, 30, 0.25);
+}
+[saved-theme="dark"] .search-container > .search-space > .search-prompt > input:focus {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--secondary) 30%, transparent),
+    0 16px 48px rgba(0, 0, 0, 0.6);
+}
+
+// The terminal on the 404 page: the command types itself out, then its output appears.
+.terminal {
+  max-width: 44rem;
+  box-sizing: border-box;
+  margin: 1.5rem 0;
+  padding: 2.75rem 1.25rem 1.25rem;
+  border: 1px solid #4f4f4f;
+  border-radius: 10px;
+  // the three window buttons
+  background:
+    radial-gradient(circle at 1.25rem 1.15rem, #cb6ce6 0.35rem, transparent 0.38rem),
+    radial-gradient(circle at 2.4rem 1.15rem, #825ce5 0.35rem, transparent 0.38rem),
+    radial-gradient(circle at 3.55rem 1.15rem, #5fa8b5 0.35rem, transparent 0.38rem), #1a1a1d;
+  color: #dcdcdc;
+  font-family: var(--bodyFont);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+
+  & > div {
+    // keeps the spaces that indent a line of output
+    white-space: pre-wrap;
+    animation: terminal-appear 0.01s 1.6s both;
+  }
+
+  & > .terminal-command {
+    color: #ffffff;
+    animation: terminal-type 1.2s steps(30) 0.3s both;
+  }
+
+  // the prompt, and the one waiting with its cursor
+  & > .terminal-command::before,
+  &::after {
+    content: "$ ";
+    color: #cb6ce6;
+  }
+
+  &::after {
+    content: "$ \2588";
+    animation: terminal-blink 1.1s steps(2, jump-none) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & > div,
+    & > .terminal-command,
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes terminal-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes terminal-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes terminal-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
 // Footer: the profile links in a three-column grid, then the link back to the top.
 footer {
   text-align: left;
