@@ -16,29 +16,37 @@ socialImage: mcp-adoption-guide.png
 
 ![MCP adoption guide](static/mcp-adoption-guide.png)
 
-## A decision framework
+Should your company build [[MCP server|MCP servers]]? Model Context Protocol ([[model context protocol|MCP]]) is a strong fit where response times slower than 2 seconds are acceptable, data isn't sensitive, and your team can operate extra services—internal developer tools are the sweet spot. It's a poor fit where responses must arrive in under 500ms, compliance is strict, or operational and token budgets are tight.
 
-This framework helps you figure out whether [[MCP server|MCP servers]] are right for your specific use case by systematically checking **eight critical constraint** categories. Each constraint gets scored, and the combined assessment guides your decision, a tru a compatibility test for you and MCP.
+To move past hype, you can run your use case through an eight-constraint compatibility test—or start with a 30-second fast-fail check.
 
-### The eight constraint categories
+## tl;dr
 
-1. Performance & Latency Requirements
-2. Security & Risk Tolerance
-3. Token Economics & Cost Structure
-4. Operational Complexity & Team Capacity
-5. Data Locality & Compliance
-6. Scalability & Resource Constraints
-7. Integration Complexity & Technical Fit
-8. Ecosystem Maturity & Vendor Risk
+**1. Short on time? Ask three dealbreaker questions** (from [Workflow 1](#workflow-1-the-quick-assessment) below):
+- **Security:** Can you tolerate MCP's current security risks?
+- **Latency:** Is response latency above 500ms acceptable?
+- **Operations:** Can your team handle the operational overhead of running more servers?
 
-### What's included in this framework
+If any answer is **"no,"** pause and consider traditional APIs or SDKs first.
 
-- Detailed constraint assessments with specific questions and criteria for each category
-- Quantitative scoring system that converts subjective assessments into actionable recommendations
-- Three decision workflows for different organizational needs (quick assessment, detailed evaluation, phased approach)
-- Real-world examples showing how the framework applies to common scenarios
-- Constraint-specific mitigation strategies for addressing high-risk areas
-- Practical guidance for moving from assessment to implementation
+**2. Need a thorough evaluation? Score your constraint impact (0–16 points):**
+Rate how tightly each of these **eight constraints** restricts your project—**Low impact (0 points)**, **Medium impact (1 point)**, or **High impact (2 points)**:
+1. Performance & latency requirements
+2. Security & risk tolerance
+3. Token economics & cost structure
+4. Operational complexity & team capacity
+5. Data locality & compliance
+6. Scalability & resource constraints
+7. Integration complexity & technical fit
+8. Ecosystem maturity & vendor risk
+
+Then match your total score to a recommendation:
+- **0–3 points (Strong candidate):** Proceed with confidence and focus on best practices.
+- **4–7 points (Conditional candidate):** Proceed carefully; mitigate your high-impact constraints first.
+- **8–11 points (Weak candidate):** Consider alternatives; proceed only if the upside clearly outweighs the risks.
+- **12–16 points (Poor candidate):** Skip MCP and use traditional integration approaches.
+
+Below you'll find the full assessment matrix for each constraint, mitigation strategies for high-risk areas, three adoption workflows, and scored real-world examples.
 
 ---
 
