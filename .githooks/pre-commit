@@ -16,11 +16,8 @@ git ls-files -z -- ':!quartz/static' |
 ln -s "$repo/node_modules" "$copy/node_modules"
 cd "$copy"
 
-echo "pre-commit: types and format"
+echo "pre-commit: types, format and frontmatter"
 npm run --silent check
-
-echo "pre-commit: frontmatter"
-npx tsx quartz/custom/frontmatterCheck.ts
 
 echo "pre-commit: tests"
 npm test --silent >/dev/null 2>&1 || {

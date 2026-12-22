@@ -1,6 +1,6 @@
 name: Site checks
 
-# The checks the pre-commit hook runs, then a full build and a check of the built site.
+# The checks the pre-commit and pre-push hooks run, for a push that skipped them.
 # Netlify deploys on its own and does not wait for this workflow.
 on:
   pull_request:
@@ -31,11 +31,8 @@ jobs:
 
       - run: npm ci
 
-      - name: Check types and style
+      - name: Check types, style and frontmatter
         run: npm run check
-
-      - name: Check frontmatter
-        run: npx tsx quartz/custom/frontmatterCheck.ts
 
       - name: Test
         run: npm test

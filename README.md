@@ -24,6 +24,18 @@
 
 Read [CODING_STANDARDS.md](./CODING_STANDARDS.md) before you write, edit or review a page or code. It holds the rules for writing, images, publishing and code.
 
+### Drafts
+
+Drafts live in `content/_drafts/`, which git ignores: posts in `thoughts/`, every other page in `notes/`. Move pages, or whole folders of them, with:
+
+```fish
+npx tsx quartz/custom/drafts.ts park "content/thoughts/a post.md"
+npx tsx quartz/custom/drafts.ts unpark \
+  "content/_drafts/thoughts/a post.md" content/thoughts
+```
+
+`park` lists the live pages whose links it breaks. It refuses a page that is in git, which may be live; `--live` moves it anyway, and the page leaves the site with the next deploy.
+
 ### Preview
 
 ```fish
@@ -42,11 +54,13 @@ npx quartz build --serve \
 
 ### Checks
 
-- `npm run check` runs the type check and the format check. Notes and posts are not format-checked.
+- `npm run check` runs the type check, the format check and the frontmatter check. Notes and posts are not format-checked.
 - `npm test` runs the tests.
-- `npx tsx quartz/custom/frontmatterCheck.ts` checks the frontmatter of every page, or only of the files named after the command.
+- `npx tsx quartz/custom/frontmatterCheck.ts` runs the frontmatter check alone, on every page or only on the files named after the command.
 - `npx tsx quartz/custom/siteCheck.ts` checks the site last built in `public/`: duplicate titles, missing descriptions, skipped heading levels, dead links inside the site, and missing social images.
-- The pre-commit hook in `.githooks/` runs all but the built-site check, on the last commit plus what is staged. Edits that are not staged are left out. Enable it once per clone with `git config core.hooksPath .githooks`.
+- The pre-commit hook in `.githooks/` runs all but the built-site check, on the last commit plus what is staged. Edits that are not staged are left out.
+- The pre-push hook builds the commit going to `main` and runs the built-site check on it, since Netlify deploys without waiting for the workflow.
+- Enable both hooks once per clone with `git config core.hooksPath .githooks`.
 - The `Site checks` workflow runs all of them, with a full build, on every push to `main` and on pull requests.
 
 ## License

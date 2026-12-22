@@ -1,0 +1,33 @@
+#!/bin/sh
+# Runs before a push to `main`, which Netlify deploys without waiting for the `Site checks`
+# workflow. It builds the site from the commit being pushed and checks the result, so edits
+# that are not committed stay out of it. Any failure stops the push. Enabled per clone with:
+#   git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+repo=$PWD
+
+# Git passes one line per ref: local ref, local commit, remote ref, remote commit.
+commit=
+while read -r _ local_commit remote_ref _; do
+  if [ "$remote_ref" = refs/heads/main ]; then commit=$local_commit; fi
+done
+# Nothing to build for another branch, or when the push deletes main (a commit of zeros).
+case "$commit" in *[!0]*) ;; *) exit 0 ;; esac
+
+# A worktree rather than a plain copy: a note's date is the date of its last commit.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+copy=$(mktemp -d)
+trap 'trash "$copy"; git -C "$repo" worktree prune' EXIT
+git worktree add --quiet --detach "$copy/site" "$commit"
+ln -s "$repo/node_modules" "$copy/site/node_modules"
+cd "$copy/site"
+
+echo "pre-push: build"
+TZ=America/Los_Angeles npx quartz build >"$copy/build.log" 2>&1 || {
+  cat "$copy/build.log" >&2
+  exit 1
+}
+
+echo "pre-push: built site"
+npx tsx quartz/custom/siteCheck.ts
