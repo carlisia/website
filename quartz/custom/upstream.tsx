@@ -141,17 +141,17 @@ export const TagList = () =>
 // The graph's node-color function, as the graph plugin ships it: the current page, then tags,
 // then visited pages get a color of their own; every other page gets the node color.
 const GRAPH_COLORS =
-  'function lt(D){var g=D.id===C;return g?nt:D.id.startsWith("tags/")?rt:W.has(D.id)?it:tt}'
+  'function at(o){var p=o.id===m;return p?cu:o.id.startsWith("tags/")?Du:R.has(o.id)?Fu:su}'
 // The site's rule: a page in thoughts/ takes the thoughts color (--sidebar-title) when it is
 // the current or a visited page; other current and visited pages take --secondary, visited
-// tags --tertiary; pages not yet visited, tags included, keep the node color (--gray).
+// tags --tertiary; pages not yet visited, tags included, keep the node color (--gray). The
+// thoughts color is read at each call because the graph recolors when the theme changes.
 const SITE_GRAPH_COLORS =
-  "var fmSidebar,fmSecondary;" +
-  "function lt(D){var g=D.id===C;" +
-  "if(!g&&!W.has(D.id))return tt;" +
-  'if(!g&&D.id.startsWith("tags/"))return it;' +
-  'if(D.id.startsWith("thoughts/"))return fmSidebar||(fmSidebar={color:_(Z.getPropertyValue("--sidebar-title").trim(),Ku),alpha:1});' +
-  "return fmSecondary||(fmSecondary={color:Ku,alpha:1})}"
+  "function at(o){var p=o.id===m;" +
+  "if(!p&&!R.has(o.id))return su;" +
+  'if(!p&&o.id.startsWith("tags/"))return Fu;' +
+  'if(o.id.startsWith("thoughts/"))return{color:_(getComputedStyle(document.documentElement).getPropertyValue("--sidebar-title").trim(),"#c792ea"),alpha:1};' +
+  "return cu}"
 
 /**
  * The graph with the site's node colors. It patches the graph plugin's script; the build fails
