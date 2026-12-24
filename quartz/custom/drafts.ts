@@ -3,6 +3,7 @@ import fs from "fs"
 import path from "path"
 import { pathToFileURL } from "url"
 import { readFrontmatterData } from "../plugins/builtins/frontmatter"
+import { checkFiles } from "./frontmatterCheck"
 
 const DRAFTS = "_drafts"
 
@@ -79,12 +80,18 @@ function asOnDisk(contentDir: string, file: string): string {
   return path.join(contentDir, path.relative(real(contentDir), real(file)))
 }
 
+/** `folder`, once it is known to hold nothing with the name of `from`. */
+function vacant(from: string, folder: string): string {
+  const to = path.join(folder, path.basename(from))
+  if (fs.existsSync(to)) throw new Error(`${to} already exists`)
+  return folder
+}
+
 // Never replaces a file, even one that appears after the check: drafts have no copy in git, and
 // a rename would. A link to an existing name fails, and keeps the file's dates, as a copy
 // would not.
 function move(from: string, folder: string): string {
-  const to = path.join(folder, path.basename(from))
-  if (fs.existsSync(to)) throw new Error(`${to} already exists`)
+  const to = path.join(vacant(from, folder), path.basename(from))
   fs.mkdirSync(folder, { recursive: true })
   if (fs.statSync(from).isDirectory()) {
     fs.renameSync(from, to)
@@ -95,15 +102,11 @@ function move(from: string, folder: string): string {
   return to
 }
 
-/**
- * Moves a page, or a folder of pages, into the drafts: a post to `_drafts/thoughts`, any
- * other page to `_drafts/notes`. A page that git knows may be on the live site, so moving
- * it takes `live`. Returns the new path and the live pages whose links to it now break.
- */
-export function park(
+/** Where `page` is and the drafts folder it goes to; throws when it cannot be parked. */
+export function parking(
   page: string,
   { contentDir = "content", live = false, isInGit = inGit } = {},
-): { to: string; linkedFrom: string[] } {
+): { from: string; folder: string } {
   let from = path.normalize(page).replace(/[\\/]$/, "")
   let relative = slash(path.relative(contentDir, from))
   if (relative === "" || relative.startsWith("..")) throw new Error(`${page} is not a page`)
@@ -114,16 +117,26 @@ export function park(
   if (!live && isInGit(from)) {
     throw new Error(`${page} is in git and may be live; add --live to take it off the site`)
   }
-  const linkedFrom = linksTo(contentDir, from)
   const kind = relative.startsWith("thoughts/") ? "thoughts" : "notes"
-  return { to: move(from, path.join(contentDir, DRAFTS, kind)), linkedFrom }
+  return { from, folder: vacant(from, path.join(contentDir, DRAFTS, kind)) }
 }
 
 /**
- * Moves a draft, or a folder of drafts, into a live folder that exists: a misspelled one would
- * publish the page at the wrong address. Returns the new path.
+ * Moves a page, or a folder of pages, into the drafts: a post to `_drafts/thoughts`, any
+ * other page to `_drafts/notes`. A page that git knows may be on the live site, so moving
+ * it takes `live`. Returns the new path and the live pages whose links to it now break.
  */
-export function unpark(draft: string, folder: string, contentDir = "content"): string {
+export function park(
+  page: string,
+  options: Parameters<typeof parking>[1] = {},
+): { to: string; linkedFrom: string[] } {
+  const { from, folder } = parking(page, options)
+  const linkedFrom = linksTo(options.contentDir ?? "content", from)
+  return { to: move(from, folder), linkedFrom }
+}
+
+/** Where `draft` is; throws when it cannot be moved into `folder`. */
+export function unparking(draft: string, folder: string, contentDir = "content"): string {
   const from = path.normalize(draft).replace(/[\\/]$/, "")
   if (!slash(path.relative(contentDir, from)).startsWith(`${DRAFTS}/`)) {
     throw new Error(`${draft} is not a draft`)
@@ -135,26 +148,52 @@ export function unpark(draft: string, folder: string, contentDir = "content"): s
   if (!fs.statSync(folder, { throwIfNoEntry: false })?.isDirectory()) {
     throw new Error(`${folder} is not a folder; check its spelling, or create it first`)
   }
-  return move(from, folder)
+  if (!fs.existsSync(from)) throw new Error(`${draft} does not exist`)
+  vacant(from, folder)
+  return from
+}
+
+/**
+ * Moves a draft, or a folder of drafts, into a live folder that exists: a misspelled one would
+ * publish the page at the wrong address. Returns the new path.
+ */
+export function unpark(draft: string, folder: string, contentDir = "content"): string {
+  return move(unparking(draft, folder, contentDir), folder)
 }
 
 const USAGE = `usage:
   npx tsx quartz/custom/drafts.ts park [--live] <page or folder>...
-  npx tsx quartz/custom/drafts.ts unpark <draft or folder> <live folder>`
+  npx tsx quartz/custom/drafts.ts unpark <draft or folder>... <live folder>`
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [command, ...rest] = process.argv.slice(2)
   const live = rest.includes("--live")
   const paths = rest.filter((arg) => arg !== "--live")
   try {
+    if ((command === "park" || command === "unpark") && !fs.existsSync("content")) {
+      throw new Error("no content folder here; run this from the root of the repository")
+    }
     if (command === "park" && paths.length > 0) {
+      // All are checked before one moves, so that a corrected command can simply be run again.
+      for (const page of paths) parking(page, { live })
       for (const page of paths) {
         const { to, linkedFrom } = park(page, { live })
         console.log(`${page} -> ${to}`)
         for (const file of linkedFrom) console.log(`  now a dead link in content/${file}`)
       }
-    } else if (command === "unpark" && paths.length === 2) {
-      console.log(`${paths[0]} -> ${unpark(paths[0], paths[1])}`)
+    } else if (command === "unpark" && paths.length === 1) {
+      throw new Error("unpark needs the live folder too, last, such as content/thoughts")
+    } else if (command === "unpark" && paths.length > 1) {
+      const folder = paths.pop()!
+      for (const draft of paths) unparking(draft, folder)
+      const moved = paths.map((draft) => {
+        const to = unpark(draft, folder)
+        console.log(`${draft} -> ${to}`)
+        return to
+      })
+      // What the commit would be refused for. The pages have moved either way.
+      const pages = moved.flatMap((to) => (fs.statSync(to).isDirectory() ? markdownFiles(to) : to))
+      if (pages.length > 0) checkFiles(pages)
     } else {
       throw new Error(USAGE)
     }

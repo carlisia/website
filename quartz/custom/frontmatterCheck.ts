@@ -15,6 +15,29 @@ const KNOWN_KEYS = new Set([
   ...["event", "eventDate", "kind", "cover", "dates", "episodes"],
 ])
 
+/** How many letters to add, drop or change to turn one word into the other. */
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i]
+    for (let j = 1; j <= b.length; j++) {
+      const changed = row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      next.push(Math.min(changed, row[j] + 1, next[j - 1] + 1))
+    }
+    row = next
+  }
+  return row[b.length]
+}
+
+/** What to do about a key that no page may set. */
+function insteadOf(key: string): string {
+  const near = [...KNOWN_KEYS]
+    .map((known) => ({ known, by: distance(key.toLowerCase(), known.toLowerCase()) }))
+    .sort((a, b) => a.by - b.by)[0]
+  if (near.by <= 2 && near.by < key.length / 2) return `did you mean \`${near.known}\`?`
+  return "remove it, or add it to KNOWN_KEYS in quartz/custom/frontmatterCheck.ts"
+}
+
 const isEmpty = (value: unknown) => value === undefined || value === null || value === ""
 
 // Keys that hide a page. The site hides it for `true` alone, so "true" and yes show the page.
@@ -56,7 +79,7 @@ const isDay = (value: unknown) =>
 export function frontmatterProblems(relativePath: string, data: Record<string, unknown>): string[] {
   const problems: string[] = []
   for (const key of Object.keys(data)) {
-    if (!KNOWN_KEYS.has(key)) problems.push(`unknown key \`${key}\``)
+    if (!KNOWN_KEYS.has(key)) problems.push(`unknown key \`${key}\`; ${insteadOf(key)}`)
   }
   for (const key of FLAGS) {
     if (!isEmpty(data[key]) && typeof data[key] !== "boolean") {
@@ -65,11 +88,12 @@ export function frontmatterProblems(relativePath: string, data: Record<string, u
   }
   if (isEmpty(data.title)) problems.push("no `title`")
   const tags = typeof data.tags === "string" ? data.tags.split(",") : (data.tags ?? [])
-  if (
-    !Array.isArray(tags) ||
-    tags.some((tag) => typeof tag === "object" || !/[^\s\p{P}]/u.test(String(tag)))
-  ) {
-    problems.push("`tags` has an empty or unreadable tag")
+  const bad = Array.isArray(tags)
+    ? tags.findIndex((tag) => typeof tag === "object" || !/[^\s\p{P}]/u.test(String(tag)))
+    : 0
+  if (bad >= 0) {
+    const which = Array.isArray(tags) ? `, number ${bad + 1}: ${JSON.stringify(tags[bad])}` : ""
+    problems.push(`\`tags\` has an empty or unreadable tag${which}`)
   }
   if (isPost(relativePath) && !isDate(data.created)) {
     problems.push("a post needs a `created` date, such as `2026-01-31 (PT)`")
@@ -111,7 +135,9 @@ export function frontmatterProblems(relativePath: string, data: Record<string, u
     }
   }
   const aliases = Array.isArray(data.aliases) ? data.aliases : [data.aliases]
-  if (aliases.some((alias) => alias === "Untitled")) problems.push("alias `Untitled`")
+  if (aliases.some((alias) => alias === "Untitled")) {
+    problems.push("alias `Untitled`, which Obsidian gives a new note; remove it")
+  }
   return problems
 }
 
@@ -125,18 +151,29 @@ function markdownFiles(dir: string): string[] {
   })
 }
 
+/** The path that the rules judge a page by: a draft post is judged as the post it becomes. */
+const judgedAs = (relativePath: string) => relativePath.replace(/^_drafts\/(?=thoughts\/)/, "")
+
 /**
- * Checks the given Markdown files, or every page in `content` when none is given, and
- * prints each problem, a file that cannot be read among them. Returns how many files have one.
+ * Checks the given Markdown files and folders of them, or every page in `content` when none is
+ * given, and prints each problem, a file that cannot be read among them. Returns how many
+ * files have one.
  */
 export function checkFiles(files: string[], contentDir = "content"): number {
   let failed = 0
-  const checked = files.length > 0 ? files : markdownFiles(contentDir)
+  if (!fs.existsSync(contentDir)) {
+    throw new Error(`no ${contentDir} folder here; run this from the root of the repository`)
+  }
+  const isFolder = (file: string) => fs.statSync(file, { throwIfNoEntry: false })?.isDirectory()
+  const checked = (files.length > 0 ? files : [contentDir]).flatMap((file) =>
+    isFolder(file) ? markdownFiles(file) : [file],
+  )
   if (checked.length === 0) throw new Error(`no pages in ${contentDir}`)
   for (const file of checked) {
-    const relativePath = path.relative(contentDir, file).split(path.sep).join("/")
+    const relativePath = judgedAs(path.relative(contentDir, file).split(path.sep).join("/"))
     let problems: string[]
     try {
+      if (!fs.existsSync(file)) throw new Error("does not exist; check its spelling")
       problems = frontmatterProblems(relativePath, readFrontmatterData(fs.readFileSync(file)))
     } catch (err) {
       problems = [err instanceof Error ? err.message : String(err)]
@@ -145,13 +182,16 @@ export function checkFiles(files: string[], contentDir = "content"): number {
     failed++
     console.error(`${file}\n${problems.map((problem) => `  - ${problem}`).join("\n")}`)
   }
+  if (failed === 0) console.log(`frontmatter: no problems in ${checked.length} page(s)`)
   return failed
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const failed = checkFiles(process.argv.slice(2))
-  if (failed > 0) {
-    console.error(`\nfrontmatter: ${failed} file(s) need fixing`)
+  try {
+    const failed = checkFiles(process.argv.slice(2))
+    if (failed > 0) throw new Error(`\nfrontmatter: ${failed} file(s) need fixing`)
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : err)
     process.exit(1)
   }
 }

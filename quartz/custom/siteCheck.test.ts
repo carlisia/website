@@ -1,6 +1,17 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
-import { scriptProblem, neededFileProblems, siteProblems } from "./siteCheck"
+import fs from "fs"
+import os from "os"
+import path from "path"
+import {
+  changedSince,
+  checkSite,
+  reportOf,
+  scriptProblem,
+  neededFileProblems,
+  siteProblems,
+  sourcesOf,
+} from "./siteCheck"
 
 const page = (title: string, { head = "", body = "", description = "About it." } = {}) =>
   `<!DOCTYPE html><html><head><title>${title}</title>` +
@@ -13,6 +24,51 @@ const check = (pages: Record<string, string>, others: string[] = []) =>
   )
 
 const noindex = '<meta name="robots" content="noindex"/>'
+
+describe("the build that is checked", () => {
+  test("a folder that is not there is not a site", async () => {
+    await assert.rejects(checkSite("no-such-folder"), /no no-such-folder folder; build/)
+  })
+
+  test("a source newer than the build is named, and a draft is not", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "site-"))
+    const at = (file: string) => path.join(dir, file)
+    fs.mkdirSync(at("content/_drafts"), { recursive: true })
+    fs.mkdirSync(at("public"))
+    const files = [
+      "public/index.html",
+      "content/old.md",
+      "content/new.md",
+      "content/_drafts/new.md",
+    ]
+    for (const file of files) {
+      fs.writeFileSync(at(file), "")
+      const time = file.includes("new") ? 200 : file.includes("old") ? 50 : 100
+      fs.utimesSync(at(file), time, time)
+    }
+    assert.deepStrictEqual(changedSince(at("public"), [at("content"), at("gone.ts")]), [
+      at("content/new.md"),
+    ])
+  })
+})
+
+describe("reportOf", () => {
+  test("a page is named with the note it comes from", () => {
+    const sources = sourcesOf('{"life/index":{"filePath":"life/life.md"},"tags/go":{}}')
+    const report = reportOf(new Map([["life/index.html", ["no title"]]]), sources)
+    assert.deepStrictEqual(report, ["life/index.html (content/life/life.md)\n  - no title"])
+  })
+
+  test("a problem that many pages share is reported once, and theirs alone stay", () => {
+    const pages = Array.from({ length: 10 }, (_, i) => `${i}.html`)
+    const problems = new Map(pages.map((file) => [file, ["dead link: /x"]]))
+    problems.set("9.html", ["dead link: /x", "no title"])
+    assert.deepStrictEqual(reportOf(problems, new Map()), [
+      "10 files, such as 0.html\n  - dead link: /x",
+      "9.html\n  - no title",
+    ])
+  })
+})
 
 describe("siteProblems", () => {
   test("two searchable pages cannot share a title", () => {

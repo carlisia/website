@@ -17,7 +17,9 @@ describe("frontmatterProblems", () => {
 
   test("a misspelled key is reported", () => {
     const problems = frontmatterProblems("life/life.md", { title: "Life", decription: "..." })
-    assert.deepStrictEqual(problems, ["unknown key `decription`"])
+    assert.deepStrictEqual(problems, ["unknown key `decription`; did you mean `description`?"])
+    const [problem] = frontmatterProblems("life/life.md", { title: "Life", mood: "good" })
+    assert.match(problem, /^unknown key `mood`; remove it, or add it to KNOWN_KEYS/)
   })
 
   test("a page needs a title", () => {
@@ -93,7 +95,8 @@ describe("frontmatterProblems", () => {
 
   test("the alias a new Obsidian note starts with is reported", () => {
     const problems = frontmatterProblems("ai/a note.md", { title: "A note", aliases: ["Untitled"] })
-    assert.deepStrictEqual(problems, ["alias `Untitled`"])
+    assert.strictEqual(problems.length, 1)
+    assert.match(problems[0], /^alias `Untitled`.*remove it/)
   })
 })
 
@@ -127,6 +130,10 @@ describe("tags", () => {
       assert.strictEqual(withTags(tags).length, 1, JSON.stringify(tags))
   })
 
+  test("the bad tag is named", () => {
+    assert.match(withTags(["go", ""])[0], /number 2: ""$/)
+  })
+
   test("words, numbers and symbols are tags, and a page can have none", () => {
     for (const tags of [undefined, null, [], "go", "go, ai", ["go", 2025], ["c++", "🚀"]])
       assert.deepStrictEqual(withTags(tags), [], JSON.stringify(tags))
@@ -143,6 +150,26 @@ describe("checkFiles", () => {
     const printed = errors.mock.calls.map((call) => String(call.arguments[0]))
     assert.match(printed[0], /a\.md\n.*Invalid frontmatter/)
     assert.match(printed[1], /b\.md\n.*no `title`/)
+  })
+
+  test("a draft post is judged as a post, and a folder by its pages", (t) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-"))
+    const drafts = path.join(dir, "_drafts/thoughts")
+    fs.mkdirSync(drafts, { recursive: true })
+    const errors = t.mock.method(console, "error", () => {})
+    fs.writeFileSync(path.join(drafts, "a.md"), "---\ntitle: A\ncreated: 2026-01-31\n---\n")
+    assert.strictEqual(checkFiles([path.join(drafts, "a.md")], dir), 0)
+    fs.writeFileSync(path.join(drafts, "b.md"), "---\ntitle: B\n---\n")
+    assert.strictEqual(checkFiles([drafts], dir), 1)
+    assert.match(String(errors.mock.calls[0].arguments[0]), /b\.md\n.*needs a `created` date/)
+  })
+
+  test("a missing file is named, and a missing content folder says where to run it", (t) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-"))
+    const errors = t.mock.method(console, "error", () => {})
+    assert.strictEqual(checkFiles([path.join(dir, "no.md")], dir), 1)
+    assert.match(String(errors.mock.calls[0].arguments[0]), /no\.md\n.*does not exist/)
+    assert.throws(() => checkFiles(["a.md"], path.join(dir, "content")), /from the root/)
   })
 
   test("finding no page at all is a failure", () => {

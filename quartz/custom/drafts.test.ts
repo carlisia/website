@@ -3,7 +3,7 @@ import assert from "node:assert"
 import fs from "fs"
 import os from "os"
 import path from "path"
-import { linksTo, park, unpark } from "./drafts"
+import { linksTo, park, parking, unpark, unparking } from "./drafts"
 
 /** A content folder in a temporary directory, holding the given files. */
 function contentWith(files: Record<string, string>): string {
@@ -128,6 +128,17 @@ describe("linksTo", () => {
   })
 })
 
+describe("checking before moving", () => {
+  test("says whether a page can be moved, and leaves it where it is", () => {
+    const contentDir = contentWith({ "a.md": "new", "b.md": "", "_drafts/notes/a.md": "old" })
+    const at = (file: string) => path.join(contentDir, file)
+    assert.throws(() => parking(at("a.md"), { contentDir, isInGit }), /already exists/)
+    assert.strictEqual(parking(at("b.md"), { contentDir, isInGit }).folder, at("_drafts/notes"))
+    assert.ok(fs.existsSync(at("b.md")))
+    assert.throws(() => unparking(at("_drafts/notes/a.md"), contentDir, contentDir), /exists/)
+  })
+})
+
 describe("unpark", () => {
   test("a draft goes to the folder named, and a live page is refused", () => {
     const contentDir = contentWith({
@@ -141,6 +152,7 @@ describe("unpark", () => {
       at("ai/glossary/a.md"),
     )
     assert.throws(() => unpark(at("b.md"), at("ai"), contentDir), /is not a draft/)
+    assert.throws(() => unpark(at("_drafts/x.md"), at("ai"), contentDir), /does not exist/)
     assert.throws(() => unpark(at("_drafts/x.md"), at("_drafts/notes"), contentDir), /not a live/)
   })
 

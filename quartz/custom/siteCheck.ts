@@ -5,6 +5,7 @@ import type { Element, Root } from "hast"
 import { fromHtml } from "hast-util-from-html"
 import { EXIT, visit } from "unist-util-visit"
 import { transformSync } from "esbuild"
+import { lockOutput } from "./buildLock"
 import { fontProblems } from "./googleFonts"
 
 const SITE = "https://grokkingtech.io"
@@ -181,8 +182,63 @@ export function googleFontsLink(source: string): string | undefined {
   return link
 }
 
+// What the site is built from, less what Quartz itself brings.
+const SOURCES = ["content", "quartz/custom", "quartz/styles", "quartz.ts", "quartz.config.yaml"]
+
+const filesIn = (dir: string) =>
+  fs
+    .readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.join(entry.parentPath, entry.name))
+
+/** The sources, drafts aside, that changed after the last file in `dir` was built. */
+export function changedSince(dir: string, sources = SOURCES): string[] {
+  const time = (file: string) => fs.statSync(file).mtimeMs
+  const built = filesIn(dir).reduce((latest, file) => Math.max(latest, time(file)), 0)
+  return sources
+    .filter((source) => fs.existsSync(source))
+    .flatMap((source) => (fs.statSync(source).isDirectory() ? filesIn(source) : [source]))
+    .filter((file) => !/(^|[\\/])(_drafts|\.DS_Store|\.obsidian)([\\/]|$)|\.test\./.test(file))
+    .filter((file) => time(file) > built)
+}
+
+/** The content file that each built page comes from, read from the search index. */
+export function sourcesOf(contentIndex: string): Map<string, string> {
+  const pages = JSON.parse(contentIndex) as Record<string, { filePath?: string }>
+  return new Map(
+    Object.entries(pages).flatMap(([slug, { filePath }]) =>
+      filePath?.endsWith(".md") ? [[`${slug}.html`, `content/${filePath}`]] : [],
+    ),
+  )
+}
+
+// A problem on this many pages comes from what they share, such as the footer.
+const SHARED = 10
+
+/**
+ * The report of `problems`, an entry for each file with the note it comes from. A problem that
+ * many files share is reported once, first.
+ */
+export function reportOf(problems: Map<string, string[]>, sources: Map<string, string>): string[] {
+  const filesWith = new Map<string, string[]>()
+  for (const [file, list] of problems) {
+    for (const problem of list) filesWith.set(problem, [...(filesWith.get(problem) ?? []), file])
+  }
+  const isShared = (problem: string) => filesWith.get(problem)!.length >= SHARED
+  const shared = [...filesWith]
+    .filter(([problem]) => isShared(problem))
+    .map(([problem, files]) => `${files.length} files, such as ${files[0]}\n  - ${problem}`)
+  const own = [...problems].flatMap(([file, list]) => {
+    const lines = list.filter((problem) => !isShared(problem)).map((problem) => `  - ${problem}`)
+    const source = sources.has(file) ? ` (${sources.get(file)})` : ""
+    return lines.length > 0 ? [`${file}${source}\n${lines.join("\n")}`] : []
+  })
+  return [...shared, ...own]
+}
+
 /** Checks the site built in `dir` and prints each problem. Returns how many files have one. */
 export async function checkSite(dir: string): Promise<number> {
+  if (!fs.existsSync(dir)) throw new Error(`no ${dir} folder; build the site first`)
   const entries = fs.readdirSync(dir, { recursive: true, withFileTypes: true })
   const files = entries
     .filter((entry) => entry.isFile())
@@ -208,16 +264,26 @@ export async function checkSite(dir: string): Promise<number> {
       console.warn(`site: fonts not checked, Google Fonts could not be reached (${err})`)
     }
   }
-  for (const [file, list] of problems) {
-    console.error(`${file}\n${list.map((problem) => `  - ${problem}`).join("\n")}`)
-  }
+  const index = "static/contentIndex.json"
+  const sources = files.includes(index) ? sourcesOf(read(index)) : new Map<string, string>()
+  for (const entry of reportOf(problems, sources)) console.error(entry)
+  if (problems.size === 0) console.log(`site: no problems in ${pages.length} pages`)
   return problems.size
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const failed = await checkSite(process.argv[2] ?? "public")
-  if (failed > 0) {
-    console.error(`\nsite: ${failed} file(s) need fixing`)
+  const dir = process.argv[2] ?? "public"
+  try {
+    await lockOutput(dir)
+    const failed = await checkSite(dir)
+    const [changed, ...others] = changedSince(dir)
+    if (changed) {
+      const more = others.length > 0 ? ` and ${others.length} more` : ""
+      console.warn(`site: ${changed}${more} changed after the last build; build again to check it`)
+    }
+    if (failed > 0) throw new Error(`\nsite: ${failed} file(s) need fixing`)
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : err)
     process.exit(1)
   }
 }
