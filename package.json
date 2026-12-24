@@ -39,6 +39,7 @@
     "quartz": "./quartz/bootstrap-cli.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.23.0",
     "@antonz/codapi": "0.20.1",
     "@clack/prompts": "^1.8.0",
     "@codemirror/autocomplete": "6.20.4",
@@ -52,6 +53,7 @@
     "@lezer/highlight": "1.2.5",
     "@myriaddreamin/rehype-typst": "^0.7.0",
     "@napi-rs/simple-git": "1.2.0",
+    "@netlify/blobs": "11.1.15",
     "@quartz-community/alias-redirects": "^1.0.3",
     "@quartz-community/article-title": "^1.0.2",
     "@quartz-community/backlinks": "^1.0.4",

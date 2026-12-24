@@ -2,19 +2,8 @@ import { NotFound } from "../components"
 import { QuartzComponent, QuartzComponentProps } from "../components/types"
 import { PageTypePluginEntry } from "../plugins/types"
 import { decorate, isElement } from "./decorate"
-
-// Puts the address the reader tried in place of "this-page". Runs on each page view, since a
-// broken link followed inside the site swaps the page in without loading it anew.
-const nameMissingPage = `
-document.addEventListener("nav", () => {
-  let path = window.location.pathname.replace(/^\\/+|\\/+$/g, "")
-  try {
-    path = decodeURIComponent(path)
-  } catch {}
-  if (path === "" || /^404(\\.html)?$/.test(path)) return
-  for (const name of document.querySelectorAll(".missing-page")) name.textContent = path
-})
-`
+// @ts-ignore: the bundler loads *.inline.ts as text
+import nameMissingPage from "./notFound.inline"
 
 /**
  * Adds `<base href="/">` to the 404 page's head. Netlify shows that page at whatever address

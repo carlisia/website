@@ -15,12 +15,18 @@ git ls-files -z -- ':!quartz/static' |
   git checkout-index -z --stdin --prefix="$copy/"
 ln -s "$repo/node_modules" "$copy/node_modules"
 cd "$copy"
+# Git names its index in the environment. A test that runs git would write to that index,
+# which for `git commit -- <paths>` is the one the commit is made from.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
 
 echo "pre-commit: types, format and frontmatter"
 npm run --silent check
 
 echo "pre-commit: tests"
-npm test --silent >/dev/null 2>&1 || {
-  echo "pre-commit: tests failed; run 'npm test' to see them" >&2
+npm test --silent -- --test-reporter=spec >"$copy/test.log" 2>&1 || {
+  # The summary at the end repeats each failure; without one, the tests did not get that far.
+  grep -q "failing tests:" "$copy/test.log" && sed -i.bak '1,/failing tests:/d' "$copy/test.log"
+  cat "$copy/test.log" >&2
+  echo "pre-commit: tests failed on what is staged" >&2
   exit 1
 }
