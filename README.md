@@ -21,6 +21,7 @@
 - **`searchTitle`** is a shorter title for search results, for a page whose `title` is over 60 characters. The page itself and its social cards keep `title`.
 - **`socialDescription`** is the text search results and social cards show, with `description` standing in when it is not set. Keep it to 160 characters.
 - **`noindex: true`** keeps a page out of search results, the sitemap and the RSS feed. The page stays on the site; remove the line once it has content to find. A folder without an index note gets a generated list page, which is always kept out; add an index note to bring the folder into search.
+- **`unlisted: true`** keeps a page out of the site's own lists: the search box, the graph, the notes menu and "Mentioned by". Anyone with the link can still open it. Add `noindex: true` to keep it out of search results too.
 
 Read [CODING_STANDARDS.md](./CODING_STANDARDS.md) before writing, editing or reviewing a page or code. It holds the rules for writing, images, publishing and code.
 
@@ -34,7 +35,7 @@ npx tsx quartz/custom/drafts.ts unpark \
   "content/_drafts/thoughts/a post.md" content/thoughts
 ```
 
-`park` lists the live pages whose links it breaks. It refuses a page that is in git, which may be live; `--live` moves it anyway, and the page leaves the site with the next deploy.
+`park` lists the live pages whose links it breaks. It refuses a page that is in git, which may be live; `--live` moves it anyway, and the page leaves the site with the next deploy. `unpark` moves only into a folder that exists.
 
 ### Preview
 

@@ -104,6 +104,9 @@ plugins:
     enabled: true
     options:
       enableCaseRedirects: false
+  # Reads `unlisted: true`, which keeps a page out of every list on the site.
+  - source: "@quartz-community/unlisted-pages"
+    enabled: true
   # Tabs along the page edges for the pages visited in this browser tab; placed in quartz.ts.
   - source: "@quartz-community/stacked-pages"
     enabled: true
@@ -120,8 +123,6 @@ plugins:
   - source: "@quartz-community/cname"
     enabled: false
   - source: "@quartz-community/canvas-page"
-    enabled: false
-  - source: "@quartz-community/unlisted-pages"
     enabled: false
   - source: "@quartz-community/encrypted-pages"
     enabled: false
