@@ -20,6 +20,23 @@ test("an error during a rebuild is thrown, which leaves the preview running", (t
   assert.strictEqual(exit.mock.callCount(), 0)
 })
 
+// Read as text: running build.ts means building a site, which needs the network for its fonts.
+describe("build.ts", () => {
+  const source = fs.readFileSync(new URL("../build.ts", import.meta.url), "utf8")
+  const body = (name: string) =>
+    source.split(new RegExp(`^async function ${name}\\(`, "m"))[1]?.split(/^}/m)[0] ?? ""
+
+  for (const name of ["buildQuartz", "rebuild"]) {
+    test(`${name} holds the output folder while it writes`, () => {
+      assert.match(body(name), /await lockOutput\([^]*unlock(\?\.)?\(\)/)
+    })
+  }
+
+  test("the preview keeps running on an error once it watches for changes", () => {
+    assert.match(body("buildQuartz"), /keepRunningOnError\(\)[^]*startWatching\(/)
+  })
+})
+
 describe("fonts", () => {
   test("a name with a number is quoted in CSS", () => {
     const fonts = resolveFonts({ h2: "Exo 2" }, { body: "Source Serif 4", header: "Inter" })
