@@ -153,21 +153,42 @@ const SITE_GRAPH_COLORS =
   'if(o.id.startsWith("thoughts/"))return{color:_(getComputedStyle(document.documentElement).getPropertyValue("--sidebar-title").trim(),"#c792ea"),alpha:1};' +
   "return cu}"
 
+/** What the title of a folder page starts with, when Quartz made it for a folder with no note. */
+const FOLDER_TITLE = "Folder: "
+
+// The graph's rule for the pages it leaves out, as the graph plugin ships it: tags that an
+// option hides. `e` holds the pages by address, `u` is the current page.
+const GRAPH_HIDDEN = 'a=h=>h.startsWith("tags/")&&(!l||n.has(h))'
 /**
- * The graph with the site's node colors. It patches the graph plugin's script; the build fails
- * if the script no longer contains the function it replaces, so a graph upgrade that changes
- * it is noticed rather than silently reverting the colors.
+ * The site's rule: also the chat, which is not a note, the list of all tags, whose node reads
+ * "#", and the pages Quartz made for folders, apart from the one being read.
+ */
+export const SITE_GRAPH_HIDDEN =
+  'a=h=>h==="ask"||h==="tags/"||' +
+  `h!==u&&!!e.get(h)?.title?.startsWith(${JSON.stringify(FOLDER_TITLE)})||` +
+  'h.startsWith("tags/")&&(!l||n.has(h))'
+
+/**
+ * The graph with the site's node colors and without the pages that only list others. It patches
+ * the graph plugin's script; the build fails if the script no longer contains what it replaces,
+ * so a graph upgrade that changes it is noticed rather than silently reverting the site's rules.
  */
 export const Graph = (opts?: Partial<GraphOptions>) => {
   const graph = UpstreamGraph(opts) as QuartzComponent
-  const script = String(graph.afterDOMLoaded ?? "")
-  if (script.split(GRAPH_COLORS).length !== 2) {
-    throw new Error(
-      "quartz/custom/upstream.tsx: the graph plugin's node-color function has changed; " +
-        "update GRAPH_COLORS and SITE_GRAPH_COLORS to the new graph script",
-    )
+  let script = String(graph.afterDOMLoaded ?? "")
+  for (const [name, theirs, ours] of [
+    ["GRAPH_COLORS", GRAPH_COLORS, SITE_GRAPH_COLORS],
+    ["GRAPH_HIDDEN", GRAPH_HIDDEN, SITE_GRAPH_HIDDEN],
+  ]) {
+    if (script.split(theirs).length !== 2) {
+      throw new Error(
+        `quartz/custom/upstream.tsx: the graph plugin's script has changed; ` +
+          `update ${name} and SITE_${name} to the new graph script`,
+      )
+    }
+    script = script.replace(theirs, () => ours)
   }
-  graph.afterDOMLoaded = script.replace(GRAPH_COLORS, SITE_GRAPH_COLORS)
+  graph.afterDOMLoaded = script
   return sidebarPanel(graph)
 }
 
@@ -308,7 +329,7 @@ export function customizeFolderPages(pageTypes: PageTypePluginEntry[] | undefine
     const files = args.content.map(([, file]) => file.data)
     for (const page of pages) {
       const folder = page.slug.replace(/\/index$/, "")
-      page.title = `Folder: ${folder}`
+      page.title = `${FOLDER_TITLE}${folder}`
       const { path, titles } = folderContents(files, folder)
       describeListing(page, listingDescription(`in ${path}`, titles, args.cfg), true)
     }
