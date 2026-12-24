@@ -43,11 +43,12 @@ function redirectStub(from: FullSlug, to: FullSlug): string {
 /**
  * Every page address Quartz 4.5 published for this content (pages, the folders above them,
  * aliases, tags) mapped to the Quartz 5 page now at that content. Addresses that Quartz 5
- * also uses map to themselves and are left out.
+ * also uses map to themselves and are left out, as is an alias that climbs out of the site.
  */
 export function legacyAddresses(content: ProcessedContent[]): Map<string, FullSlug> {
   const legacy = new Map<string, FullSlug>()
   const add = (from: string, to: FullSlug) => {
+    if (from.split("/").includes("..")) return
     if (from !== to && !legacy.has(from)) legacy.set(from, to)
   }
 

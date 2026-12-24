@@ -55,3 +55,18 @@ describe("postFeed", () => {
     assert.deepStrictEqual(all(feed, "title")[1], "Q&amp;A &lt;b&gt;")
   })
 })
+
+describe("a post that could break the feed", () => {
+  test("control characters are dropped, which no feed reader accepts", () => {
+    const text = { title: "A\u0008B", description: "C\u000bD \u{1F600}" }
+    const feed = postFeed([page("thoughts/a", "2026-01-01", text)], cfg)
+    assert.deepStrictEqual(all(feed, "title")[1], "AB")
+    assert.deepStrictEqual(all(feed, "description")[1], "CD \u{1F600}")
+  })
+
+  test("a post without a description gets the start of its text", () => {
+    const start = { description: "It&#039;s here." }
+    const feed = postFeed([page("thoughts/a", "2026-01-01", {}, start)], cfg)
+    assert.deepStrictEqual(all(feed, "description")[1], "It&#039;s here.")
+  })
+})

@@ -1,6 +1,9 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
-import { frontmatterProblems } from "./frontmatterCheck"
+import fs from "fs"
+import os from "os"
+import path from "path"
+import { checkFiles, frontmatterProblems } from "./frontmatterCheck"
 import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH } from "./searchText"
 
 const long = "x".repeat(MAX_DESCRIPTION_LENGTH + 1)
@@ -91,5 +94,45 @@ describe("frontmatterProblems", () => {
   test("the alias a new Obsidian note starts with is reported", () => {
     const problems = frontmatterProblems("ai/a note.md", { title: "A note", aliases: ["Untitled"] })
     assert.deepStrictEqual(problems, ["alias `Untitled`"])
+  })
+})
+
+describe("values that show a page or move its date", () => {
+  test("a flag that is not true or false", () => {
+    for (const key of ["draft", "noindex", "unlisted"]) {
+      for (const value of ["yes", "true", 1]) {
+        const [problem] = frontmatterProblems("a.md", { title: "A", [key]: value })
+        assert.match(problem, new RegExp(`${key}.*write true or false`))
+      }
+      assert.deepStrictEqual(frontmatterProblems("a.md", { title: "A", [key]: true }), [])
+    }
+  })
+
+  test("a date that is not a day of the calendar", () => {
+    const post = (created: string) => frontmatterProblems("thoughts/a.md", { title: "A", created })
+    for (const date of ["2026-02-31", "2026-02-31 (PT)", "draft 2", "12/3 (PT)", "2026-1-5"])
+      assert.strictEqual(post(date).length, 1, date)
+    for (const date of ["2026-02-28", "2028-02-29 (PT)", "2026-01-31T10:00:00-08:00"])
+      assert.deepStrictEqual(post(date), [], date)
+    const talk = { title: "A", eventDate: "2026-02-31" }
+    assert.strictEqual(frontmatterProblems("about/speaking/2026/a.md", talk).length, 1)
+  })
+})
+
+describe("checkFiles", () => {
+  test("names a file it cannot read, and goes on to the next", (t) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-"))
+    fs.writeFileSync(path.join(dir, "a.md"), "---\ntitle: a: b\n---\n")
+    fs.writeFileSync(path.join(dir, "b.md"), "---\ndescription: no title\n---\n")
+    const errors = t.mock.method(console, "error", () => {})
+    assert.strictEqual(checkFiles([], dir), 2)
+    const printed = errors.mock.calls.map((call) => String(call.arguments[0]))
+    assert.match(printed[0], /a\.md\n.*Invalid frontmatter/)
+    assert.match(printed[1], /b\.md\n.*no `title`/)
+  })
+
+  test("finding no page at all is a failure", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-"))
+    assert.throws(() => checkFiles([], dir), /no pages/)
   })
 })

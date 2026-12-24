@@ -10,16 +10,26 @@ import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH } from "./searchText"
 const KNOWN_KEYS = new Set([
   ...["title", "description", "searchTitle", "socialDescription", "socialImage"],
   ...["tags", "aliases", "id"],
-  ...["created", "updated", "draft", "comments", "permalink", "cssclasses", "noindex"],
+  ...["created", "updated", "draft", "comments", "permalink", "cssclasses", "noindex", "unlisted"],
   // The cards on the speaking page.
   ...["event", "eventDate", "kind", "cover", "dates", "episodes"],
 ])
 
 const isEmpty = (value: unknown) => value === undefined || value === null || value === ""
 
+// Keys that hide a page. The site hides it for `true` alone, so "true" and yes show the page.
+const FLAGS = ["draft", "noindex", "unlisted"]
+
+/**
+ * Whether the value is a date that starts with a day of the calendar, written YYYY-MM-DD.
+ * JavaScript reads 2026-02-31 as March 3 and "12/3" as a day in 2001.
+ */
 function isDate(value: unknown): boolean {
   if (value instanceof Date) return !isNaN(value.getTime())
-  return typeof value === "string" && !isNaN(new Date(value).getTime())
+  if (typeof value !== "string" || isNaN(new Date(value).getTime())) return false
+  const day = /^\d{4}-\d{2}-\d{2}(?!\d)/.exec(value)?.[0]
+  const read = new Date(`${day}T00:00:00Z`)
+  return !isNaN(read.getTime()) && read.toISOString().startsWith(day!)
 }
 
 const words = (text: string) =>
@@ -47,6 +57,11 @@ export function frontmatterProblems(relativePath: string, data: Record<string, u
   const problems: string[] = []
   for (const key of Object.keys(data)) {
     if (!KNOWN_KEYS.has(key)) problems.push(`unknown key \`${key}\``)
+  }
+  for (const key of FLAGS) {
+    if (!isEmpty(data[key]) && typeof data[key] !== "boolean") {
+      problems.push(`\`${key}\` is ${JSON.stringify(data[key])}; write true or false, unquoted`)
+    }
   }
   if (isEmpty(data.title)) problems.push("no `title`")
   if (isPost(relativePath) && !isDate(data.created)) {
@@ -105,13 +120,20 @@ function markdownFiles(dir: string): string[] {
 
 /**
  * Checks the given Markdown files, or every page in `content` when none is given, and
- * prints each problem. Returns how many files have one.
+ * prints each problem, a file that cannot be read among them. Returns how many files have one.
  */
 export function checkFiles(files: string[], contentDir = "content"): number {
   let failed = 0
-  for (const file of files.length > 0 ? files : markdownFiles(contentDir)) {
+  const checked = files.length > 0 ? files : markdownFiles(contentDir)
+  if (checked.length === 0) throw new Error(`no pages in ${contentDir}`)
+  for (const file of checked) {
     const relativePath = path.relative(contentDir, file).split(path.sep).join("/")
-    const problems = frontmatterProblems(relativePath, readFrontmatterData(fs.readFileSync(file)))
+    let problems: string[]
+    try {
+      problems = frontmatterProblems(relativePath, readFrontmatterData(fs.readFileSync(file)))
+    } catch (err) {
+      problems = [err instanceof Error ? err.message : String(err)]
+    }
     if (problems.length === 0) continue
     failed++
     console.error(`${file}\n${problems.map((problem) => `  - ${problem}`).join("\n")}`)

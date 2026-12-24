@@ -7,6 +7,9 @@ export const maxQuestion = 1200
 /** The most questions one conversation can hold. Each one resends the whole conversation. */
 export const maxQuestions = 6
 
+/** How an answer that failed ends. The chat page looks for it to tell such an answer apart. */
+export const failedNote = "Something went wrong. Try again in a minute."
+
 // An earlier answer comes back from the browser and is cut to this length, which bounds what a
 // tampered one can add.
 const maxAnswer = 8000

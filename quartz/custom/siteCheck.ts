@@ -4,6 +4,7 @@ import { pathToFileURL } from "url"
 import type { Element, Root } from "hast"
 import { fromHtml } from "hast-util-from-html"
 import { EXIT, visit } from "unist-util-visit"
+import { transformSync } from "esbuild"
 
 const SITE = "https://grokkingtech.io"
 
@@ -98,7 +99,11 @@ export function siteProblems(files: Set<string>, html: Map<string, string>): Map
 
   for (const [file, source] of html) {
     const tree = fromHtml(source)
-    if (isForward(tree)) continue
+    if (isForward(tree)) {
+      // An alias named 404 replaces the page that readers get for an address that is not there.
+      if (file === "404.html") report(file, "forwards to another page; an alias is named 404")
+      continue
+    }
     const page = readPage(file, tree)
 
     if (page.title === "") report(file, "no title")
@@ -123,6 +128,18 @@ export function siteProblems(files: Set<string>, html: Map<string, string>): Map
     }
   }
   return problems
+}
+
+/**
+ * What stops the browser from running a script; undefined when nothing does. The components'
+ * scripts are strings that nothing else reads, and one mistake stops all those in the file.
+ */
+export function scriptProblem(source: string): string | undefined {
+  try {
+    transformSync(source, { loader: "js", logLevel: "silent" })
+  } catch (err) {
+    return `script does not parse: ${String(err).split("\n")[1] ?? err}`
+  }
 }
 
 /**
@@ -165,6 +182,10 @@ export function checkSite(dir: string): number {
   const read = (file: string) => fs.readFileSync(path.join(dir, file), "utf8")
   const problems = siteProblems(new Set(files), html)
   for (const [file, list] of neededFileProblems(new Set(files), read)) problems.set(file, list)
+  for (const file of files.filter((file) => file.endsWith(".js"))) {
+    const problem = scriptProblem(fs.readFileSync(path.join(dir, file), "utf8"))
+    if (problem) problems.set(file, [problem])
+  }
   for (const [file, list] of problems) {
     console.error(`${file}\n${list.map((problem) => `  - ${problem}`).join("\n")}`)
   }

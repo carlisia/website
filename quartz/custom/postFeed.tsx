@@ -2,11 +2,15 @@ import { GlobalConfiguration } from "../cfg"
 import { write } from "../plugins/emitters/helpers"
 import { QuartzEmitterPlugin } from "../plugins/types"
 import { QuartzPluginData } from "../plugins/vfile"
-import { escapeHTML } from "../util/escape"
+import { escapeHTML, unescapeHTML } from "../util/escape"
 import { FullSlug, joinSegments, simplifySlug } from "../util/path"
 import { isPost } from "./pageDates"
 
 type FeedConfig = Pick<GlobalConfiguration, "pageTitle" | "baseUrl" | "locale">
+
+/** `text` escaped for XML, less the control characters that XML cannot hold in any form. */
+const xml = (text: string) =>
+  escapeHTML(text.replace(/[^\t\n\r\u{20}-\u{D7FF}\u{E000}-\u{FFFD}\u{10000}-\u{10FFFF}]/gu, ""))
 
 const feedUrl = (cfg: FeedConfig) => `https://${cfg.baseUrl}/index.xml`
 
@@ -23,12 +27,13 @@ export function postFeed(files: QuartzPluginData[], cfg: FeedConfig): string {
 
   const items = posts.map(({ file, created }) => {
     const { title, socialDescription, description } = file.frontmatter!
+    const summary = socialDescription || description || unescapeHTML(file.description ?? "")
     const url = `https://${joinSegments(cfg.baseUrl ?? "", encodeURI(simplifySlug(file.slug!)))}`
     return `    <item>
-      <title>${escapeHTML(title)}</title>
+      <title>${xml(title)}</title>
       <link>${escapeHTML(url)}</link>
       <guid>${escapeHTML(url)}</guid>
-      <description>${escapeHTML(String(socialDescription ?? description ?? ""))}</description>
+      <description>${xml(String(summary))}</description>
       <pubDate>${created.toUTCString()}</pubDate>
     </item>
 `

@@ -53,6 +53,38 @@ describe("park", () => {
   })
 })
 
+describe("moving", () => {
+  test("a page is found in git however its path is typed", (t) => {
+    const contentDir = contentWith({ "thoughts/a post.md": "post" })
+    const typed = path.join(contentDir, "Thoughts/A post.md")
+    if (!fs.existsSync(typed)) return t.skip("this disk tells case apart")
+    let asked = ""
+    const isInGit = (file: string) => ((asked = path.relative(contentDir, file)), true)
+    assert.throws(() => park(typed, { contentDir, isInGit }), /may be live/)
+    assert.strictEqual(asked, path.join("thoughts", "a post.md"))
+  })
+
+  test("a draft written after the check is not replaced", (t) => {
+    const contentDir = contentWith({ "a.md": "mine" })
+    const page = path.join(contentDir, "a.md")
+    const draft = path.join(contentDir, "_drafts/notes/a.md")
+    const mkdir = fs.mkdirSync
+    t.mock.method(fs, "mkdirSync", (dir: string, options: object) => {
+      mkdir(dir, options)
+      fs.writeFileSync(draft, "another run's")
+    })
+    assert.throws(() => park(page, { contentDir, isInGit }), /EEXIST/)
+    assert.strictEqual(fs.readFileSync(draft, "utf8"), "another run's")
+    assert.strictEqual(fs.readFileSync(page, "utf8"), "mine")
+  })
+
+  test("a page with damaged frontmatter can be moved", () => {
+    const contentDir = contentWith({ "a.md": "---\ntitle: a: b\n---\n", "b.md": "[[a]]" })
+    const { linkedFrom } = park(path.join(contentDir, "a.md"), { contentDir, isInGit })
+    assert.deepStrictEqual(linkedFrom, ["b.md"])
+  })
+})
+
 describe("linksTo", () => {
   test("finds links by file name, path, alias and address", () => {
     const contentDir = contentWith({
@@ -71,6 +103,22 @@ describe("linksTo", () => {
       "by file.md",
       "by name.md",
       "by path.md",
+    ])
+  })
+
+  test("finds links to a folder, and tells one index page from another", () => {
+    const contentDir = contentWith({
+      "zoo/index.md": "",
+      "zoo/lion.md": "",
+      "by address.md": "[zoo](/zoo/)",
+      "by name.md": "[[zoo/]]",
+      "in brackets.md": "[lion](<../zoo/lion.md>)",
+      "other index.md": "[[index]] and [home](/index)",
+    })
+    assert.deepStrictEqual(linksTo(contentDir, path.join(contentDir, "zoo")), [
+      "by address.md",
+      "by name.md",
+      "in brackets.md",
     ])
   })
 

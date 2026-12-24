@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk"
 import { getStore } from "@netlify/blobs"
 import {
+  failedNote,
   instructions,
   type LogEntry,
   logEntry,
@@ -190,7 +191,7 @@ export default async (req: Request, context?: { waitUntil?: (work: Promise<unkno
           send(links.end())
           if (!left) {
             console.error(error)
-            send("\n\nSomething went wrong. Try again in a minute.")
+            send(`\n\n${failedNote}`)
           }
         }
         clearTimeout(timer)

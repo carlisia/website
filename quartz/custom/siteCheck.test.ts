@@ -1,6 +1,6 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
-import { neededFileProblems, siteProblems } from "./siteCheck"
+import { scriptProblem, neededFileProblems, siteProblems } from "./siteCheck"
 
 const page = (title: string, { head = "", body = "", description = "About it." } = {}) =>
   `<!DOCTYPE html><html><head><title>${title}</title>` +
@@ -68,9 +68,23 @@ describe("siteProblems", () => {
     })
   })
 
+  test("the 404 page is not a forward", () => {
+    const forward = '<html><head><meta http-equiv="refresh" content="0; url=./a"></head></html>'
+    assert.deepStrictEqual(check({ "404.html": forward, "a.html": page("A") }), {
+      "404.html": ["forwards to another page; an alias is named 404"],
+    })
+  })
+
   test("a forward is not checked", () => {
     const forward = '<title>a</title><meta http-equiv="refresh" content="0; url=./a"/>'
     assert.deepStrictEqual(check({ "old.html": forward, "a.html": page("a") }), {})
+  })
+})
+
+describe("scriptProblem", () => {
+  test("a script that does not parse is reported, and one that does is not", () => {
+    assert.match(scriptProblem("const a = 1\nif (a) b()\nc()\nelse d()") ?? "", /Unexpected "else"/)
+    assert.strictEqual(scriptProblem("export const a = await import('./b.js')"), undefined)
   })
 })
 

@@ -89,7 +89,14 @@ function copyButton(view: EditorView) {
   button.ariaLabel = "Copy code"
   button.innerHTML = copyIcon
   button.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(view.state.doc.toString())
+    try {
+      await navigator.clipboard.writeText(view.state.doc.toString())
+    } catch {
+      // The browser refused; the code is selected instead, ready to be copied by hand.
+      view.dispatch({ selection: { anchor: 0, head: view.state.doc.length } })
+      view.focus()
+      return
+    }
     button.innerHTML = checkIcon
     button.blur()
     setTimeout(() => (button.innerHTML = copyIcon), 2000)
