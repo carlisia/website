@@ -1,6 +1,6 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
-import { siteProblems } from "./siteCheck"
+import { neededFileProblems, siteProblems } from "./siteCheck"
 
 const page = (title: string, { head = "", body = "", description = "About it." } = {}) =>
   `<!DOCTYPE html><html><head><title>${title}</title>` +
@@ -71,5 +71,34 @@ describe("siteProblems", () => {
   test("a forward is not checked", () => {
     const forward = '<title>a</title><meta http-equiv="refresh" content="0; url=./a"/>'
     assert.deepStrictEqual(check({ "old.html": forward, "a.html": page("a") }), {})
+  })
+})
+
+describe("neededFileProblems", () => {
+  const built = {
+    "index.xml": "<item>",
+    "sitemap.xml": "<loc>",
+    "static/codapi-editor.js": "attachEditors",
+    "static/contentIndex.json": '{"a":{"title":"A"}}',
+  }
+  const problems = (files: Record<string, string>) =>
+    Object.fromEntries(neededFileProblems(new Set(Object.keys(files)), (file) => files[file]))
+
+  test("a file that is missing or empty is reported", () => {
+    assert.deepStrictEqual(problems(built), {})
+    const { "sitemap.xml": _, ...rest } = built
+    assert.deepStrictEqual(problems({ ...rest, "static/contentIndex.json": "{}" }), {
+      "sitemap.xml": ["not built"],
+      "static/contentIndex.json": ["built without content"],
+    })
+  })
+
+  test("only a site with the chat page needs the chat's text", () => {
+    const chat = { ...built, "ask.html": "" }
+    assert.deepStrictEqual(problems(chat), { "ask-corpus.txt": ["not built"] })
+    assert.deepStrictEqual(problems({ ...chat, "ask-corpus.txt": "" }), {
+      "ask-corpus.txt": ["built without content"],
+    })
+    assert.deepStrictEqual(problems({ ...chat, "ask-corpus.txt": '<page url="a">' }), {})
   })
 })

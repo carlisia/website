@@ -82,7 +82,11 @@ describe("linksTo", () => {
 
 describe("unpark", () => {
   test("a draft goes to the folder named, and a live page is refused", () => {
-    const contentDir = contentWith({ "_drafts/notes/a.md": "note", "b.md": "" })
+    const contentDir = contentWith({
+      "_drafts/notes/a.md": "note",
+      "ai/glossary/b.md": "",
+      "b.md": "",
+    })
     const at = (file: string) => path.join(contentDir, file)
     assert.strictEqual(
       unpark(at("_drafts/notes/a.md"), at("ai/glossary"), contentDir),
@@ -90,5 +94,16 @@ describe("unpark", () => {
     )
     assert.throws(() => unpark(at("b.md"), at("ai"), contentDir), /is not a draft/)
     assert.throws(() => unpark(at("_drafts/x.md"), at("_drafts/notes"), contentDir), /not a live/)
+  })
+
+  test("a folder that does not exist is refused, and the draft stays", () => {
+    const contentDir = contentWith({ "_drafts/thoughts/a.md": "post", "b.md": "" })
+    const at = (file: string) => path.join(contentDir, file)
+    for (const folder of ["thougths", "b.md"]) {
+      const move = () => unpark(at("_drafts/thoughts/a.md"), at(folder), contentDir)
+      assert.throws(move, /is not a folder; check its spelling/)
+    }
+    assert.ok(!fs.existsSync(at("thougths")))
+    assert.ok(fs.existsSync(at("_drafts/thoughts/a.md")))
   })
 })

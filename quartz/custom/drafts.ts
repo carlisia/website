@@ -88,7 +88,10 @@ export function park(
   return { to: move(from, path.join(contentDir, DRAFTS, kind)), linkedFrom }
 }
 
-/** Moves a draft, or a folder of drafts, into a live folder. Returns the new path. */
+/**
+ * Moves a draft, or a folder of drafts, into a live folder that exists: a misspelled one would
+ * publish the page at the wrong address. Returns the new path.
+ */
 export function unpark(draft: string, folder: string, contentDir = "content"): string {
   const from = path.normalize(draft).replace(/[\\/]$/, "")
   if (!slash(path.relative(contentDir, from)).startsWith(`${DRAFTS}/`)) {
@@ -97,6 +100,9 @@ export function unpark(draft: string, folder: string, contentDir = "content"): s
   const target = slash(path.relative(contentDir, folder))
   if (target.startsWith("..") || target.startsWith(DRAFTS)) {
     throw new Error(`${folder} is not a live folder`)
+  }
+  if (!fs.statSync(folder, { throwIfNoEntry: false })?.isDirectory()) {
+    throw new Error(`${folder} is not a folder; check its spelling, or create it first`)
   }
   return move(from, folder)
 }

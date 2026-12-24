@@ -125,7 +125,33 @@ export function siteProblems(files: Set<string>, html: Map<string, string>): Map
   return problems
 }
 
-/** Checks the site built in `dir` and prints each problem. Returns how many pages have one. */
+/**
+ * Files that no page links to, so a missing one shows only in what stops working, each with
+ * text that it holds unless it was written empty.
+ */
+const NEEDED = {
+  "index.xml": "<item>",
+  "sitemap.xml": "<loc>",
+  "static/codapi-editor.js": "attachEditors",
+  "static/contentIndex.json": '"title"',
+}
+
+/** What is wrong with the files the site needs besides its pages. `read` returns a file's text. */
+export function neededFileProblems(
+  files: Set<string>,
+  read: (file: string) => string,
+): Map<string, string[]> {
+  // The chat answers from the corpus, so a site with the chat page needs it.
+  const needed = files.has("ask.html") ? { ...NEEDED, "ask-corpus.txt": "<page " } : NEEDED
+  const problems = new Map<string, string[]>()
+  for (const [file, text] of Object.entries(needed)) {
+    if (!files.has(file)) problems.set(file, ["not built"])
+    else if (!read(file).includes(text)) problems.set(file, ["built without content"])
+  }
+  return problems
+}
+
+/** Checks the site built in `dir` and prints each problem. Returns how many files have one. */
 export function checkSite(dir: string): number {
   const entries = fs.readdirSync(dir, { recursive: true, withFileTypes: true })
   const files = entries
@@ -136,7 +162,9 @@ export function checkSite(dir: string): number {
   const pages = files.filter((file) => file.endsWith(".html"))
   if (pages.length === 0) throw new Error(`no pages in ${dir}; build the site first`)
   const html = new Map(pages.map((file) => [file, fs.readFileSync(path.join(dir, file), "utf8")]))
+  const read = (file: string) => fs.readFileSync(path.join(dir, file), "utf8")
   const problems = siteProblems(new Set(files), html)
+  for (const [file, list] of neededFileProblems(new Set(files), read)) problems.set(file, list)
   for (const [file, list] of problems) {
     console.error(`${file}\n${list.map((problem) => `  - ${problem}`).join("\n")}`)
   }
@@ -146,7 +174,7 @@ export function checkSite(dir: string): number {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const failed = checkSite(process.argv[2] ?? "public")
   if (failed > 0) {
-    console.error(`\nsite: ${failed} page(s) need fixing`)
+    console.error(`\nsite: ${failed} file(s) need fixing`)
     process.exit(1)
   }
 }
