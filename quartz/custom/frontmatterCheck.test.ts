@@ -119,6 +119,20 @@ describe("values that show a page or move its date", () => {
   })
 })
 
+describe("tags", () => {
+  const withTags = (tags: unknown) => frontmatterProblems("notes/a.md", { title: "A", tags })
+
+  test("an empty or unreadable tag is a problem", () => {
+    for (const tags of ["", "go,", ["go", " "], { a: "b" }, ["/"], ["go", null], [{ a: 1 }]])
+      assert.strictEqual(withTags(tags).length, 1, JSON.stringify(tags))
+  })
+
+  test("words, numbers and symbols are tags, and a page can have none", () => {
+    for (const tags of [undefined, null, [], "go", "go, ai", ["go", 2025], ["c++", "🚀"]])
+      assert.deepStrictEqual(withTags(tags), [], JSON.stringify(tags))
+  })
+})
+
 describe("checkFiles", () => {
   test("names a file it cannot read, and goes on to the next", (t) => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-"))

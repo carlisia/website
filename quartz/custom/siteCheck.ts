@@ -5,6 +5,7 @@ import type { Element, Root } from "hast"
 import { fromHtml } from "hast-util-from-html"
 import { EXIT, visit } from "unist-util-visit"
 import { transformSync } from "esbuild"
+import { fontProblems } from "./googleFonts"
 
 const SITE = "https://grokkingtech.io"
 
@@ -168,8 +169,20 @@ export function neededFileProblems(
   return problems
 }
 
+/** The Google Fonts stylesheet that a page links; undefined when it links none. */
+export function googleFontsLink(source: string): string | undefined {
+  let link: string | undefined
+  visit(fromHtml(source), "element", ({ tagName, properties }) => {
+    const href = String(properties.href ?? "")
+    if (tagName !== "link" || !href.startsWith("https://fonts.googleapis.com/css2?")) return
+    link = href
+    return EXIT
+  })
+  return link
+}
+
 /** Checks the site built in `dir` and prints each problem. Returns how many files have one. */
-export function checkSite(dir: string): number {
+export async function checkSite(dir: string): Promise<number> {
   const entries = fs.readdirSync(dir, { recursive: true, withFileTypes: true })
   const files = entries
     .filter((entry) => entry.isFile())
@@ -186,6 +199,15 @@ export function checkSite(dir: string): number {
     const problem = scriptProblem(fs.readFileSync(path.join(dir, file), "utf8"))
     if (problem) problems.set(file, [problem])
   }
+  const fonts = googleFontsLink(html.get("index.html") ?? "")
+  if (fonts) {
+    try {
+      const list = await fontProblems(fonts)
+      if (list.length > 0) problems.set("quartz.config.yaml", list)
+    } catch (err) {
+      console.warn(`site: fonts not checked, Google Fonts could not be reached (${err})`)
+    }
+  }
   for (const [file, list] of problems) {
     console.error(`${file}\n${list.map((problem) => `  - ${problem}`).join("\n")}`)
   }
@@ -193,7 +215,7 @@ export function checkSite(dir: string): number {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const failed = checkSite(process.argv[2] ?? "public")
+  const failed = await checkSite(process.argv[2] ?? "public")
   if (failed > 0) {
     console.error(`\nsite: ${failed} file(s) need fixing`)
     process.exit(1)

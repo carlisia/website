@@ -62,6 +62,7 @@ export const CORE_CONTENT_INDEX_FIELDS = new Set([
   "date",
   "dateFromFrontmatter",
   "description",
+  "noindex",
 ])
 
 interface NamedExtension {
@@ -113,6 +114,13 @@ export function applyContentIndexExtensions(
     } catch (err) {
       warnOnce(
         `Content index: "${plugin}".extendContentIndex threw for ${entry.slug}: ${err instanceof Error ? err.message : String(err)}`,
+      )
+      continue
+    }
+    if (fields instanceof Promise) {
+      fields.catch(() => {})
+      warnOnce(
+        `Content index: "${plugin}".extendContentIndex is async, so its fields are ignored. It must return them directly.`,
       )
       continue
     }
@@ -246,7 +254,14 @@ export function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndexMap):
   return `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`
 }
 
-function generateRSSFeed(cfg: GlobalConfiguration, idx: ContentIndexMap, limit?: number): string {
+/** The control characters and lone surrogates that XML cannot hold in any form. */
+const notXml = /[^\t\n\r\u{20}-\u{D7FF}\u{E000}-\u{FFFD}\u{10000}-\u{10FFFF}]/gu
+
+export function generateRSSFeed(
+  cfg: GlobalConfiguration,
+  idx: ContentIndexMap,
+  limit?: number,
+): string {
   const base = cfg.baseUrl ?? ""
   const pageTitle = cfg.pageTitle ?? ""
   const createURLEntry = (slug: SimpleSlug, content: ContentDetails): string => `<item>
@@ -280,7 +295,7 @@ function generateRSSFeed(cfg: GlobalConfiguration, idx: ContentIndexMap, limit?:
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       ${items}
     </channel>
-  </rss>`
+  </rss>`.replace(notXml, "")
 }
 
 /**

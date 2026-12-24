@@ -16,7 +16,7 @@ import chokidar from "chokidar"
 import { ProcessedContent } from "./plugins/vfile"
 import { Argv, BuildCtx } from "./util/ctx"
 import { glob, toPosixPath } from "./util/glob"
-import { trace } from "./util/trace"
+import { keepRunningOnError, trace } from "./util/trace"
 import { options } from "./util/sourcemap"
 import { Mutex } from "async-mutex"
 import { getStaticResourcesFromPlugins } from "./plugins"
@@ -39,6 +39,7 @@ import {
   markAllMarkdownChanged,
 } from "./util/incremental"
 import { diffContentFiles, pollingEnabled } from "./util/contentWatcher"
+import { lockOutput } from "./custom/buildLock"
 
 /**
  * Every page's address: permalinks (frontmatter `permalink`, read up front so links can resolve
@@ -178,6 +179,7 @@ async function buildQuartz(argv: Argv, mut: Mutex, clientRefresh: () => void) {
   }
 
   const release = await mut.acquire()
+  const unlock = await lockOutput(output)
   perf.addEvent("clean")
   try {
     const entries = await readdir(output)
@@ -211,10 +213,12 @@ async function buildQuartz(argv: Argv, mut: Mutex, clientRefresh: () => void) {
   )
   // Repeat warnings from config loading (they scrolled away) and notes about the output.
   printDiagnosticsSummary({ verbose: argv.verbose })
+  unlock()
   release()
 
   if (argv.watch) {
     ctx.incremental = true
+    keepRunningOnError()
     return startWatching(ctx, mut, parsedFiles, clientRefresh)
   }
 }
@@ -380,12 +384,14 @@ async function rebuild(changes: ChangeEvent[], clientRefresh: () => void, buildD
   buildData.lastBuildMs = new Date().getTime()
   const numChangesInBuild = changes.length
   const release = await mut.acquire()
+  let unlock: (() => void) | undefined
   try {
     // if there's another build after us, release and let them do it
     if (ctx.buildId !== buildId) {
       return
     }
 
+    unlock = await lockOutput(argv.output)
     const perf = new PerfTimer()
     perf.addEvent("rebuild")
     console.log(styleText("yellow", "Detected change, rebuilding..."))
@@ -551,6 +557,7 @@ async function rebuild(changes: ChangeEvent[], clientRefresh: () => void, buildD
     changes.splice(0, numChangesInBuild)
     clientRefresh()
   } finally {
+    unlock?.()
     release()
   }
 }

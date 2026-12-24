@@ -64,6 +64,13 @@ export function frontmatterProblems(relativePath: string, data: Record<string, u
     }
   }
   if (isEmpty(data.title)) problems.push("no `title`")
+  const tags = typeof data.tags === "string" ? data.tags.split(",") : (data.tags ?? [])
+  if (
+    !Array.isArray(tags) ||
+    tags.some((tag) => typeof tag === "object" || !/[^\s\p{P}]/u.test(String(tag)))
+  ) {
+    problems.push("`tags` has an empty or unreadable tag")
+  }
   if (isPost(relativePath) && !isDate(data.created)) {
     problems.push("a post needs a `created` date, such as `2026-01-31 (PT)`")
   }

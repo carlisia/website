@@ -83,6 +83,13 @@ export function describePluginError(info: PluginErrorInfo): string[] {
   return lines
 }
 
+let watching = false
+
+/** Makes trace() throw instead of exiting, so a failed rebuild leaves the preview running. */
+export function keepRunningOnError() {
+  watching = true
+}
+
 export function trace(msg: string, err: Error) {
   let stack = err.stack ?? ""
   const info = pluginErrorInfo(err)
@@ -131,6 +138,7 @@ export function trace(msg: string, err: Error) {
   } else {
     // print and exit
     console.error(traceMsg)
+    if (watching) throw new Error("the preview shows the last good build until this is fixed")
     exitBuild(1)
   }
 }

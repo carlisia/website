@@ -7,6 +7,7 @@ import { BuildCtx } from "../../util/ctx"
 import { FilePath, FullSlug, pathToRoot } from "../../util/path"
 import { CSSResource } from "../../util/resources"
 import { QuartzEmitterPlugin } from "../types"
+import { missingFonts } from "../../custom/googleFonts"
 
 /**
  * Built-in fonts (formerly `@quartz-community/quartz-fonts`).
@@ -69,6 +70,7 @@ export const fontsDefaults: Record<string, unknown> = {
 }
 
 type FontOrigin = NonNullable<FontsConfig["fontOrigin"]>
+const FONT_ORIGINS: readonly FontOrigin[] = ["googleFonts", "local", "selfHosted"]
 type ThemeFontSettings = { fontOrigin?: string; cdnCaching?: boolean } | undefined
 
 const themeOf = (ctx: BuildCtx | undefined) => ctx?.cfg?.configuration?.theme as ThemeFontSettings
@@ -79,7 +81,13 @@ const themeOf = (ctx: BuildCtx | undefined) => ctx?.cfg?.configuration?.theme as
  * Fonts). While this plugin is on it loads every font, and Quartz itself loads none (#2741).
  */
 export function fontOriginOf(options: FontsConfig, theme: ThemeFontSettings): FontOrigin {
-  if (options.fontOrigin) return options.fontOrigin
+  if (options.fontOrigin) {
+    if (!FONT_ORIGINS.includes(options.fontOrigin))
+      throw new Error(
+        `[fonts] Unknown fontOrigin "${options.fontOrigin}" (use ${FONT_ORIGINS.join(", ")})`,
+      )
+    return options.fontOrigin
+  }
   if (theme?.fontOrigin === "local") return "local"
   if (theme?.cdnCaching === false) return "selfHosted"
   return "googleFonts"
@@ -145,6 +153,12 @@ export function resolveFontSpecs(options: FontsConfig, typography: ConfiguredTyp
 }
 
 const fontName = (spec: FontSpecification) => (typeof spec === "string" ? spec : spec.name)
+
+/** The font's name in CSS, where a word that starts with a digit ("Exo 2") needs quotes. */
+const cssFontName = (spec: FontSpecification) => {
+  const name = fontName(spec)
+  return /(^|\s)\d/.test(name) && !/[,"']/.test(name) ? `"${name}"` : name
+}
 
 // ---- Google Fonts --------------------------------------------------------------
 
@@ -262,36 +276,36 @@ export function resolveFonts(
   const theme = registry?.fonts ?? {}
   const pick = (spec: FontSpecification | undefined, ...fallbacks: (string | undefined)[]) =>
     spec !== undefined
-      ? fontName(spec)
+      ? cssFontName(spec)
       : (fallbacks.find((f) => f !== undefined) ?? OBSIDIAN_SANS_STACK)
 
   const body = pick(
     options.body,
     theme["--font-text"],
-    typography.body && fontName(typography.body),
+    typography.body && cssFontName(typography.body),
     QUARTZ_DEFAULT_BODY,
   )
   const header = pick(
     options.header,
     theme["--font-text"],
-    typography.header && fontName(typography.header),
+    typography.header && cssFontName(typography.header),
     QUARTZ_DEFAULT_HEADER,
   )
   const code = pick(
     options.code,
     theme["--font-monospace"],
-    typography.code && fontName(typography.code),
+    typography.code && cssFontName(typography.code),
     QUARTZ_DEFAULT_CODE,
     OBSIDIAN_MONO_STACK,
   )
   const iface = pick(options.interface, theme["--font-interface"], OBSIDIAN_SANS_STACK)
-  const title = pick(options.title, typography.title && fontName(typography.title), header)
+  const title = pick(options.title, typography.title && cssFontName(typography.title), header)
   const heading = (level: HeadingLevel) =>
     options[level] !== undefined
-      ? fontName(options[level]!)
+      ? cssFontName(options[level]!)
       : (theme[`--${level}-font`] ??
         (options.header !== undefined
-          ? fontName(options.header)
+          ? cssFontName(options.header)
           : (theme["--font-text"] ?? header)))
   return {
     title,
@@ -369,6 +383,9 @@ export function buildUnlayeredCSS(
   return rules.join("\n")
 }
 
+/** How long one download may take, body included. */
+const FETCH_TIMEOUT_MS = 30_000
+
 // ---- plugin ------------------------------------------------------------------------
 
 export const Fonts: QuartzEmitterPlugin<FontsConfig> = (userOpts) => {
@@ -415,21 +432,29 @@ export const Fonts: QuartzEmitterPlugin<FontsConfig> = (userOpts) => {
     async emit(ctx) {
       if (fontOriginOf(options, themeOf(ctx)) !== "selfHosted") return []
       const href = googleFontHref(resolveFontSpecs(options, readConfiguredTypography(ctx)))
-      const res = await fetch(href)
+      const res = await fetch(href, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
       if (!res.ok)
         throw new Error(`[fonts] Failed to fetch Google Fonts CSS: ${res.status} ${res.statusText}`)
       const { processedStylesheet, fontFiles } = processGoogleFonts(await res.text())
+      if (fontFiles.length === 0 || processedStylesheet.includes("//fonts.gstatic.com/"))
+        throw new Error(`[fonts] Could not read the font files in the Google Fonts CSS: ${href}`)
+      const missing = missingFonts(href, processedStylesheet)
+      if (missing.length > 0)
+        throw new Error(`[fonts] No Google font is named "${missing.join('", "')}"`)
       const fontsDir = path.join(ctx.argv.output, "static", "fonts")
       await fs.mkdir(fontsDir, { recursive: true })
       const written: FilePath[] = []
       for (const file of fontFiles) {
-        const r = await fetch(file.url)
+        const r = await fetch(file.url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
         if (!r.ok)
           throw new Error(
             `[fonts] Failed to fetch font file: ${file.url} (${r.status} ${r.statusText})`,
           )
+        const font = Buffer.from(await r.arrayBuffer())
+        if (font.length === 0 || r.headers.get("content-type")?.startsWith("text/html"))
+          throw new Error(`[fonts] Not a font file: ${file.url}`)
         const out = path.join(fontsDir, `${file.filename}.${file.extension}`)
-        await fs.writeFile(out, Buffer.from(await r.arrayBuffer()))
+        await fs.writeFile(out, font)
         written.push(out as FilePath)
       }
       const cssPath = path.join(fontsDir, "quartz-fonts.css")
