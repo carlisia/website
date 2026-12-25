@@ -9,6 +9,11 @@ updates:
         applies-to: "version-updates"
         patterns:
           - "*"
+        # A major version can break the site while the build passes, so each gets a pull
+        # request of its own.
+        update-types:
+          - "minor"
+          - "patch"
     ignore:
       # The Quartz plugins require preact 10. With another major version the build still
       # passes, but the cards on the speaking page render empty.
