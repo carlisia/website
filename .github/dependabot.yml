@@ -9,6 +9,11 @@ updates:
         applies-to: "version-updates"
         patterns:
           - "*"
+    ignore:
+      # The Quartz plugins require preact 10. With another major version the build still
+      # passes, but the cards on the speaking page render empty.
+      - dependency-name: "preact"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
