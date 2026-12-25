@@ -124,6 +124,16 @@ describe("siteProblems", () => {
     })
   })
 
+  test("a view of a base block shows entries", () => {
+    const view = (inner: string) => `<h2>Talks</h2><div class="bases-view is-active">${inner}</div>`
+    const problem = { "a.html": ['the `base` block under "Talks" shows no entries'] }
+    const card = '<div class="bases-card">A talk</div>'
+    assert.deepStrictEqual(check({ "a.html": page("A", { body: view(card) }) }), {})
+    assert.deepStrictEqual(check({ "a.html": page("A", { body: view("") }) }), problem)
+    const none = '<div class="bases-empty">No data</div>'
+    assert.deepStrictEqual(check({ "a.html": page("A", { body: view(none) }) }), problem)
+  })
+
   test("the 404 page is not a forward", () => {
     const forward = '<html><head><meta http-equiv="refresh" content="0; url=./a"></head></html>'
     assert.deepStrictEqual(check({ "404.html": forward, "a.html": page("A") }), {

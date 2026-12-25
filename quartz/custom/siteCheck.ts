@@ -21,6 +21,8 @@ interface Page {
   headings: number[]
   links: string[]
   socialImages: string[]
+  /** The heading above each `base` block view that shows no entries. */
+  emptyViews: string[]
 }
 
 function textOf(element: Element): string {
@@ -29,6 +31,18 @@ function textOf(element: Element): string {
     text += node.value
   })
   return text.trim()
+}
+
+const classesOf = ({ properties }: Element) =>
+  Array.isArray(properties.className) ? properties.className : []
+
+/** Whether a view of a `base` block shows no entries: nothing at all, or a note saying so. */
+function isEmptyView(view: Element): boolean {
+  let empty = textOf(view) === ""
+  visit(view, "element", (node) => {
+    if (classesOf(node).includes("bases-empty")) empty = true
+  })
+  return empty
 }
 
 /** Whether the page only sends the visitor on to another address. */
@@ -52,12 +66,18 @@ function readPage(file: string, tree: Root): Page {
     headings: [],
     links: [],
     socialImages: [],
+    emptyViews: [],
   }
+  let heading = ""
   visit(tree, "element", (node, _index, parent) => {
     const { tagName, properties } = node
     const inHead = parent?.type === "element" && parent.tagName === "head"
     if (tagName === "title" && inHead) page.title = textOf(node)
-    if (/^h[1-6]$/.test(tagName)) page.headings.push(Number(tagName[1]))
+    if (/^h[1-6]$/.test(tagName)) {
+      page.headings.push(Number(tagName[1]))
+      heading = textOf(node)
+    }
+    if (classesOf(node).includes("bases-view") && isEmptyView(node)) page.emptyViews.push(heading)
     if (tagName === "a" && typeof properties.href === "string") page.links.push(properties.href)
     if (tagName !== "meta") return
     const name = String(properties.name ?? properties.property ?? "")
@@ -121,6 +141,9 @@ export function siteProblems(files: Set<string>, html: Map<string, string>): Map
         report(file, `heading level jumps from h${before} to h${level}`)
       }
     })
+    for (const heading of page.emptyViews) {
+      report(file, `the \`base\` block under "${heading}" shows no entries`)
+    }
     const address = addressOf(file)
     for (const link of new Set(page.links)) {
       if (!leadsSomewhere(link, address, files)) report(file, `dead link: ${link}`)
