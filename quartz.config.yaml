@@ -45,7 +45,7 @@ configuration:
         gray: "#4f4f4f"
         darkgray: "#dcdcdc"
         dark: "#ffffff"
-        secondary: "#a83382"
+        secondary: "#d36eb2"
         tertiary: "#5f81ff"
         highlight: rgba(130, 92, 229, 0.10)
         textHighlight: "#487f8988"
