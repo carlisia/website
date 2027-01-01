@@ -11,6 +11,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   checks:
     if: ${{ github.repository == 'carlisia/website' }}
